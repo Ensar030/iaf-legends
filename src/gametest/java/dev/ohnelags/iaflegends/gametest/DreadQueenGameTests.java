@@ -1,0 +1,315 @@
+package dev.ohnelags.iaflegends.gametest;
+
+import com.iafenvoy.iceandfire.entity.DreadBeastEntity;
+import com.iafenvoy.iceandfire.entity.DreadLichEntity;
+import com.iafenvoy.iceandfire.entity.DreadMobEntity;
+import com.iafenvoy.iceandfire.entity.DreadThrallEntity;
+import com.iafenvoy.iceandfire.registry.IafBlocks;
+import com.iafenvoy.iceandfire.registry.IafEntities;
+import com.iafenvoy.iceandfire.registry.IafItems;
+import dev.ohnelags.iaflegends.IafLegends;
+import dev.ohnelags.iaflegends.dread.DreadEvents;
+import dev.ohnelags.iaflegends.dread.block.DreadAltarBlock;
+import dev.ohnelags.iaflegends.dread.entity.BlackFrost;
+import dev.ohnelags.iaflegends.dread.entity.DreadQueen;
+import dev.ohnelags.iaflegends.dread.entity.FrostOrb;
+import dev.ohnelags.iaflegends.dread.portal.DreadPortalTravel;
+import dev.ohnelags.iaflegends.registry.LegendsEntities;
+import dev.ohnelags.iaflegends.registry.LegendsItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.animal.Cow;
+import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Skeleton;
+import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+import java.util.List;
+
+/** M3: the Dread Queen fight, Black Frost, their drops, items and the Dreadlands structures (not shipped). */
+@GameTestHolder("iaf_legends")
+@PrefixGameTestTemplate(false)
+public final class DreadQueenGameTests {
+    private DreadQueenGameTests() {
+    }
+
+    private static <T extends Mob> T spawn(GameTestHelper helper, EntityType<T> type, BlockPos rel) {
+        ServerLevel level = helper.getLevel();
+        T mob = type.create(level);
+        BlockPos pos = helper.absolutePos(rel);
+        mob.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0, 0);
+        mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.SPAWN_EGG, null);
+        level.addFreshEntity(mob);
+        return mob;
+    }
+
+    private static DreadQueen awakeQueen(GameTestHelper helper, BlockPos rel) {
+        DreadQueen queen = spawn(helper, LegendsEntities.DREAD_QUEEN.get(), rel);
+        ServerPlayer player = FakePlayerFactory.getMinecraft(helper.getLevel());
+        player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        player.moveTo(queen.position().add(3, 0, 0));
+        queen.checkAwaken(helper.getLevel(), List.of(player));
+        return queen;
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 100)
+    public static void phaseTwoWoundsTheQueenAndRaisesBlackFrostOnce(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        DreadQueen queen = awakeQueen(helper, new BlockPos(20, 2, 20));
+        BlackFrost first = queen.getBlackFrost();
+        helper.assertTrue(first != null && queen.getPhase() == 1, "awake queen must have Black Frost and be in phase 1");
+        first.hurt(level.damageSources().genericKill(), Float.MAX_VALUE);
+        helper.assertTrue(first.isModelDead() || !first.isAlive(), "Black Frost did not fall");
+
+        queen.setHealth(queen.getMaxHealth() * 0.4F);
+        queen.enterPhaseTwo(level);
+        helper.assertTrue(queen.getPhase() == 2, "queen not in phase 2");
+        BlackFrost revived = queen.getBlackFrost();
+        helper.assertTrue(revived != null && revived != first && revived.isAlive() && !revived.isModelDead(), "Black Frost not raised again");
+        helper.assertTrue(Math.abs(revived.getHealth() - revived.getMaxHealth() / 2) < 1, "revived Black Frost must have half health: " + revived.getHealth());
+        helper.assertTrue(queen.reviveBlackFrost(level) == null, "Black Frost may only be raised once");
+        revived.discard();
+        queen.discard();
+        helper.succeed();
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 100)
+    public static void queenRaisesCommandedMinionsUpToTheCap(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        DreadQueen queen = awakeQueen(helper, new BlockPos(20, 2, 20));
+        int raised = 0;
+        for (int i = 0; i < 6; i++) {
+            raised += queen.summonMinions(level);
+        }
+        helper.assertTrue(raised == DreadQueen.MAX_MINIONS, "raised " + raised + " minions");
+        helper.assertTrue(queen.countMinions(level) == DreadQueen.MAX_MINIONS, "minion count " + queen.countMinions(level));
+        List<DreadMobEntity> minions = level.getEntitiesOfClass(DreadMobEntity.class, queen.getBoundingBox().inflate(20),
+                m -> queen.getUUID().equals(m.getCommanderId()));
+        helper.assertTrue(minions.stream().allMatch(m -> m.isAlliedTo(queen)), "minions must be allied to the queen");
+        minions.forEach(Entity::discard);
+        queen.getBlackFrost().discard();
+        queen.discard();
+        helper.succeed();
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 120)
+    public static void frostOrbAndNovaHurtFoesButSpareDreadAllies(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        DreadQueen queen = awakeQueen(helper, new BlockPos(10, 2, 10));
+        queen.getBlackFrost().discard();
+        Pig far = spawn(helper, EntityType.PIG, new BlockPos(10, 2, 18));
+        far.setNoAi(true);
+        FrostOrb.shoot(level, queen, far.getEyePosition().subtract(queen.getEyePosition()), 0.9F);
+
+        Pig near = spawn(helper, EntityType.PIG, new BlockPos(12, 2, 10));
+        near.setNoAi(true);
+        DreadThrallEntity thrall = spawn(helper, IafEntities.DREAD_THRALL.get(), new BlockPos(8, 2, 10));
+        thrall.setNoAi(true);
+        float thrallHealth = thrall.getHealth();
+        int hit = queen.frostNova(level);
+        helper.assertTrue(hit >= 1, "nova hit nothing");
+        helper.assertTrue(near.getHealth() < near.getMaxHealth() && near.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) && near.getTicksFrozen() > 0,
+                "nova did not freeze the pig");
+        helper.assertTrue(thrall.getHealth() == thrallHealth, "nova hurt a Dread ally");
+
+        helper.runAfterDelay(40, () -> {
+            helper.assertTrue(far.getHealth() < far.getMaxHealth(), "frost orb did not hit the pig 8 blocks away");
+            helper.assertTrue(far.getTicksFrozen() > 0, "frost orb did not freeze");
+            queen.discard();
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 100)
+    public static void creaturesSlainByBlackFrostRiseAsTheQueensServants(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        DreadQueen queen = awakeQueen(helper, new BlockPos(20, 2, 20));
+        BlackFrost frost = queen.getBlackFrost();
+        Cow cow = spawn(helper, EntityType.COW, new BlockPos(5, 2, 5));
+        cow.hurt(level.damageSources().mobAttack(frost), 1000.0F);
+        List<DreadBeastEntity> beasts = level.getEntitiesOfClass(DreadBeastEntity.class, new AABB(cow.position(), cow.position()).inflate(2));
+        helper.assertTrue(beasts.size() == 1, "expected one Dread Beast from the cow, found " + beasts.size());
+        helper.assertTrue(queen.getUUID().equals(beasts.get(0).getCommanderId()), "the beast does not serve the queen");
+        beasts.get(0).discard();
+        frost.discard();
+        queen.discard();
+        helper.succeed();
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 100)
+    public static void queenRidesOnBlackFrostsBackNotInHerMouth(GameTestHelper helper) {
+        DreadQueen queen = awakeQueen(helper, new BlockPos(20, 2, 20));
+        BlackFrost frost = queen.getBlackFrost();
+        frost.setNoAi(true);
+        float health = queen.getHealth();
+        helper.assertTrue(queen.mountBlackFrost(frost), "queen could not mount Black Frost");
+        helper.runAfterDelay(20, () -> {
+            helper.assertTrue(queen.isPassenger() && queen.getVehicle() == frost, "queen fell off");
+            helper.assertTrue(queen.getY() > frost.getY() + 1, "queen is not on the back: " + queen.getY() + " vs " + frost.getY());
+            helper.assertTrue(queen.getHealth() >= health, "the dragon hurt its queen");
+            queen.stopRiding();
+            frost.discard();
+            queen.discard();
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 60)
+    public static void queenAndBlackFrostDropTheirTreasures(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        DreadQueen queen = awakeQueen(helper, new BlockPos(10, 2, 10));
+        BlackFrost frost = queen.getBlackFrost();
+        frost.discard();
+        ServerPlayer player = FakePlayerFactory.getMinecraft(level);
+        Vec3 at = queen.position();
+        queen.hurt(level.damageSources().playerAttack(player), Float.MAX_VALUE);
+        helper.runAfterDelay(5, () -> {
+            List<ItemEntity> drops = level.getEntitiesOfClass(ItemEntity.class, new AABB(at, at).inflate(3));
+            for (var expected : new net.minecraft.world.item.Item[]{IafItems.DREAD_QUEEN_SWORD.get(), IafItems.DREAD_QUEEN_STAFF.get(),
+                    LegendsItems.DREAD_QUEEN_CROWN.get(), LegendsItems.DREAD_QUEEN_HEART.get()}) {
+                helper.assertTrue(drops.stream().filter(d -> d.getItem().is(expected)).count() == 1, "queen must drop exactly one " + expected);
+            }
+            var table = level.getServer().reloadableRegistries().getLootTable(net.minecraft.resources.ResourceKey.create(
+                    net.minecraft.core.registries.Registries.LOOT_TABLE, BlackFrost.CORPSE_LOOT));
+            List<ItemStack> corpse = table.getRandomItems(new LootParams.Builder(level).create(LootContextParamSets.EMPTY));
+            helper.assertTrue(corpse.stream().anyMatch(s -> s.is(LegendsItems.BLACK_FROST_SCALES.get())), "corpse without scales");
+            helper.assertTrue(corpse.stream().anyMatch(s -> s.is(LegendsItems.BLACK_FROST_BLOOD.get())), "corpse without blood");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 40)
+    public static void queenStaffCastsOrbsWithCooldown(GameTestHelper helper) {
+        ServerPlayer player = FakePlayerFactory.getMinecraft(helper.getLevel());
+        player.getCooldowns().removeCooldown(IafItems.DREAD_QUEEN_STAFF.get());
+        player.moveTo(helper.absoluteVec(new Vec3(5, 2, 5)));
+        helper.assertTrue(DreadEvents.castStaff(helper.getLevel(), player) == 3, "staff did not cast three orbs");
+        helper.assertTrue(DreadEvents.castStaff(helper.getLevel(), player) == 0, "staff ignored its cooldown");
+        helper.succeed();
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 40)
+    public static void crownWardsOffDreadMobsAndFrostboneChillsAttackers(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        DreadThrallEntity thrall = spawn(helper, IafEntities.DREAD_THRALL.get(), new BlockPos(5, 2, 5));
+        ArmorStand crowned = helper.spawn(EntityType.ARMOR_STAND, new BlockPos(7, 2, 5));
+        crowned.setItemSlot(EquipmentSlot.HEAD, new ItemStack(LegendsItems.DREAD_QUEEN_CROWN.get()));
+        ArmorStand plain = helper.spawn(EntityType.ARMOR_STAND, new BlockPos(9, 2, 5));
+        thrall.setTarget(crowned);
+        helper.assertTrue(thrall.getTarget() == null, "thrall targets the crown wearer");
+        thrall.setTarget(plain);
+        helper.assertTrue(thrall.getTarget() == plain, "thrall must still target others");
+
+        Zombie wearer = spawn(helper, EntityType.ZOMBIE, new BlockPos(5, 2, 12));
+        wearer.setItemSlot(EquipmentSlot.HEAD, new ItemStack(LegendsItems.FROSTBONE_HELMET.get()));
+        wearer.setItemSlot(EquipmentSlot.CHEST, new ItemStack(LegendsItems.FROSTBONE_CHESTPLATE.get()));
+        wearer.setItemSlot(EquipmentSlot.LEGS, new ItemStack(LegendsItems.FROSTBONE_LEGGINGS.get()));
+        wearer.setItemSlot(EquipmentSlot.FEET, new ItemStack(LegendsItems.FROSTBONE_BOOTS.get()));
+        Skeleton attacker = spawn(helper, EntityType.SKELETON, new BlockPos(7, 2, 12));
+        wearer.hurt(level.damageSources().mobAttack(attacker), 6.0F);
+        helper.assertTrue(attacker.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) && attacker.getTicksFrozen() > 0, "frostbone did not chill the attacker");
+        helper.succeed();
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 60)
+    public static void altarCallsTheQueenBackOnlyOnceAndOnlyInTheDreadlands(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos altar = helper.absolutePos(new BlockPos(20, 1, 20));
+        helper.assertTrue(DreadAltarBlock.summon(level, altar, null) == null, "altar worked outside the Dreadlands");
+        var previous = DreadPortalTravel.dreadlandsLevel;
+        DreadPortalTravel.dreadlandsLevel = server -> level;
+        try {
+            DreadQueen queen = DreadAltarBlock.summon(level, altar, FakePlayerFactory.getMinecraft(level));
+            helper.assertTrue(queen != null && !queen.isDormant() && queen.getBlackFrost() != null, "altar did not call an awake queen");
+            helper.assertTrue(DreadAltarBlock.summon(level, altar, null) == null, "altar called a second queen");
+            queen.getBlackFrost().discard();
+            queen.discard();
+        } finally {
+            DreadPortalTravel.dreadlandsLevel = previous;
+        }
+        helper.succeed();
+    }
+
+    private static BlockPos placeTemplate(GameTestHelper helper, String name, BlockPos offset) {
+        ServerLevel level = helper.getLevel();
+        StructureTemplate template = level.getStructureManager().getOrCreate(IafLegends.id(name));
+        helper.assertTrue(template.getSize().getX() > 0, "template " + name + " missing");
+        BlockPos pos = helper.absolutePos(BlockPos.ZERO).offset(offset);
+        for (int cx = -1; cx <= 4; cx++) {
+            for (int cz = -1; cz <= 4; cz++) {
+                level.getChunk((pos.getX() >> 4) + cx, (pos.getZ() >> 4) + cz);
+            }
+        }
+        template.placeInWorld(level, pos, pos, new StructurePlaceSettings(), level.getRandom(), 2);
+        return pos;
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 100)
+    public static void dreadlandsStructuresAreFurnishedAndTheCryptVaultOpensWithAKey(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos citadel = placeTemplate(helper, "dread_citadel", new BlockPos(2000, 10, 0));
+        List<DreadQueen> queens = level.getEntitiesOfClass(DreadQueen.class, new AABB(citadel).expandTowards(41, 20, 41));
+        helper.assertTrue(queens.size() == 1 && queens.get(0).isDormant(), "citadel must hold one dormant queen, found " + queens.size());
+
+        BlockPos spire = placeTemplate(helper, "lich_spire", new BlockPos(2100, 10, 0));
+        AABB spireBox = new AABB(spire).expandTowards(11, 31, 11);
+        helper.assertTrue(level.getEntitiesOfClass(DreadLichEntity.class, spireBox).size() == 1, "spire must hold a lich");
+        long spawners = BlockPos.betweenClosedStream(spire, spire.offset(10, 30, 10)).filter(p -> level.getBlockState(p).is(Blocks.SPAWNER)).count();
+        helper.assertTrue(spawners == 3, "spire spawners: " + spawners);
+
+        BlockPos crypt = placeTemplate(helper, "frozen_crypt", new BlockPos(2200, 10, 0));
+        BlockPos lock = crypt.offset(7, 2, 5);
+        helper.assertTrue(level.getBlockState(lock).is(IafBlocks.DREADWOOD_PLANKS_LOCK.get()), "vault lock missing");
+        helper.assertTrue(level.getEntitiesOfClass(DreadThrallEntity.class, new AABB(crypt).expandTowards(15, 20, 15)).size() == 3, "crypt guards");
+        ServerPlayer player = FakePlayerFactory.getMinecraft(level);
+        player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        ItemStack key = new ItemStack(IafItems.DREAD_KEY.get());
+        player.setItemInHand(InteractionHand.MAIN_HAND, key);
+        level.getBlockState(lock).useItemOn(key, level, player, InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(lock), Direction.SOUTH, lock, false));
+        long locks = BlockPos.betweenClosedStream(crypt.offset(6, 1, 5), crypt.offset(8, 3, 5))
+                .filter(p -> level.getBlockState(p).is(IafBlocks.DREADWOOD_PLANKS_LOCK.get())).count();
+        helper.assertTrue(locks == 0, "the key left " + locks + " lock blocks");
+        helper.assertTrue(key.isEmpty(), "the key was not used up");
+        helper.succeed();
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 40)
+    public static void recipesAndAdvancementsAreLoaded(GameTestHelper helper) {
+        var server = helper.getLevel().getServer();
+        for (String r : new String[]{"dragonforge/dreadsteel_ingot", "dreadsteel_sword", "frostbone_chestplate", "eye_of_the_dread", "dread_altar"}) {
+            helper.assertTrue(server.getRecipeManager().byKey(IafLegends.id(r)).isPresent(), "recipe " + r + " missing");
+        }
+        for (String a : new String[]{"root", "awaken_portal", "enter_dreadlands", "open_vault", "find_citadel", "defeat_queen", "dreadsteel"}) {
+            helper.assertTrue(server.getAdvancements().get(IafLegends.id("dread/" + a)) != null, "advancement " + a + " missing");
+        }
+        helper.assertTrue(new ItemStack(LegendsItems.DREAD_QUEEN_CROWN.get()).is(net.minecraft.tags.ItemTags.FREEZE_IMMUNE_WEARABLES), "crown not freeze immune");
+        helper.assertTrue(Items.AIR != LegendsItems.EYE_OF_THE_DREAD.get(), "eye registered");
+        helper.succeed();
+    }
+}

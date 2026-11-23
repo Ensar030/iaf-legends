@@ -1,0 +1,96 @@
+package dev.ohnelags.iaflegends.gametest;
+
+import dev.ohnelags.iaflegends.IafLegends;
+import dev.ohnelags.iaflegends.dread.portal.DreadPortalTravel;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Smoke test on a real dedicated server (gradlew runSmokeServer): the real world has the Dreadlands dimension, which
+ * the gametest server lacks. Runs the portal journey into the real Dreadlands, samples the generated terrain, then stops.
+ * Only active with -Diaf_legends.smoketest=true; never shipped.
+ */
+@EventBusSubscriber(modid = IafLegends.MOD_ID)
+public final class SmokeTest {
+    private SmokeTest() {
+    }
+
+    @SubscribeEvent
+    public static void onStarted(ServerStartedEvent event) {
+        if (!Boolean.getBoolean("iaf_legends.smoketest")) {
+            return;
+        }
+        MinecraftServer server = event.getServer();
+        try {
+            ServerLevel dreadlands = server.getLevel(DreadPortalTravel.DREADLANDS);
+            check(dreadlands != null, "Dreadlands level missing");
+            String journey = PortalFlow.run(server.overworld(), new BlockPos(20000, 64, 20000), SmokeTest::check);
+            IafLegends.LOGGER.info("SMOKETEST journey: {}", journey);
+
+            // sample terrain and biomes of the Dreadlands
+            Map<String, Integer> surface = new HashMap<>();
+            Map<String, Integer> biomes = new HashMap<>();
+            for (int i = 0; i < 12; i++) {
+                for (int j = 0; j < 12; j++) {
+                    int x = 20000 + i * 160;
+                    int z = 20000 + j * 160;
+                    dreadlands.getChunk(x >> 4, z >> 4);
+                    int y = dreadlands.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) - 1;
+                    BlockState top = dreadlands.getBlockState(new BlockPos(x, y, z));
+                    surface.merge(top.getBlock().builtInRegistryHolder().key().location().toString(), 1, Integer::sum);
+                    biomes.merge(dreadlands.getBiome(new BlockPos(x, y, z)).unwrapKey().map(k -> k.location().toString()).orElse("?"), 1, Integer::sum);
+                }
+            }
+            IafLegends.LOGGER.info("SMOKETEST surface blocks: {}", surface);
+            IafLegends.LOGGER.info("SMOKETEST biomes: {}", biomes);
+            check(biomes.keySet().stream().allMatch(b -> b.startsWith("iaf_legends:")), "foreign biomes in the Dreadlands: " + biomes);
+
+            // structures generate in the real Dreadlands
+            BlockPos from = new BlockPos(20000, 80, 20000);
+            var structures = server.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+            for (String name : new String[]{"dread_citadel", "lich_spire", "frozen_crypt"}) {
+                var holder = structures.getHolderOrThrow(net.minecraft.resources.ResourceKey.create(
+                        net.minecraft.core.registries.Registries.STRUCTURE, IafLegends.id(name)));
+                var found = dreadlands.getChunkSource().getGenerator().findNearestMapStructure(dreadlands,
+                        net.minecraft.core.HolderSet.direct(holder), from, 100, false);
+                check(found != null, name + " not found in the Dreadlands");
+                IafLegends.LOGGER.info("SMOKETEST {} at {} ({} blocks away)", name, found.getFirst(),
+                        (int) Math.sqrt(found.getFirst().distSqr(from)));
+                if (name.equals("dread_citadel")) {
+                    BlockPos c = found.getFirst();
+                    for (int cx = -4; cx <= 4; cx++) {
+                        for (int cz = -4; cz <= 4; cz++) {
+                            dreadlands.getChunk((c.getX() >> 4) + cx, (c.getZ() >> 4) + cz);
+                        }
+                    }
+                    var queens = dreadlands.getEntitiesOfClass(dev.ohnelags.iaflegends.dread.entity.DreadQueen.class,
+                            new net.minecraft.world.phys.AABB(c).inflate(64, 128, 64));
+                    IafLegends.LOGGER.info("SMOKETEST queens in the citadel: {}", queens.size());
+                    check(queens.size() == 1 && queens.get(0).isDormant(), "citadel without its dormant queen: " + queens.size());
+                    BlockPos eye = dev.ohnelags.iaflegends.dread.item.EyeOfTheDreadItem.findCitadel(dreadlands, from);
+                    check(eye != null && eye.getX() >> 4 == c.getX() >> 4 && eye.getZ() >> 4 == c.getZ() >> 4,
+                            "the Eye of the Dread points elsewhere: " + eye);
+                }
+            }
+            IafLegends.LOGGER.info("SMOKETEST PASSED");
+        } catch (Throwable t) {
+            IafLegends.LOGGER.error("SMOKETEST FAILED", t);
+        }
+        server.halt(false);
+    }
+
+    private static void check(boolean ok, String message) {
+        if (!ok) {
+            throw new IllegalStateException(message);
+        }
+    }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "iaf_legends:block/dread_portal_ns"
+    },
+    "axis=z": {
+      "model": "iaf_legends:block/dread_portal_ew"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "id": "iceandfire:dread_stone"
+    },
+    "title": {
+      "translate": "advancements.iaf_legends.enter_dreadlands.title"
+    },
+    "description": {
+      "translate": "advancements.iaf_legends.enter_dreadlands.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "enter": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "iaf_legends:dreadlands"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "enter"
+    ]
+  ],
+  "parent": "iaf_legends:dread/awaken_portal"
+}

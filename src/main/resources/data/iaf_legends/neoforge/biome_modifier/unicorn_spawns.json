@@ -1,0 +1,5 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": ["minecraft:flower_forest", "minecraft:meadow", "minecraft:cherry_grove", "minecraft:sunflower_plains"],
+  "spawners": { "type": "iaf_legends:unicorn", "weight": 3, "minCount": 2, "maxCount": 3 }
+}

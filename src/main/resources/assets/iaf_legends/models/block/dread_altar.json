@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "iaf_legends:block/dread_altar_top",
+    "bottom": "iaf_legends:block/dread_altar_bottom",
+    "side": "iaf_legends:block/dread_altar_side"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "iaf_legends:dread_portal_shard"
+    },
+    "title": {
+      "translate": "advancements.iaf_legends.root.title"
+    },
+    "description": {
+      "translate": "advancements.iaf_legends.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "iceandfire:textures/block/dread_stone_bricks.png"
+  },
+  "criteria": {
+    "shard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "iaf_legends:dread_portal_shard"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "shard"
+    ]
+  ]
+}

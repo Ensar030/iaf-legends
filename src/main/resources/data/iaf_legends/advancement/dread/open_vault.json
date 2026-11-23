@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "iceandfire:dread_key"
+    },
+    "title": {
+      "translate": "advancements.iaf_legends.open_vault.title"
+    },
+    "description": {
+      "translate": "advancements.iaf_legends.open_vault.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "vault": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "iceandfire:dreadwood_planks_lock"
+              }
+            }
+          },
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": "iceandfire:dread_key"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "vault"
+    ]
+  ],
+  "parent": "iaf_legends:dread/enter_dreadlands"
+}

@@ -1,0 +1,55 @@
+package dev.ohnelags.iaflegends.registry;
+
+import com.iafenvoy.iceandfire.registry.IafItems;
+import dev.ohnelags.iaflegends.IafLegends;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class LegendsCreativeTab {
+    public static final DeferredRegister<CreativeModeTab> REGISTRY = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, IafLegends.MOD_ID);
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN = REGISTRY.register("main", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.iaf_legends"))
+            .icon(() -> LegendsItems.DREAD_PORTAL_SHARD.get().getDefaultInstance())
+            .displayItems((params, output) -> {
+                output.accept(LegendsItems.UNICORN_HORN.get());
+                output.accept(LegendsItems.UNICORN_BANNER_PATTERN.get());
+                params.holders().lookup(Registries.POTION).flatMap(potions -> potions.get(LegendsEffects.PURITY_POTION.getKey()))
+                        .ifPresent(purity -> {
+                            output.accept(PotionContents.createItemStack(Items.POTION, purity));
+                            output.accept(PotionContents.createItemStack(Items.SPLASH_POTION, purity));
+                            output.accept(PotionContents.createItemStack(Items.LINGERING_POTION, purity));
+                        });
+                output.accept(LegendsItems.UNICORN_SPAWN_EGG.get());
+                output.accept(LegendsItems.DREAD_PORTAL_SHARD.get());
+                output.accept(LegendsItems.DREAD_PORTAL_KEYSTONE.get());
+                // Ice and Fire items that this addon makes obtainable
+                output.accept(IafItems.DREAD_QUEEN_SWORD.get());
+                output.accept(IafItems.DREAD_QUEEN_STAFF.get());
+                output.accept(IafItems.LICH_STAFF.get());
+                output.accept(IafItems.DREAD_KEY.get());
+                output.accept(LegendsItems.DREAD_QUEEN_CROWN.get());
+                output.accept(LegendsItems.DREAD_QUEEN_HEART.get());
+                output.accept(LegendsItems.BLACK_FROST_SCALES.get());
+                output.accept(LegendsItems.BLACK_FROST_BLOOD.get());
+                output.accept(LegendsItems.FROSTBONE_HELMET.get());
+                output.accept(LegendsItems.FROSTBONE_CHESTPLATE.get());
+                output.accept(LegendsItems.FROSTBONE_LEGGINGS.get());
+                output.accept(LegendsItems.FROSTBONE_BOOTS.get());
+                output.accept(LegendsItems.DREADSTEEL_INGOT.get());
+                output.accept(LegendsItems.DREADSTEEL_SWORD.get());
+                output.accept(LegendsItems.EYE_OF_THE_DREAD.get());
+                output.accept(LegendsItems.DREAD_ALTAR.get());
+                output.accept(LegendsItems.DREAD_QUEEN_SPAWN_EGG.get());
+                output.accept(LegendsItems.BLACK_FROST_SPAWN_EGG.get());
+            })
+            .build());
+
+    private LegendsCreativeTab() {
+    }
+}

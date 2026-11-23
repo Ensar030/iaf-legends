@@ -1,0 +1,69 @@
+package dev.ohnelags.iaflegends.registry;
+
+import com.iafenvoy.iceandfire.entity.DreadQueenEntity;
+import com.iafenvoy.iceandfire.entity.IceDragonEntity;
+import com.iafenvoy.iceandfire.registry.IafAttributes;
+import dev.ohnelags.iaflegends.IafLegends;
+import dev.ohnelags.iaflegends.dread.entity.BlackFrost;
+import dev.ohnelags.iaflegends.dread.entity.DreadQueen;
+import dev.ohnelags.iaflegends.dread.entity.FrostOrb;
+import dev.ohnelags.iaflegends.unicorn.entity.Unicorn;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class LegendsEntities {
+    public static final DeferredRegister<EntityType<?>> REGISTRY = DeferredRegister.create(Registries.ENTITY_TYPE, IafLegends.MOD_ID);
+
+    /** Cryona, the Dread Queen. Built on the DreadQueenEntity that Ice and Fire CE ships but never registers. */
+    public static final DeferredHolder<EntityType<?>, EntityType<DreadQueen>> DREAD_QUEEN = REGISTRY.register("dread_queen",
+            () -> EntityType.Builder.of(DreadQueen::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F).clientTrackingRange(16).fireImmune()
+                    .build(IafLegends.id("dread_queen").toString()));
+
+    /** Black Frost, the undead ice dragon of the Dread Queen. Same base size as the Ice and Fire ice dragon. */
+    public static final DeferredHolder<EntityType<?>, EntityType<BlackFrost>> BLACK_FROST = REGISTRY.register("black_frost",
+            () -> EntityType.Builder.of(BlackFrost::new, MobCategory.MONSTER)
+                    .sized(0.78F, 1.2F).clientTrackingRange(16)
+                    .build(IafLegends.id("black_frost").toString()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FrostOrb>> FROST_ORB = REGISTRY.register("frost_orb",
+            () -> EntityType.Builder.<FrostOrb>of(FrostOrb::new, MobCategory.MISC)
+                    .sized(0.6F, 0.6F).clientTrackingRange(8).updateInterval(2)
+                    .build(IafLegends.id("frost_orb").toString()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Unicorn>> UNICORN = REGISTRY.register("unicorn",
+            () -> EntityType.Builder.of(Unicorn::new, MobCategory.CREATURE)
+                    .sized(1.3964844F, 1.6F).eyeHeight(1.52F).clientTrackingRange(10)
+                    .build(IafLegends.id("unicorn").toString()));
+
+    public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
+        event.register(UNICORN.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Unicorn::checkUnicornSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+    }
+
+    public static void registerAttributes(EntityAttributeCreationEvent event) {
+        event.put(UNICORN.get(), Unicorn.createAttributes().build());
+        event.put(DREAD_QUEEN.get(), DreadQueenEntity.bakeAttributes()
+                .add(Attributes.MAX_HEALTH, DreadQueen.DEFAULT_HEALTH)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .build());
+        event.put(BLACK_FROST.get(), IceDragonEntity.bakeAttributes().build());
+    }
+
+    public static void modifyAttributes(EntityAttributeModificationEvent event) {
+        // Ice and Fire adds this attribute to its own dragons only, but the dragon code reads it for every dragon.
+        event.add(BLACK_FROST.get(), IafAttributes.DRAGON_FORGE_SPEED, 0.025);
+    }
+
+    private LegendsEntities() {
+    }
+}

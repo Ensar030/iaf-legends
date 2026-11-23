@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "iaf_legends:block/dread_portal_keystone_top",
+    "side": "iaf_legends:block/dread_portal_keystone_9"
+  }
+}

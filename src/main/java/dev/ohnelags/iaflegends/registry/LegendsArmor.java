@@ -1,0 +1,52 @@
+package dev.ohnelags.iaflegends.registry;
+
+import dev.ohnelags.iaflegends.IafLegends;
+import net.minecraft.Util;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.neoforged.neoforge.common.SimpleTier;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.EnumMap;
+import java.util.List;
+
+public final class LegendsArmor {
+    public static final DeferredRegister<ArmorMaterial> MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, IafLegends.MOD_ID);
+
+    /** Crown of the Dread Queen: helmet only. */
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> DREAD_CROWN = MATERIALS.register("dread_crown", () -> new ArmorMaterial(
+            Util.make(new EnumMap<>(ArmorItem.Type.class), m -> {
+                m.put(ArmorItem.Type.HELMET, 4);
+                m.put(ArmorItem.Type.CHESTPLATE, 0);
+                m.put(ArmorItem.Type.LEGGINGS, 0);
+                m.put(ArmorItem.Type.BOOTS, 0);
+                m.put(ArmorItem.Type.BODY, 0);
+            }),
+            25, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Ingredient.of(LegendsItems.DREAD_QUEEN_HEART.get()),
+            List.of(new ArmorMaterial.Layer(IafLegends.id("dread_crown"))), 3.0F, 0.1F));
+
+    /** Frostbone: armour from the scales of Black Frost, a little stronger than dragon scale armour. */
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> FROSTBONE = MATERIALS.register("frostbone", () -> new ArmorMaterial(
+            Util.make(new EnumMap<>(ArmorItem.Type.class), m -> {
+                m.put(ArmorItem.Type.HELMET, 5);
+                m.put(ArmorItem.Type.CHESTPLATE, 9);
+                m.put(ArmorItem.Type.LEGGINGS, 7);
+                m.put(ArmorItem.Type.BOOTS, 5);
+                m.put(ArmorItem.Type.BODY, 11);
+            }),
+            18, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Ingredient.of(LegendsItems.BLACK_FROST_SCALES.get()),
+            List.of(new ArmorMaterial.Layer(IafLegends.id("frostbone"))), 3.5F, 0.15F));
+
+    /** Dreadsteel: forged from ice dragonsteel and the blood of Black Frost. */
+    public static final Tier DREADSTEEL = new SimpleTier(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 4000, 10.0F, 9.0F, 18,
+            () -> Ingredient.of(LegendsItems.DREADSTEEL_INGOT.get()));
+
+    private LegendsArmor() {
+    }
+}

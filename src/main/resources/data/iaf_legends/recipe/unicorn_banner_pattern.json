@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "minecraft:paper" },
+    { "item": "iaf_legends:unicorn_horn" }
+  ],
+  "result": { "id": "iaf_legends:unicorn_banner_pattern", "count": 1 }
+}

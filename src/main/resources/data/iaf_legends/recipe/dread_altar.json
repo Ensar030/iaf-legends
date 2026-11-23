@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CDC",
+    "DBD",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "iceandfire:dread_stone_bricks_chiseled"
+    },
+    "D": {
+      "item": "iceandfire:dread_shard"
+    },
+    "B": {
+      "item": "iceandfire:ice_dragon_blood"
+    }
+  },
+  "result": {
+    "id": "iaf_legends:dread_altar",
+    "count": 1
+  }
+}

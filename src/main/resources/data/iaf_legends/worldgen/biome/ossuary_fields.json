@@ -1,0 +1,79 @@
+{
+  "has_precipitation": true,
+  "temperature": -0.7,
+  "downfall": 0.4,
+  "effects": {
+    "sky_color": 922144,
+    "fog_color": 1974832,
+    "water_color": 2834268,
+    "water_fog_color": 660000,
+    "grass_color": 3951189,
+    "foliage_color": 3029572,
+    "particle": {
+      "options": {
+        "type": "minecraft:white_ash"
+      },
+      "probability": 0.012
+    },
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    },
+    "ambient_sound": "minecraft:ambient.soul_sand_valley.loop"
+  },
+  "carvers": {},
+  "creature_spawn_probability": 0.0,
+  "spawners": {
+    "monster": [
+      {
+        "type": "iceandfire:dread_ghoul",
+        "weight": 40,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "iceandfire:dread_thrall",
+        "weight": 40,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "iceandfire:dread_beast",
+        "weight": 15,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "iceandfire:dread_lich",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "misc": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:freeze_top_layer"
+    ]
+  ]
+}

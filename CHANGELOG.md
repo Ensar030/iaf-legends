@@ -1,0 +1,61 @@
+# Changelog
+
+## 0.3.0 (M3: Dread Update – die Dread Queen)
+- **Cryona, die Dread Queen:** eigenes GeckoLib-Modell (Kronenhelm mit offenem Visier, leuchtende Augen, Eisschwert, Kristallstab, weiße Schulterpanzer, wie im Wiki beschrieben). Animationen: ruhend, erwachen, Idle, gehen, Schlag, Zauber, Beschwören. In Phase 2 wechselt sie auf eine verletzte Textur.
+  - Sie wartet schlafend vor ihrem Thron. Kommt ein Spieler in Reichweite, erwacht sie und **beschwört sofort Black Frost**.
+  - **Phase 1:** Schwertschläge, Fächer aus 3 Frostkugeln (Schaden, Verlangsamung, Einfrieren), Wellen aus Thralls und Ghouls (höchstens 8 Diener), Frostnova gegen nahe Gegner. Dread-Verbündete bleiben verschont.
+  - **Phase 2 (unter 50 % HP):** 5 Frostkugeln, Dread Knights statt Thralls, ein Schneesturm (Langsamkeit und Dunkelheit für Spieler in 32 Blöcken). Sie **reitet zeitweise auf Black Frost**, und zwar auf dem Rücken: IaF würde Mitreiter sonst ins Maul nehmen. Ist Black Frost gefallen, **erweckt sie ihn einmal mit halber HP**.
+  - Sie bleibt an ihren Thron gebunden (Teleport zurück ab 40 Blöcken) und erholt sich ohne Gegner. Stirbt sie, sterben Black Frost und alle ihre Diener mit.
+- **Black Frost:** Kreaturen, die er oder die Queen töten, erheben sich als Dread-Diener der Queen (nach der Nekromantie-Regel von IaF). Sein Kadaver liefert Black-Frost-Schuppen, Black-Frost-Blut, Drachenknochen und Dread Shards.
+- **Drops und Items:**
+  - Die Queen droppt Schwert und Stab der Dreaded Queen (endlich erhältlich), die **Krone der Dread Queen** (Dread-Kreaturen greifen den Träger nicht an, frostimmun) und ihr **Herz**.
+  - Der **Stab der Dreaded Queen** hat jetzt eine Funktion: Er schießt 3 Frostkugeln, mit Abklingzeit.
+  - **Frostbein-Rüstung** aus den Schuppen, stärker als Drachenschuppen und frostimmun. Mit vollem Set erfrieren Angreifer.
+  - **Dreadstahl:** Eis-Drachenstahl plus Black-Frost-Blut in der Eis-Dragonforge von IaF. Daraus gibt es das **Dreadstahlschwert**, dessen Treffer einfrieren.
+  - **Auge des Dread** (Ender-Auge plus Dread Shards): fliegt in den Dreadlands zur nächsten Citadel.
+  - **Dread-Altar:** Eine Lich-Stab-Opfergabe ruft die Queen in den Dreadlands erneut, aber nur, wenn keine Queen in der Nähe ist.
+- **Strukturen in den Dreadlands:**
+  - **Dread-Zitadelle:** 41×41, Mauern, 4 Türme mit Schatztruhen, Thron-Podest unter offenem Himmel für den Drachenkampf.
+  - **Lich-Turm:** 3 Spawner, Truhen und ein Lich auf der Spitze.
+  - **Gefrorene Gruft:** unterirdisch, mit Eingangsschrein und Leiterschacht. Das Gewölbe liegt hinter einer Wand aus Dreadwood-Schlössern, die sich nur mit dem **Gravemaster's Key** öffnet. Damit hat der Schlüssel endlich eine Funktion.
+- **Advancements:** Scherbe gefunden, Portal erweckt, Dreadlands betreten, Gewölbe geöffnet, Zitadelle betreten, Queen besiegt, Dreadstahl geschmiedet.
+- Tools:
+  - `tools/queen_texture.py`, `tools/build_structures.py` (die drei Strukturen als NBT), `tools/gen_dread_data.py` (Worldgen, Loot, Rezepte, Advancements), `tools/dread_item_textures.py`
+  - Modellquelle: `blockbench/dread_queen.bbmodel`
+- Tests:
+  - 24 Gametests, alle bestanden. Neu: Phase 2 und die einmalige Erweckung, Diener-Limit und Kommandant, Frostkugel und Nova (Verbündete verschont), Black Frost erhebt Getötete, Reiten auf dem Rücken, Queen- und Kadaver-Loot, Stab mit Abklingzeit, Krone und Frostbein-Set, Altar, möblierte Strukturen und das Gewölbe mit Schlüssel, Rezepte und Advancements.
+  - Smoke-Test auf einem echten Server: Citadel, Turm und Gruft generieren in den Dreadlands, die Citadel enthält die schlafende Queen, und das Auge findet die Citadel.
+
+## 0.2.0 (M2: Portal und Dreadlands)
+- **Dread-Portal in jedem Mausoleum:** Das IaF-Mausoleum bekommt per Datapack-Override (`template_pool/mausoleum/start_pool.json` → `iaf_legends:mausoleum/building`) einen Portalrahmen hinter dem Altar der hinteren Halle. Der Rahmen ist 5×6 groß, aus gemeißelten Dread-Ziegeln, mit einem **Dread-Portal-Schlussstein** in der Mitte der unteren Reihe. Der Schlussstein ist unzerstörbar.
+- **Dread-Portalscherben:** gibt es nur in Mausoleum-Kisten, **höchstens 2 pro Mausoleum**. Beim ersten Öffnen einer Kiste würfelt das Mausoleum, wie viele Scherben es versteckt: die erste mit 75 %, eine zweite mit 5 %. Danach steckt eine noch versteckte Scherbe mit 30 % in jeder weiteren geöffneten Kiste. Die Zählung pro Struktur wird gespeichert (`PortalShardData`). Kisten außerhalb eines echten Mausoleums geben nie eine Scherbe.
+- **Aktivierung:** Rechtsklick setzt eine Scherbe ein, Schleichen plus Rechtsklick so viele wie möglich. Die Fassungen leuchten auf, und mit der 9. Scherbe erwacht das Portal dauerhaft. Ein beschädigter Rahmen nimmt keine Scherben an; ein Rechtsklick auf den aktiven Schlussstein entzündet das Portal neu.
+- **Reise:** wie beim Netherportal mit Verzögerung und Übelkeitseffekt. Das Ziel liegt auf denselben X/Z-Koordinaten in den Dreadlands. Beim ersten Durchgang entstehen dort eine Plattform und ein gekoppeltes Rückportal. Das Rückportal führt zurück zum Mausoleum-Portal, spätere Reisen nutzen das bestehende Paar.
+- **Dimension Dreadlands:** ewige Nacht (`fixed_time` 18000), Dread Stone statt Stein, gefrorene Seen und Meere, Schneefall und Ascheflocken. Kompass und Uhr spielen verrückt (`natural: false`). Gelände aus dem Overworld-Noise-Router, Meeresspiegel 40.
+  - Biome: **Dread-Ödnis**, **Dreadwood-Wald** (hier wächst endlich das IaF-Dreadwood, inklusive großer Bäume), **Schwarzer Gletscher** (Eisspitzen), **Gebeinfelder**.
+  - In den Biomen spawnen die IaF-Dread-Mobs natürlich (Thrall, Ghoul, Beast, Scuttler, Knight, Lich).
+- **Lich-Stab:** Liches, die ein Spieler tötet, droppen mit 5 % ihren Stab (Global Loot Modifier).
+- Tools: `tools/patch_mausoleum.py` (setzt den Portalrahmen ins Mausoleum), `tools/gen_dreadlands.py` (Dimension, Biome, Noise), `tools/portal_textures.py`, `tools/nbt.py`
+- Tests:
+  - 13 Gametests. Darunter Lich-Stab, die Scherben-Statistik über 4000 Mausoleen und der komplette Ablauf an einem echten Mausoleum: Kisten plündern, 8 Scherben bleiben inaktiv, die 9. erweckt das Portal, Hin- und Rückreise, die zweite Reise nutzt das bestehende Paar. Der Gametest-Server hat keine Datapack-Dimensionen, deshalb führt das Portal dort ersatzweise ins End.
+  - **Smoke-Test** `gradlew runSmokeServer` auf einem echten Dedicated Server: dieselbe Reise in die echten Dreadlands plus eine Gelände- und Biom-Stichprobe. Bestanden; alle vier Biome kommen vor.
+
+## 0.1.0 (M1: Unicorn)
+- **Einhorn** (`iaf_legends:unicorn`): GeckoLib-Modell, gebaut in Blockbench (Quelle: `blockbench/unicorn.bbmodel`), Mähne in Grau, Pink oder Gelb (laut Wiki). Animationen: Idle, Schritt, Galopp, Grasen. Der Kopf folgt dem Blick.
+  - Spawnt in Blumenwald, Wiese, Kirschhain und Sonnenblumenebene (2–3 Tiere, Gewicht 3); abschaltbar über `unicorn.enabled`.
+  - Wird wie ein Pferd gezähmt. Gezähmt lässt es sich **ohne Sattel** reiten.
+  - Wilde Einhörner weichen Monstern aus.
+  - **Heilende Aura** (alle 3 s, Radius 6): Ein gezähmtes Einhorn heilt seinen Besitzer und dessen Haustiere, ein wildes heilt Tiere in der Nähe. Monster heilt es nie.
+  - Fohlen erben die Mähnenfarbe eines Elternteils.
+- **Einhorn-Horn**: droppt nur, wenn ein Spieler ein erwachsenes Einhorn tötet; dazu 0–2 Leder.
+- **Trank der Reinheit** (Seltsamer Trank + Einhorn-Horn, auch als Wurf- und Verweiltrank): entfernt sofort alle negativen Effekte, positive bleiben.
+- **Einhorn-Bannermuster** (Papier + Horn): nutzt die Bannertextur, die IaF CE mitliefert, aber nie registriert hat.
+- Texturen werden mit `tools/unicorn_texture.py` erzeugt.
+- Gametests: 9 Tests, alle bestanden (Mähnenfarben, Reiten ohne Sattel, Speichern, Vererbung, Heilziele, Horn-Drop nur von Erwachsenen, Brauen und Reinigung, Banner, Rezept und Biome Modifier registriert)
+
+## 0.0.1 (M0, technisches Fundament)
+- Projekt, Config mit Schaltern pro Kategorie, Creative Tab, Datagen (Lang DE/EN, Item-Modelle), GeckoLib als Abhängigkeit
+- Dread Queen (`iaf_legends:dread_queen`): baut auf der CE-Klasse `DreadQueenEntity` auf, die nie registriert wurde. 750 HP, Queen-Schwert und -Stab. Sie spawnt ruhend und erwacht, sobald ein Spieler im Survival in Reichweite kommt (Standard 32 Blöcke). Dann beschwört sie genau einmal Black Frost. Stirbt sie, stirbt Black Frost mit ihr. Das Modell ist ein Platzhalter (Stray); das GeckoLib-Modell kommt in M3.
+- Black Frost (`iaf_legends:black_frost`): voller Ice-and-Fire-Eisdrache mit KI und Eisatem, Stufe 5, 500 HP, nicht zähmbar, mit den Dread-Mobs verbündet. Gerendert mit dem IaF-Eisdrachenmodell und der ungenutzten CE-Textur `black_frost.png`. Der Kadaver lässt sich wie bei jedem IaF-Drachen ernten.
+- Item `dread_portal_shard` (Funktion folgt in M2)
+- Gametests: Queen-Attribute und -Ausrüstung, Black Frost (Stufe, HP, Bündnis, 5 s KI-Tick), Erwachen und einmalige Beschwörung, Black Frost stirbt mit der Queen

@@ -1,0 +1,226 @@
+package dev.ohnelags.iaflegends.data;
+
+import dev.ohnelags.iaflegends.IafLegends;
+import dev.ohnelags.iaflegends.registry.LegendsBlocks;
+import dev.ohnelags.iaflegends.registry.LegendsEffects;
+import dev.ohnelags.iaflegends.registry.LegendsEntities;
+import net.minecraft.world.item.DyeColor;
+import dev.ohnelags.iaflegends.registry.LegendsItems;
+import net.minecraft.data.DataGenerator;
+import net.minecraft.data.PackOutput;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.common.data.LanguageProvider;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
+
+/** Data generation: run with {@code gradlew runData}, output goes to src/generated/resources. */
+@EventBusSubscriber(modid = IafLegends.MOD_ID)
+public final class LegendsDataGen {
+    @SubscribeEvent
+    public static void gather(GatherDataEvent event) {
+        DataGenerator gen = event.getGenerator();
+        PackOutput out = gen.getPackOutput();
+        ExistingFileHelper files = event.getExistingFileHelper();
+        gen.addProvider(event.includeClient(), new English(out));
+        gen.addProvider(event.includeClient(), new German(out));
+        gen.addProvider(event.includeClient(), new ItemModels(out, files));
+    }
+
+    static final class English extends LanguageProvider {
+        English(PackOutput out) {
+            super(out, IafLegends.MOD_ID, "en_us");
+        }
+
+        @Override
+        protected void addTranslations() {
+            add("itemGroup.iaf_legends", "Ice and Fire: Legends");
+            add(LegendsItems.DREAD_PORTAL_SHARD.get(), "Dread Portal Shard");
+            add(LegendsItems.DREAD_PORTAL_SHARD.get().getDescriptionId() + ".desc", "Nine of them awaken the portal beneath a mausoleum");
+            add(LegendsEntities.DREAD_QUEEN.get(), "Cryona, the Dread Queen");
+            add(LegendsEntities.BLACK_FROST.get(), "Black Frost");
+            add(LegendsItems.DREAD_QUEEN_SPAWN_EGG.get(), "Dread Queen Spawn Egg");
+            add(LegendsItems.BLACK_FROST_SPAWN_EGG.get(), "Black Frost Spawn Egg");
+
+            add(LegendsEntities.UNICORN.get(), "Unicorn");
+            add(LegendsItems.UNICORN_HORN.get(), "Unicorn Horn");
+            add(LegendsItems.UNICORN_BANNER_PATTERN.get(), "Banner Pattern");
+            add(LegendsItems.UNICORN_BANNER_PATTERN.get().getDescriptionId() + ".desc", "Unicorn");
+            add(LegendsItems.UNICORN_SPAWN_EGG.get(), "Unicorn Spawn Egg");
+            add(LegendsEffects.PURITY.get(), "Purity");
+            potion(this::add, "Potion of Purity", "Splash Potion of Purity", "Lingering Potion of Purity", "Arrow of Purity");
+            bannerColors(this::add, "Unicorn", ENGLISH_COLORS);
+
+            add(LegendsBlocks.DREAD_PORTAL_KEYSTONE.get(), "Dread Portal Keystone");
+            add(LegendsBlocks.DREAD_PORTAL.get(), "Dread Portal");
+            add("message.iaf_legends.portal.inserted", "Dread Portal Shards: %s / %s");
+            add("message.iaf_legends.portal.awakened", "The Dread Portal awakens...");
+            add("message.iaf_legends.portal.frame_broken", "The portal frame is broken");
+            add("message.iaf_legends.portal.blocked", "Something blocks the portal");
+            add("biome.iaf_legends.dread_wastes", "Dread Wastes");
+            add("biome.iaf_legends.dreadwood_forest", "Dreadwood Forest");
+            add("biome.iaf_legends.black_glacier", "Black Glacier");
+            add("biome.iaf_legends.ossuary_fields", "Ossuary Fields");
+            add("dimension.iaf_legends.dreadlands", "The Dreadlands");
+
+            add(LegendsEntities.FROST_ORB.get(), "Frost Orb");
+            add(LegendsItems.DREAD_QUEEN_CROWN.get(), "Crown of the Dread Queen");
+            add(LegendsItems.DREAD_QUEEN_CROWN.get().getDescriptionId() + ".desc", "Dread creatures do not attack its wearer");
+            add(LegendsItems.DREAD_QUEEN_HEART.get(), "Heart of the Dread Queen");
+            add(LegendsItems.DREAD_QUEEN_HEART.get().getDescriptionId() + ".desc", "Still cold. Still beating.");
+            add(LegendsItems.BLACK_FROST_SCALES.get(), "Black Frost Scales");
+            add(LegendsItems.BLACK_FROST_BLOOD.get(), "Black Frost Blood");
+            add(LegendsItems.BLACK_FROST_BLOOD.get().getDescriptionId() + ".desc", "Forges ice dragonsteel into Dreadsteel");
+            for (var item : new net.minecraft.world.item.Item[]{LegendsItems.FROSTBONE_HELMET.get(), LegendsItems.FROSTBONE_CHESTPLATE.get(),
+                    LegendsItems.FROSTBONE_LEGGINGS.get(), LegendsItems.FROSTBONE_BOOTS.get()}) {
+                add(item.getDescriptionId() + ".desc", "Full set: attackers freeze");
+            }
+            add(LegendsItems.FROSTBONE_HELMET.get(), "Frostbone Helmet");
+            add(LegendsItems.FROSTBONE_CHESTPLATE.get(), "Frostbone Chestplate");
+            add(LegendsItems.FROSTBONE_LEGGINGS.get(), "Frostbone Leggings");
+            add(LegendsItems.FROSTBONE_BOOTS.get(), "Frostbone Boots");
+            add(LegendsItems.DREADSTEEL_INGOT.get(), "Dreadsteel Ingot");
+            add(LegendsItems.DREADSTEEL_SWORD.get(), "Dreadsteel Sword");
+            add(LegendsItems.DREADSTEEL_SWORD.get().getDescriptionId() + ".desc", "Every hit freezes the target");
+            add(LegendsItems.EYE_OF_THE_DREAD.get(), "Eye of the Dread");
+            add(LegendsItems.EYE_OF_THE_DREAD.get().getDescriptionId() + ".desc", "Leads to the Dread Citadel in the Dreadlands");
+            add(LegendsBlocks.DREAD_ALTAR.get(), "Dread Altar");
+            add("message.iaf_legends.eye.wrong_dimension", "The eye only sees in the Dreadlands");
+            add("message.iaf_legends.eye.nothing", "The eye finds no citadel");
+            add("message.iaf_legends.altar.wrong_dimension", "The altar only answers in the Dreadlands");
+            add("message.iaf_legends.altar.queen_near", "The Dread Queen is already near");
+            advancement(this::add, "root", "Ice and Fire: Legends", "Find a Dread Portal Shard in a mausoleum");
+            advancement(this::add, "awaken_portal", "Nine Shards", "Set a shard into a Dread Portal Keystone");
+            advancement(this::add, "enter_dreadlands", "Eternal Night", "Step through a Dread Portal into the Dreadlands");
+            advancement(this::add, "open_vault", "Gravemaster", "Open a crypt vault with a Gravemaster's Key");
+            advancement(this::add, "find_citadel", "The Frozen Throne", "Enter the Dread Citadel");
+            advancement(this::add, "defeat_queen", "Long Live the Queen?", "Defeat Cryona, the Dread Queen");
+            advancement(this::add, "dreadsteel", "Colder than Steel", "Forge Dreadsteel with the blood of Black Frost");
+        }
+    }
+
+    static void advancement(java.util.function.BiConsumer<String, String> add, String name, String title, String description) {
+        add.accept("advancements.iaf_legends." + name + ".title", title);
+        add.accept("advancements.iaf_legends." + name + ".description", description);
+    }
+
+    /** Pattern names per dye colour, in DyeColor order. */
+    static final String[] ENGLISH_COLORS = {"White", "Orange", "Magenta", "Light Blue", "Yellow", "Lime", "Pink", "Gray",
+            "Light Gray", "Cyan", "Purple", "Blue", "Brown", "Green", "Red", "Black"};
+    static final String[] GERMAN_COLORS = {"Weißes", "Oranges", "Magenta", "Hellblaues", "Gelbes", "Hellgrünes", "Rosa", "Graues",
+            "Hellgraues", "Türkises", "Violettes", "Blaues", "Braunes", "Grünes", "Rotes", "Schwarzes"};
+
+    static void bannerColors(java.util.function.BiConsumer<String, String> add, String name, String[] colors) {
+        for (DyeColor color : DyeColor.values()) {
+            add.accept("block.iaf_legends.banner.unicorn." + color.getName(), colors[color.getId()] + " " + name);
+        }
+    }
+
+    static void potion(java.util.function.BiConsumer<String, String> add, String potion, String splash, String lingering, String arrow) {
+        add.accept("item.minecraft.potion.effect.purity", potion);
+        add.accept("item.minecraft.splash_potion.effect.purity", splash);
+        add.accept("item.minecraft.lingering_potion.effect.purity", lingering);
+        add.accept("item.minecraft.tipped_arrow.effect.purity", arrow);
+    }
+
+    static final class German extends LanguageProvider {
+        German(PackOutput out) {
+            super(out, IafLegends.MOD_ID, "de_de");
+        }
+
+        @Override
+        protected void addTranslations() {
+            add("itemGroup.iaf_legends", "Ice and Fire: Legends");
+            add(LegendsItems.DREAD_PORTAL_SHARD.get(), "Dread-Portalscherbe");
+            add(LegendsItems.DREAD_PORTAL_SHARD.get().getDescriptionId() + ".desc", "Neun davon erwecken das Portal unter einem Mausoleum");
+            add(LegendsEntities.DREAD_QUEEN.get(), "Cryona, die Dread Queen");
+            add(LegendsEntities.BLACK_FROST.get(), "Black Frost");
+            add(LegendsItems.DREAD_QUEEN_SPAWN_EGG.get(), "Dread-Queen-Spawn-Ei");
+            add(LegendsItems.BLACK_FROST_SPAWN_EGG.get(), "Black-Frost-Spawn-Ei");
+
+            add(LegendsEntities.UNICORN.get(), "Einhorn");
+            add(LegendsItems.UNICORN_HORN.get(), "Einhorn-Horn");
+            add(LegendsItems.UNICORN_BANNER_PATTERN.get(), "Bannervorlage");
+            add(LegendsItems.UNICORN_BANNER_PATTERN.get().getDescriptionId() + ".desc", "Einhorn");
+            add(LegendsItems.UNICORN_SPAWN_EGG.get(), "Einhorn-Spawn-Ei");
+            add(LegendsEffects.PURITY.get(), "Reinheit");
+            potion(this::add, "Trank der Reinheit", "Wurftrank der Reinheit", "Verweiltrank der Reinheit", "Pfeil der Reinheit");
+            bannerColors(this::add, "Einhorn", GERMAN_COLORS);
+
+            add(LegendsBlocks.DREAD_PORTAL_KEYSTONE.get(), "Dread-Portal-Schlussstein");
+            add(LegendsBlocks.DREAD_PORTAL.get(), "Dread-Portal");
+            add("message.iaf_legends.portal.inserted", "Dread-Portalscherben: %s / %s");
+            add("message.iaf_legends.portal.awakened", "Das Dread-Portal erwacht ...");
+            add("message.iaf_legends.portal.frame_broken", "Der Portalrahmen ist beschädigt");
+            add("message.iaf_legends.portal.blocked", "Etwas blockiert das Portal");
+            add("biome.iaf_legends.dread_wastes", "Dread-Ödnis");
+            add("biome.iaf_legends.dreadwood_forest", "Dreadwood-Wald");
+            add("biome.iaf_legends.black_glacier", "Schwarzer Gletscher");
+            add("biome.iaf_legends.ossuary_fields", "Gebeinfelder");
+            add("dimension.iaf_legends.dreadlands", "Die Dreadlands");
+
+            add(LegendsEntities.FROST_ORB.get(), "Frostkugel");
+            add(LegendsItems.DREAD_QUEEN_CROWN.get(), "Krone der Dread Queen");
+            add(LegendsItems.DREAD_QUEEN_CROWN.get().getDescriptionId() + ".desc", "Dread-Kreaturen greifen den Träger nicht an");
+            add(LegendsItems.DREAD_QUEEN_HEART.get(), "Herz der Dread Queen");
+            add(LegendsItems.DREAD_QUEEN_HEART.get().getDescriptionId() + ".desc", "Noch kalt. Es schlägt noch.");
+            add(LegendsItems.BLACK_FROST_SCALES.get(), "Black-Frost-Schuppen");
+            add(LegendsItems.BLACK_FROST_BLOOD.get(), "Black-Frost-Blut");
+            add(LegendsItems.BLACK_FROST_BLOOD.get().getDescriptionId() + ".desc", "Schmiedet Eis-Drachenstahl zu Dreadstahl");
+            for (var item : new net.minecraft.world.item.Item[]{LegendsItems.FROSTBONE_HELMET.get(), LegendsItems.FROSTBONE_CHESTPLATE.get(),
+                    LegendsItems.FROSTBONE_LEGGINGS.get(), LegendsItems.FROSTBONE_BOOTS.get()}) {
+                add(item.getDescriptionId() + ".desc", "Volles Set: Angreifer erfrieren");
+            }
+            add(LegendsItems.FROSTBONE_HELMET.get(), "Frostbein-Helm");
+            add(LegendsItems.FROSTBONE_CHESTPLATE.get(), "Frostbein-Brustpanzer");
+            add(LegendsItems.FROSTBONE_LEGGINGS.get(), "Frostbein-Beinschutz");
+            add(LegendsItems.FROSTBONE_BOOTS.get(), "Frostbein-Stiefel");
+            add(LegendsItems.DREADSTEEL_INGOT.get(), "Dreadstahlbarren");
+            add(LegendsItems.DREADSTEEL_SWORD.get(), "Dreadstahlschwert");
+            add(LegendsItems.DREADSTEEL_SWORD.get().getDescriptionId() + ".desc", "Jeder Treffer lässt das Ziel erfrieren");
+            add(LegendsItems.EYE_OF_THE_DREAD.get(), "Auge des Dread");
+            add(LegendsItems.EYE_OF_THE_DREAD.get().getDescriptionId() + ".desc", "Führt in den Dreadlands zur Dread-Zitadelle");
+            add(LegendsBlocks.DREAD_ALTAR.get(), "Dread-Altar");
+            add("message.iaf_legends.eye.wrong_dimension", "Das Auge sieht nur in den Dreadlands");
+            add("message.iaf_legends.eye.nothing", "Das Auge findet keine Zitadelle");
+            add("message.iaf_legends.altar.wrong_dimension", "Der Altar antwortet nur in den Dreadlands");
+            add("message.iaf_legends.altar.queen_near", "Die Dread Queen ist bereits in der Nähe");
+            advancement(this::add, "root", "Ice and Fire: Legends", "Finde eine Dread-Portalscherbe in einem Mausoleum");
+            advancement(this::add, "awaken_portal", "Neun Scherben", "Setze eine Scherbe in einen Dread-Portal-Schlussstein");
+            advancement(this::add, "enter_dreadlands", "Ewige Nacht", "Betritt durch ein Dread-Portal die Dreadlands");
+            advancement(this::add, "open_vault", "Totengräber", "Öffne ein Gruftgewölbe mit einem Gravemaster's Key");
+            advancement(this::add, "find_citadel", "Der gefrorene Thron", "Betritt die Dread-Zitadelle");
+            advancement(this::add, "defeat_queen", "Lang lebe die Königin?", "Besiege Cryona, die Dread Queen");
+            advancement(this::add, "dreadsteel", "Kälter als Stahl", "Schmiede Dreadstahl mit dem Blut von Black Frost");
+        }
+    }
+
+    static final class ItemModels extends ItemModelProvider {
+        ItemModels(PackOutput out, ExistingFileHelper files) {
+            super(out, IafLegends.MOD_ID, files);
+        }
+
+        @Override
+        protected void registerModels() {
+            basicItem(LegendsItems.DREAD_PORTAL_SHARD.get());
+            basicItem(LegendsItems.UNICORN_HORN.get());
+            basicItem(LegendsItems.UNICORN_BANNER_PATTERN.get());
+            spawnEggItem(LegendsItems.UNICORN_SPAWN_EGG.get());
+            withExistingParent("dread_portal_keystone", modLoc("block/dread_portal_keystone_0"));
+            withExistingParent("dread_altar", modLoc("block/dread_altar"));
+            for (var item : new net.minecraft.world.item.Item[]{LegendsItems.DREAD_QUEEN_CROWN.get(), LegendsItems.DREAD_QUEEN_HEART.get(),
+                    LegendsItems.BLACK_FROST_SCALES.get(), LegendsItems.BLACK_FROST_BLOOD.get(), LegendsItems.FROSTBONE_HELMET.get(),
+                    LegendsItems.FROSTBONE_CHESTPLATE.get(), LegendsItems.FROSTBONE_LEGGINGS.get(), LegendsItems.FROSTBONE_BOOTS.get(),
+                    LegendsItems.DREADSTEEL_INGOT.get(), LegendsItems.EYE_OF_THE_DREAD.get()}) {
+                basicItem(item);
+            }
+            handheldItem(LegendsItems.DREADSTEEL_SWORD.get());
+            spawnEggItem(LegendsItems.DREAD_QUEEN_SPAWN_EGG.get());
+            spawnEggItem(LegendsItems.BLACK_FROST_SPAWN_EGG.get());
+        }
+    }
+
+    private LegendsDataGen() {
+    }
+}

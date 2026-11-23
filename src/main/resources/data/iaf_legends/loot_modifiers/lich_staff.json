@@ -1,0 +1,7 @@
+{
+  "type": "iaf_legends:lich_staff",
+  "conditions": [
+    { "condition": "neoforge:loot_table_id", "loot_table_id": "iceandfire:entities/dread_lich" },
+    { "condition": "minecraft:killed_by_player" }
+  ]
+}

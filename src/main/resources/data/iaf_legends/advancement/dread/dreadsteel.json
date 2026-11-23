@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "iaf_legends:dreadsteel_ingot"
+    },
+    "title": {
+      "translate": "advancements.iaf_legends.dreadsteel.title"
+    },
+    "description": {
+      "translate": "advancements.iaf_legends.dreadsteel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "iaf_legends:dreadsteel_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ingot"
+    ]
+  ],
+  "parent": "iaf_legends:dread/defeat_queen"
+}

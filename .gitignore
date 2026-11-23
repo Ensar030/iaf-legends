@@ -1,0 +1,10 @@
+.gradle/
+build/
+run/
+run-client/
+run-smoke/
+libs/
+*.iml
+.idea/
+*.log
+src/generated/resources/.cache/

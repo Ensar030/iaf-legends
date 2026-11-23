@@ -1,0 +1,19 @@
+package dev.ohnelags.iaflegends.registry;
+
+import dev.ohnelags.iaflegends.IafLegends;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.entity.BannerPattern;
+
+/**
+ * Banner patterns are data-driven (data/iaf_legends/banner_pattern/*.json).
+ * The unicorn pattern uses the texture Ice and Fire CE ships but never registered (iceandfire:entity/banner/unicorn).
+ */
+public final class LegendsBannerPatterns {
+    public static final ResourceKey<BannerPattern> UNICORN = ResourceKey.create(Registries.BANNER_PATTERN, IafLegends.id("unicorn"));
+    public static final TagKey<BannerPattern> UNICORN_PATTERN_ITEM = TagKey.create(Registries.BANNER_PATTERN, IafLegends.id("pattern_item/unicorn"));
+
+    private LegendsBannerPatterns() {
+    }
+}

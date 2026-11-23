@@ -1,0 +1,77 @@
+package dev.ohnelags.iaflegends.registry;
+
+import dev.ohnelags.iaflegends.IafLegends;
+import dev.ohnelags.iaflegends.common.DescribedArmorItem;
+import dev.ohnelags.iaflegends.common.DescribedItem;
+import dev.ohnelags.iaflegends.dread.item.DreadsteelSwordItem;
+import dev.ohnelags.iaflegends.dread.item.EyeOfTheDreadItem;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.BannerPatternItem;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class LegendsItems {
+    public static final DeferredRegister.Items REGISTRY = DeferredRegister.createItems(IafLegends.MOD_ID);
+
+    /** Found only in mausoleum chests (at most 2 per mausoleum); 9 of them activate a Dread Portal. */
+    public static final DeferredItem<Item> DREAD_PORTAL_SHARD = REGISTRY.register("dread_portal_shard",
+            () -> new DescribedItem(new Item.Properties().rarity(Rarity.RARE).fireResistant()));
+    public static final DeferredItem<BlockItem> DREAD_PORTAL_KEYSTONE = REGISTRY.registerSimpleBlockItem(LegendsBlocks.DREAD_PORTAL_KEYSTONE,
+            new Item.Properties().rarity(Rarity.EPIC));
+
+    // --- Unicorn ---
+    /** Dropped by adult unicorns; brews into the Potion of Purity and crafts the Unicorn banner pattern. */
+    public static final DeferredItem<Item> UNICORN_HORN = REGISTRY.registerSimpleItem("unicorn_horn",
+            new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<BannerPatternItem> UNICORN_BANNER_PATTERN = REGISTRY.register("unicorn_banner_pattern",
+            () -> new BannerPatternItem(LegendsBannerPatterns.UNICORN_PATTERN_ITEM, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<DeferredSpawnEggItem> UNICORN_SPAWN_EGG = REGISTRY.register("unicorn_spawn_egg",
+            () -> new DeferredSpawnEggItem(LegendsEntities.UNICORN, 0xF6F4FA, 0xF29AC8, new Item.Properties()));
+
+    // --- Dread ---
+    public static final DeferredItem<DeferredSpawnEggItem> DREAD_QUEEN_SPAWN_EGG = REGISTRY.register("dread_queen_spawn_egg",
+            () -> new DeferredSpawnEggItem(LegendsEntities.DREAD_QUEEN, 0x1B2A3F, 0x8FD3FF, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> BLACK_FROST_SPAWN_EGG = REGISTRY.register("black_frost_spawn_egg",
+            () -> new DeferredSpawnEggItem(LegendsEntities.BLACK_FROST, 0x0E1620, 0x5FA8D3, new Item.Properties()));
+
+    // queen drops
+    public static final DeferredItem<ArmorItem> DREAD_QUEEN_CROWN = REGISTRY.register("dread_queen_crown",
+            () -> new DescribedArmorItem(LegendsArmor.DREAD_CROWN, ArmorItem.Type.HELMET,
+                    new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(40)).rarity(Rarity.EPIC).fireResistant()));
+    public static final DeferredItem<Item> DREAD_QUEEN_HEART = REGISTRY.register("dread_queen_heart",
+            () -> new DescribedItem(new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
+
+    // Black Frost drops
+    public static final DeferredItem<Item> BLACK_FROST_SCALES = REGISTRY.registerSimpleItem("black_frost_scales",
+            new Item.Properties().rarity(Rarity.RARE));
+    public static final DeferredItem<Item> BLACK_FROST_BLOOD = REGISTRY.register("black_frost_blood",
+            () -> new DescribedItem(new Item.Properties().rarity(Rarity.RARE)));
+    public static final DeferredItem<ArmorItem> FROSTBONE_HELMET = frostbone("frostbone_helmet", ArmorItem.Type.HELMET);
+    public static final DeferredItem<ArmorItem> FROSTBONE_CHESTPLATE = frostbone("frostbone_chestplate", ArmorItem.Type.CHESTPLATE);
+    public static final DeferredItem<ArmorItem> FROSTBONE_LEGGINGS = frostbone("frostbone_leggings", ArmorItem.Type.LEGGINGS);
+    public static final DeferredItem<ArmorItem> FROSTBONE_BOOTS = frostbone("frostbone_boots", ArmorItem.Type.BOOTS);
+    public static final DeferredItem<Item> DREADSTEEL_INGOT = REGISTRY.registerSimpleItem("dreadsteel_ingot",
+            new Item.Properties().rarity(Rarity.RARE).fireResistant());
+    public static final DeferredItem<SwordItem> DREADSTEEL_SWORD = REGISTRY.register("dreadsteel_sword",
+            () -> new DreadsteelSwordItem(LegendsArmor.DREADSTEEL, new Item.Properties().rarity(Rarity.EPIC).fireResistant()
+                    .attributes(SwordItem.createAttributes(LegendsArmor.DREADSTEEL, 3, -2.4F))));
+
+    // finding the queen
+    public static final DeferredItem<Item> EYE_OF_THE_DREAD = REGISTRY.register("eye_of_the_dread",
+            () -> new EyeOfTheDreadItem(new Item.Properties().rarity(Rarity.RARE)));
+    public static final DeferredItem<BlockItem> DREAD_ALTAR = REGISTRY.registerSimpleBlockItem(LegendsBlocks.DREAD_ALTAR,
+            new Item.Properties().rarity(Rarity.EPIC));
+
+    private static DeferredItem<ArmorItem> frostbone(String name, ArmorItem.Type type) {
+        return REGISTRY.register(name, () -> new DescribedArmorItem(LegendsArmor.FROSTBONE, type,
+                new Item.Properties().durability(type.getDurability(38)).rarity(Rarity.RARE)));
+    }
+
+    private LegendsItems() {
+    }
+}

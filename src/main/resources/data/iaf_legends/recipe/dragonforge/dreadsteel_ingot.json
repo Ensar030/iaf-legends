@@ -1,0 +1,14 @@
+{
+  "type": "iceandfire:dragonforge",
+  "dragonType": "ice",
+  "cookTime": 1500,
+  "input": {
+    "item": "iceandfire:dragonsteel_ice_ingot"
+  },
+  "blood": {
+    "item": "iaf_legends:black_frost_blood"
+  },
+  "result": {
+    "id": "iaf_legends:dreadsteel_ingot"
+  }
+}

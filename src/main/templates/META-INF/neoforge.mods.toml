@@ -1,0 +1,43 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "LGPL-3.0-only"
+issueTrackerURL = ""
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "OhneLags"
+credits = "Ice and Fire by Alexthe666, Community Edition by IAFEnvoy and contributors"
+description = '''Continues Ice and Fire: adds the long-announced "upcoming" content to Ice and Fire Community Edition.
+The Dread Queen and the Dreadlands, Kraken, Werewolves, Vampires, Goblins, the Ifrit, Automatons and Unicorns.'''
+
+[[dependencies."${mod_id}"]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version},1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "iceandfire"
+type = "required"
+reason = "This is an addon for Ice and Fire Community Edition."
+versionRange = "[2.2,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "geckolib"
+type = "required"
+reason = "Models and animations of the new creatures."
+versionRange = "[${geckolib_version},)"
+ordering = "AFTER"
+side = "BOTH"

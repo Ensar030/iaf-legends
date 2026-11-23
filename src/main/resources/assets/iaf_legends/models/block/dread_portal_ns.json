@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/nether_portal_ns",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "iaf_legends:block/dread_portal",
+    "portal": "iaf_legends:block/dread_portal"
+  }
+}

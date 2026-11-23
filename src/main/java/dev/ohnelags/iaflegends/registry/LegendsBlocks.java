@@ -1,0 +1,51 @@
+package dev.ohnelags.iaflegends.registry;
+
+import dev.ohnelags.iaflegends.IafLegends;
+import dev.ohnelags.iaflegends.dread.block.DreadAltarBlock;
+import dev.ohnelags.iaflegends.dread.portal.DreadPortalBlock;
+import dev.ohnelags.iaflegends.dread.portal.DreadPortalKeystoneBlock;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class LegendsBlocks {
+    public static final DeferredRegister.Blocks REGISTRY = DeferredRegister.createBlocks(IafLegends.MOD_ID);
+
+    /** Blocks a Dread Portal frame may be built from. */
+    public static final TagKey<Block> DREAD_PORTAL_FRAME = TagKey.create(Registries.BLOCK, IafLegends.id("dread_portal_frame"));
+
+    public static final DeferredBlock<DreadPortalKeystoneBlock> DREAD_PORTAL_KEYSTONE = REGISTRY.register("dread_portal_keystone",
+            () -> new DreadPortalKeystoneBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLUE)
+                    .strength(-1.0F, 3600000.0F)
+                    .sound(SoundType.STONE)
+                    .pushReaction(PushReaction.BLOCK)
+                    .lightLevel(state -> 2 + state.getValue(DreadPortalKeystoneBlock.SHARDS))));
+
+    public static final DeferredBlock<DreadPortalBlock> DREAD_PORTAL = REGISTRY.register("dread_portal",
+            () -> new DreadPortalBlock(BlockBehaviour.Properties.of()
+                    .noCollission()
+                    .noOcclusion()
+                    .strength(-1.0F, 3600000.0F)
+                    .sound(SoundType.GLASS)
+                    .lightLevel(state -> 11)
+                    .pushReaction(PushReaction.BLOCK)
+                    .noLootTable()));
+
+    public static final DeferredBlock<DreadAltarBlock> DREAD_ALTAR = REGISTRY.register("dread_altar",
+            () -> new DreadAltarBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLUE)
+                    .strength(30.0F, 1200.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.DEEPSLATE_BRICKS)
+                    .lightLevel(state -> 7)));
+
+    private LegendsBlocks() {
+    }
+}

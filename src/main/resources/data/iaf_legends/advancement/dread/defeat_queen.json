@@ -1,0 +1,39 @@
+{
+  "display": {
+    "icon": {
+      "id": "iaf_legends:dread_queen_crown"
+    },
+    "title": {
+      "translate": "advancements.iaf_legends.defeat_queen.title"
+    },
+    "description": {
+      "translate": "advancements.iaf_legends.defeat_queen.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "queen": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "iaf_legends:dread_queen"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "queen"
+    ]
+  ],
+  "parent": "iaf_legends:dread/find_citadel"
+}

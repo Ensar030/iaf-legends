@@ -1,0 +1,6 @@
+{
+  "type": "iaf_legends:portal_shard",
+  "conditions": [
+    { "condition": "neoforge:loot_table_id", "loot_table_id": "iceandfire:chest/mausoleum_chest" }
+  ]
+}

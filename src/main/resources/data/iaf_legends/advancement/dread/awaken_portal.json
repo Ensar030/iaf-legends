@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "iaf_legends:dread_portal_keystone"
+    },
+    "title": {
+      "translate": "advancements.iaf_legends.awaken_portal.title"
+    },
+    "description": {
+      "translate": "advancements.iaf_legends.awaken_portal.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "awaken": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "iaf_legends:dread_portal_keystone"
+              }
+            }
+          },
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": "iaf_legends:dread_portal_shard"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "awaken"
+    ]
+  ],
+  "parent": "iaf_legends:dread/root"
+}

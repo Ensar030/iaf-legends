@@ -1,0 +1,74 @@
+{
+  "variants": {
+    "axis=x,shards=0": {
+      "model": "iaf_legends:block/dread_portal_keystone_0"
+    },
+    "axis=x,shards=1": {
+      "model": "iaf_legends:block/dread_portal_keystone_1"
+    },
+    "axis=x,shards=2": {
+      "model": "iaf_legends:block/dread_portal_keystone_2"
+    },
+    "axis=x,shards=3": {
+      "model": "iaf_legends:block/dread_portal_keystone_3"
+    },
+    "axis=x,shards=4": {
+      "model": "iaf_legends:block/dread_portal_keystone_4"
+    },
+    "axis=x,shards=5": {
+      "model": "iaf_legends:block/dread_portal_keystone_5"
+    },
+    "axis=x,shards=6": {
+      "model": "iaf_legends:block/dread_portal_keystone_6"
+    },
+    "axis=x,shards=7": {
+      "model": "iaf_legends:block/dread_portal_keystone_7"
+    },
+    "axis=x,shards=8": {
+      "model": "iaf_legends:block/dread_portal_keystone_8"
+    },
+    "axis=x,shards=9": {
+      "model": "iaf_legends:block/dread_portal_keystone_9"
+    },
+    "axis=z,shards=0": {
+      "model": "iaf_legends:block/dread_portal_keystone_0",
+      "y": 90
+    },
+    "axis=z,shards=1": {
+      "model": "iaf_legends:block/dread_portal_keystone_1",
+      "y": 90
+    },
+    "axis=z,shards=2": {
+      "model": "iaf_legends:block/dread_portal_keystone_2",
+      "y": 90
+    },
+    "axis=z,shards=3": {
+      "model": "iaf_legends:block/dread_portal_keystone_3",
+      "y": 90
+    },
+    "axis=z,shards=4": {
+      "model": "iaf_legends:block/dread_portal_keystone_4",
+      "y": 90
+    },
+    "axis=z,shards=5": {
+      "model": "iaf_legends:block/dread_portal_keystone_5",
+      "y": 90
+    },
+    "axis=z,shards=6": {
+      "model": "iaf_legends:block/dread_portal_keystone_6",
+      "y": 90
+    },
+    "axis=z,shards=7": {
+      "model": "iaf_legends:block/dread_portal_keystone_7",
+      "y": 90
+    },
+    "axis=z,shards=8": {
+      "model": "iaf_legends:block/dread_portal_keystone_8",
+      "y": 90
+    },
+    "axis=z,shards=9": {
+      "model": "iaf_legends:block/dread_portal_keystone_9",
+      "y": 90
+    }
+  }
+}

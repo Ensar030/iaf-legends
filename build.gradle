@@ -1,0 +1,110 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = "${mod_version}+mc${minecraft_version}"
+group = 'dev.ohnelags'
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    maven {
+        name = 'GeckoLib'
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content { includeGroup 'software.bernie.geckolib' }
+    }
+}
+
+// Gametests live in their own source set: they run in the dev server but never ship in the jar.
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+configurations {
+    gametestImplementation.extendsFrom implementation
+}
+
+neoForge {
+    version = project.neo_version
+    addModdingDependenciesTo(sourceSets.gametest)
+
+    runs {
+        client {
+            client()
+            gameDirectory = project.file('run-client')
+        }
+        // Gametest server: uses the jars from run/mods (Ice and Fire CE, uranus, jupiter).
+        gameTestServer {
+            type = "gameTestServer"
+            sourceSet = sourceSets.gametest
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'iaf_legends'
+        }
+        // Smoke test on a real dedicated server (real world generation incl. the Dreadlands), see SmokeTest.java
+        smokeServer {
+            server()
+            sourceSet = sourceSets.gametest
+            gameDirectory = project.file('run-smoke')
+            programArguments.add '--nogui'
+            systemProperty 'iaf_legends.smoketest', 'true'
+        }
+        data {
+            data()
+            programArguments.addAll '--mod', project.mod_id, '--all',
+                    '--output', file('src/generated/resources/').getAbsolutePath(),
+                    '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+            sourceSet(sourceSets.gametest)
+        }
+    }
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+dependencies {
+    implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+    // Ice and Fire CE + its libraries (uranus, jupiter): compiled against the exact jars of the modpack.
+    compileOnly fileTree(dir: 'libs', include: ['*.jar'])
+    gametestCompileOnly fileTree(dir: 'libs', include: ['*.jar'])
+}
+
+// every gametest run starts from an empty world
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+    doFirst { delete 'run/world', 'run/gametestworld' }
+}
+tasks.matching { it.name == 'runSmokeServer' }.configureEach {
+    doFirst { delete 'run-smoke/world' }
+}
+
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+            minecraft_version: minecraft_version,
+            neo_version      : neo_version,
+            geckolib_version : geckolib_version,
+            mod_id           : mod_id,
+            mod_name         : mod_name,
+            mod_version      : mod_version,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

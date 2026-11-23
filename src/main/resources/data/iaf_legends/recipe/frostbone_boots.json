@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "S S",
+    "S S"
+  ],
+  "key": {
+    "S": {
+      "item": "iaf_legends:black_frost_scales"
+    }
+  },
+  "result": {
+    "id": "iaf_legends:frostbone_boots",
+    "count": 1
+  }
+}

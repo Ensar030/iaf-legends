@@ -1,0 +1,71 @@
+package dev.ohnelags.iaflegends.config;
+
+import net.neoforged.neoforge.common.ModConfigSpec;
+
+/**
+ * Common config. Each content category has its own section with an enable switch, so packs can turn categories off.
+ */
+public final class LegendsConfig {
+    public static final ModConfigSpec SPEC;
+
+    // Dread Queen & Dreadlands
+    public static final ModConfigSpec.BooleanValue DREAD_ENABLED;
+    public static final ModConfigSpec.DoubleValue DREAD_QUEEN_HEALTH;
+    public static final ModConfigSpec.DoubleValue DREAD_QUEEN_AWAKEN_RANGE;
+    public static final ModConfigSpec.DoubleValue BLACK_FROST_HEALTH;
+    public static final ModConfigSpec.DoubleValue PORTAL_SHARD_FIRST_CHANCE;
+    public static final ModConfigSpec.DoubleValue PORTAL_SHARD_SECOND_CHANCE;
+    public static final ModConfigSpec.DoubleValue LICH_STAFF_CHANCE;
+
+    // other categories (their content follows in later milestones)
+    public static final ModConfigSpec.BooleanValue WEREWOLF_ENABLED;
+    public static final ModConfigSpec.BooleanValue VAMPIRE_ENABLED;
+    public static final ModConfigSpec.BooleanValue GOBLIN_ENABLED;
+    public static final ModConfigSpec.BooleanValue KRAKEN_ENABLED;
+    public static final ModConfigSpec.BooleanValue IFRIT_ENABLED;
+    public static final ModConfigSpec.BooleanValue AUTOMATON_ENABLED;
+    public static final ModConfigSpec.BooleanValue UNICORN_ENABLED;
+
+    static {
+        ModConfigSpec.Builder b = new ModConfigSpec.Builder();
+
+        b.comment("Dread Queen, Black Frost and the Dreadlands").push("dread");
+        DREAD_ENABLED = b.comment("Enable the Dread content (portal shards, Dreadlands, Dread Queen).").define("enabled", true);
+        DREAD_QUEEN_HEALTH = b.comment("Max health of the Dread Queen.").defineInRange("dreadQueenHealth", 750.0, 1.0, 100000.0);
+        DREAD_QUEEN_AWAKEN_RANGE = b.comment("Distance in blocks at which a player awakens the Dread Queen. She then summons Black Frost.")
+                .defineInRange("dreadQueenAwakenRange", 32.0, 4.0, 128.0);
+        BLACK_FROST_HEALTH = b.comment("Max health of Black Frost.").defineInRange("blackFrostHealth", 500.0, 1.0, 100000.0);
+        PORTAL_SHARD_FIRST_CHANCE = b.comment("Chance that a mausoleum hides a first Dread Portal Shard in one of its chests.",
+                        "9 shards awaken a Dread Portal; a mausoleum never holds more than 2.")
+                .defineInRange("portalShardFirstChance", 0.75, 0.0, 1.0);
+        PORTAL_SHARD_SECOND_CHANCE = b.comment("Chance that a mausoleum which hides a first shard also hides a second one.")
+                .defineInRange("portalShardSecondChance", 0.05, 0.0, 1.0);
+        LICH_STAFF_CHANCE = b.comment("Chance that a Lich killed by a player drops its staff.").defineInRange("lichStaffChance", 0.05, 0.0, 1.0);
+        b.pop();
+
+        WEREWOLF_ENABLED = toggle(b, "werewolf", "Werewolves, lycanthropy and the Wolf Amulet");
+        VAMPIRE_ENABLED = toggle(b, "vampire", "Vampires and the Vampire Castle");
+        GOBLIN_ENABLED = toggle(b, "goblin", "Goblin tribes, camps and warrens");
+        KRAKEN_ENABLED = toggle(b, "kraken", "The Kraken");
+        IFRIT_ENABLED = toggle(b, "ifrit", "The Ifrit and its sanctum in the Nether");
+        AUTOMATON_ENABLED = toggle(b, "automaton", "Automatons, the Automaton Creator and the Clockwork Foundry");
+        UNICORN_ENABLED = toggle(b, "unicorn", "Unicorns");
+
+        SPEC = b.build();
+    }
+
+    private static ModConfigSpec.BooleanValue toggle(ModConfigSpec.Builder b, String name, String comment) {
+        b.comment(comment).push(name);
+        ModConfigSpec.BooleanValue value = b.define("enabled", true);
+        b.pop();
+        return value;
+    }
+
+    /** Reads a config value, or the default before the config file is loaded (e.g. during registration). */
+    public static double get(ModConfigSpec.DoubleValue value) {
+        return SPEC.isLoaded() ? value.get() : value.getDefault();
+    }
+
+    private LegendsConfig() {
+    }
+}

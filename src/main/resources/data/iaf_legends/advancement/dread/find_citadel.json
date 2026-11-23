@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "id": "iaf_legends:eye_of_the_dread"
+    },
+    "title": {
+      "translate": "advancements.iaf_legends.find_citadel.title"
+    },
+    "description": {
+      "translate": "advancements.iaf_legends.find_citadel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "citadel": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "iaf_legends:dread_citadel"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "citadel"
+    ]
+  ],
+  "parent": "iaf_legends:dread/enter_dreadlands"
+}

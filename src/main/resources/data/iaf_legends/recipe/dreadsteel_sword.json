@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " I ",
+    " I ",
+    " B "
+  ],
+  "key": {
+    "I": {
+      "item": "iaf_legends:dreadsteel_ingot"
+    },
+    "B": {
+      "item": "iceandfire:dragonbone"
+    }
+  },
+  "result": {
+    "id": "iaf_legends:dreadsteel_sword",
+    "count": 1
+  }
+}

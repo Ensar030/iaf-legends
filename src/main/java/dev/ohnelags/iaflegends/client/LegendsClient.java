@@ -1,0 +1,25 @@
+package dev.ohnelags.iaflegends.client;
+
+import dev.ohnelags.iaflegends.IafLegends;
+import dev.ohnelags.iaflegends.dread.client.BlackFrostRenderer;
+import dev.ohnelags.iaflegends.dread.client.DreadQueenRenderer;
+import dev.ohnelags.iaflegends.registry.LegendsEntities;
+import dev.ohnelags.iaflegends.unicorn.client.UnicornRenderer;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+
+@EventBusSubscriber(modid = IafLegends.MOD_ID, value = Dist.CLIENT)
+public final class LegendsClient {
+    @SubscribeEvent
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(LegendsEntities.DREAD_QUEEN.get(), DreadQueenRenderer::new);
+        event.registerEntityRenderer(LegendsEntities.BLACK_FROST.get(), BlackFrostRenderer::new);
+        event.registerEntityRenderer(LegendsEntities.UNICORN.get(), UnicornRenderer::new);
+        event.registerEntityRenderer(LegendsEntities.FROST_ORB.get(), ctx -> new com.iafenvoy.iceandfire.render.entity.DragonChargeEntityRenderer(ctx, false));
+    }
+
+    private LegendsClient() {
+    }
+}
