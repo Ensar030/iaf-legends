@@ -90,6 +90,7 @@ public final class LegendsDataGen {
             add("message.iaf_legends.eye.nothing", "The eye finds no citadel");
             add("message.iaf_legends.altar.wrong_dimension", "The altar only answers in the Dreadlands");
             add("message.iaf_legends.altar.queen_near", "The Dread Queen is already near");
+            add("message.iaf_legends.blizzard.freezing", "The blizzard freezes you - seek shelter, a fire or warm clothing");
             advancement(this::add, "root", "Ice and Fire: Legends", "Find a Dread Portal Shard in a mausoleum");
             advancement(this::add, "awaken_portal", "Nine Shards", "Set a shard into a Dread Portal Keystone");
             advancement(this::add, "enter_dreadlands", "Eternal Night", "Step through a Dread Portal into the Dreadlands");
@@ -186,6 +187,7 @@ public final class LegendsDataGen {
             add("message.iaf_legends.eye.nothing", "Das Auge findet keine Zitadelle");
             add("message.iaf_legends.altar.wrong_dimension", "Der Altar antwortet nur in den Dreadlands");
             add("message.iaf_legends.altar.queen_near", "Die Dread Queen ist bereits in der Nähe");
+            add("message.iaf_legends.blizzard.freezing", "Der Schneesturm lässt dich erfrieren - suche Schutz, ein Feuer oder warme Kleidung");
             advancement(this::add, "root", "Ice and Fire: Legends", "Finde eine Dread-Portalscherbe in einem Mausoleum");
             advancement(this::add, "awaken_portal", "Neun Scherben", "Setze eine Scherbe in einen Dread-Portal-Schlussstein");
             advancement(this::add, "enter_dreadlands", "Ewige Nacht", "Betritt durch ein Dread-Portal die Dreadlands");

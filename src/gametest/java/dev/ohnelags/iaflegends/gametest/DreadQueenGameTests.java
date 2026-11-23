@@ -260,8 +260,9 @@ public final class DreadQueenGameTests {
         StructureTemplate template = level.getStructureManager().getOrCreate(IafLegends.id(name));
         helper.assertTrue(template.getSize().getX() > 0, "template " + name + " missing");
         BlockPos pos = helper.absolutePos(BlockPos.ZERO).offset(offset);
-        for (int cx = -1; cx <= 4; cx++) {
-            for (int cz = -1; cz <= 4; cz++) {
+        int chunks = (Math.max(template.getSize().getX(), template.getSize().getZ()) >> 4) + 1;
+        for (int cx = -1; cx <= chunks; cx++) {
+            for (int cz = -1; cz <= chunks; cz++) {
                 level.getChunk((pos.getX() >> 4) + cx, (pos.getZ() >> 4) + cz);
             }
         }
@@ -273,19 +274,29 @@ public final class DreadQueenGameTests {
     public static void dreadlandsStructuresAreFurnishedAndTheCryptVaultOpensWithAKey(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos citadel = placeTemplate(helper, "dread_citadel", new BlockPos(2000, 10, 0));
-        List<DreadQueen> queens = level.getEntitiesOfClass(DreadQueen.class, new AABB(citadel).expandTowards(41, 20, 41));
-        helper.assertTrue(queens.size() == 1 && queens.get(0).isDormant(), "citadel must hold one dormant queen, found " + queens.size());
+        AABB castle = new AABB(citadel).expandTowards(97, 48, 97);
+        List<DreadQueen> queens = level.getEntitiesOfClass(DreadQueen.class, castle);
+        helper.assertTrue(queens.size() == 1 && queens.get(0).isDormant(), "castle must hold one dormant queen, found " + queens.size());
+        BlockPos throne = queens.get(0).blockPosition();
+        helper.assertTrue(BlockPos.betweenClosedStream(throne.offset(-6, 1, -2), throne.offset(6, 30, 10))
+                .allMatch(p -> level.getBlockState(p).isAir() || !level.getBlockState(p).blocksMotion() || p.getZ() <= throne.getZ() - 1),
+                "the sky above the throne plaza must be open for Black Frost");
+        helper.assertTrue(level.getEntitiesOfClass(com.iafenvoy.iceandfire.entity.DreadHorseEntity.class, castle).size() == 4, "stables need 4 dread horses");
+        long castleSpawners = BlockPos.betweenClosedStream(citadel, citadel.offset(96, 47, 96)).filter(p -> level.getBlockState(p).is(Blocks.SPAWNER)).count();
+        long castleChests = BlockPos.betweenClosedStream(citadel, citadel.offset(96, 47, 96)).filter(p -> level.getBlockState(p).is(Blocks.CHEST)).count();
+        helper.assertTrue(castleSpawners == 4, "castle spawners: " + castleSpawners);
+        helper.assertTrue(castleChests >= 16, "castle chests: " + castleChests);
 
-        BlockPos spire = placeTemplate(helper, "lich_spire", new BlockPos(2100, 10, 0));
+        BlockPos spire = placeTemplate(helper, "lich_spire", new BlockPos(2200, 10, 0));
         AABB spireBox = new AABB(spire).expandTowards(11, 31, 11);
         helper.assertTrue(level.getEntitiesOfClass(DreadLichEntity.class, spireBox).size() == 1, "spire must hold a lich");
         long spawners = BlockPos.betweenClosedStream(spire, spire.offset(10, 30, 10)).filter(p -> level.getBlockState(p).is(Blocks.SPAWNER)).count();
         helper.assertTrue(spawners == 3, "spire spawners: " + spawners);
 
-        BlockPos crypt = placeTemplate(helper, "frozen_crypt", new BlockPos(2200, 10, 0));
+        BlockPos crypt = placeTemplate(helper, "frozen_crypt", new BlockPos(2300, 10, 0));
         BlockPos lock = crypt.offset(7, 2, 5);
         helper.assertTrue(level.getBlockState(lock).is(IafBlocks.DREADWOOD_PLANKS_LOCK.get()), "vault lock missing");
-        helper.assertTrue(level.getEntitiesOfClass(DreadThrallEntity.class, new AABB(crypt).expandTowards(15, 20, 15)).size() == 3, "crypt guards");
+        helper.assertTrue(level.getEntitiesOfClass(DreadThrallEntity.class, new AABB(crypt).expandTowards(15, 20, 15)).size() == 3, "crypt guards: " + level.getEntitiesOfClass(DreadThrallEntity.class, new AABB(crypt).expandTowards(15, 20, 15)).size());
         ServerPlayer player = FakePlayerFactory.getMinecraft(level);
         player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         ItemStack key = new ItemStack(IafItems.DREAD_KEY.get());
@@ -296,6 +307,38 @@ public final class DreadQueenGameTests {
                 .filter(p -> level.getBlockState(p).is(IafBlocks.DREADWOOD_PLANKS_LOCK.get())).count();
         helper.assertTrue(locks == 0, "the key left " + locks + " lock blocks");
         helper.assertTrue(key.isEmpty(), "the key was not used up");
+        helper.succeed();
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 40)
+    public static void blizzardFreezesOnlyUnprotectedPlayersUnderTheOpenSky(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer player = FakePlayerFactory.getMinecraft(level);
+        player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            player.setItemSlot(slot, ItemStack.EMPTY);
+        }
+        // outside the barrier box that encloses every gametest
+        BlockPos column = helper.absolutePos(BlockPos.ZERO).offset(3000, 0, 40);
+        level.getChunk(column.getX() >> 4, column.getZ() >> 4);
+        BlockPos open = new BlockPos(column.getX(), level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING,
+                column.getX(), column.getZ()), column.getZ());
+        player.moveTo(Vec3.atBottomCenterOf(open));
+        player.setTicksFrozen(0);
+        helper.assertTrue(DreadEvents.blizzardTick(level, player) && player.getTicksFrozen() == 3, "open sky must freeze: " + player.getTicksFrozen());
+
+        level.setBlock(open.offset(2, 0, 0), Blocks.CAMPFIRE.defaultBlockState(), 3);
+        helper.assertTrue(!DreadEvents.blizzardTick(level, player), "a campfire must keep the player warm");
+        level.setBlock(open.offset(2, 0, 0), Blocks.AIR.defaultBlockState(), 3);
+
+        level.setBlock(open.above(3), Blocks.STONE.defaultBlockState(), 3);
+        helper.assertTrue(!DreadEvents.blizzardTick(level, player), "a roof must protect the player");
+        level.setBlock(open.above(3), Blocks.AIR.defaultBlockState(), 3);
+
+        player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.LEATHER_HELMET));
+        helper.assertTrue(!DreadEvents.blizzardTick(level, player), "leather must protect the player");
+        player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
+        player.setTicksFrozen(0);
         helper.succeed();
     }
 

@@ -20,7 +20,7 @@ def w(path, data):
 
 # name: (spacing, separation, salt, start_height, terrain adaptation)
 STRUCTS = {
-    "dread_citadel": (40, 16, 71236501, 0, "beard_box"),
+    "dread_citadel": (48, 20, 71236501, 0, "beard_box"),
     "lich_spire": (22, 8, 71236502, 0, "beard_thin"),
     "frozen_crypt": (18, 7, 71236503, -14, "none"),
 }

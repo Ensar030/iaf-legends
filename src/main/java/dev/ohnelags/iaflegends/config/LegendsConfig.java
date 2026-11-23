@@ -16,6 +16,7 @@ public final class LegendsConfig {
     public static final ModConfigSpec.DoubleValue PORTAL_SHARD_FIRST_CHANCE;
     public static final ModConfigSpec.DoubleValue PORTAL_SHARD_SECOND_CHANCE;
     public static final ModConfigSpec.DoubleValue LICH_STAFF_CHANCE;
+    public static final ModConfigSpec.BooleanValue BLIZZARD_FREEZING;
 
     // other categories (their content follows in later milestones)
     public static final ModConfigSpec.BooleanValue WEREWOLF_ENABLED;
@@ -41,6 +42,9 @@ public final class LegendsConfig {
         PORTAL_SHARD_SECOND_CHANCE = b.comment("Chance that a mausoleum which hides a first shard also hides a second one.")
                 .defineInRange("portalShardSecondChance", 0.05, 0.0, 1.0);
         LICH_STAFF_CHANCE = b.comment("Chance that a Lich killed by a player drops its staff.").defineInRange("lichStaffChance", 0.05, 0.0, 1.0);
+        BLIZZARD_FREEZING = b.comment("The snowstorm of the Dreadlands slowly freezes players standing under the open sky,",
+                        "unless they wear something freeze-proof (leather, Frostbone, the crown) or stand near a fire.")
+                .define("blizzardFreezing", true);
         b.pop();
 
         WEREWOLF_ENABLED = toggle(b, "werewolf", "Werewolves, lycanthropy and the Wolf Amulet");

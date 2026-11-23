@@ -67,13 +67,13 @@ public final class SmokeTest {
                         (int) Math.sqrt(found.getFirst().distSqr(from)));
                 if (name.equals("dread_citadel")) {
                     BlockPos c = found.getFirst();
-                    for (int cx = -4; cx <= 4; cx++) {
-                        for (int cz = -4; cz <= 4; cz++) {
+                    for (int cx = -8; cx <= 8; cx++) {
+                        for (int cz = -8; cz <= 8; cz++) {
                             dreadlands.getChunk((c.getX() >> 4) + cx, (c.getZ() >> 4) + cz);
                         }
                     }
                     var queens = dreadlands.getEntitiesOfClass(dev.ohnelags.iaflegends.dread.entity.DreadQueen.class,
-                            new net.minecraft.world.phys.AABB(c).inflate(64, 128, 64));
+                            new net.minecraft.world.phys.AABB(c).inflate(128, 128, 128));
                     IafLegends.LOGGER.info("SMOKETEST queens in the citadel: {}", queens.size());
                     check(queens.size() == 1 && queens.get(0).isDormant(), "citadel without its dormant queen: " + queens.size());
                     BlockPos eye = dev.ohnelags.iaflegends.dread.item.EyeOfTheDreadItem.findCitadel(dreadlands, from);

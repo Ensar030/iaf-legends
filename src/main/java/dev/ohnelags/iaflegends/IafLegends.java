@@ -1,5 +1,6 @@
 package dev.ohnelags.iaflegends;
 
+import dev.ohnelags.iaflegends.config.LegendsClientConfig;
 import dev.ohnelags.iaflegends.config.LegendsConfig;
 import dev.ohnelags.iaflegends.registry.LegendsArmor;
 import dev.ohnelags.iaflegends.registry.LegendsBlockEntities;
@@ -28,6 +29,7 @@ public final class IafLegends {
 
     public IafLegends(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.COMMON, LegendsConfig.SPEC);
+        container.registerConfig(ModConfig.Type.CLIENT, LegendsClientConfig.SPEC);
         LegendsBlocks.REGISTRY.register(modBus);
         LegendsBlockEntities.REGISTRY.register(modBus);
         LegendsLootModifiers.REGISTRY.register(modBus);

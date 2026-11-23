@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.3.1 (Burg der Dread Queen, Nebel und Schneesturm)
+- **Neue Burg der Dread Queen** (ersetzt die kleine Citadel, die Struktur-ID `iaf_legends:dread_citadel` bleibt):
+  - 97×97 Blöcke, bis 39 hoch.
+  - **Ringmauer** (3 dick, Wehrgang, Zinnen) mit 4 großen und 3 kleineren Rundtürmen, alle mit Leitern, Holzböden und Dachzinnen. Dazu ein **Torhaus** mit Torgang und hochgezogenem Fallgitter.
+  - **Vorburg:**
+    - **Kaserne** mit Dread-Knight- und Thrall-Spawner, Pritschen und Truhen
+    - **Stallungen** mit 4 Dread Horses
+    - **Friedhof** mit Grabsteinen und Ghoul-Spawner
+    - **Eisgarten** mit gefrorenem Teich und Eissäulen
+  - **Innere Mauer** (Wehrgang auf Höhe 18) mit 4 Ecktürmen und Innentor.
+  - **Thronplatz unter freiem Himmel**, damit Black Frost Platz zum Fliegen hat: Säulenreihen mit Dread-Fackeln, ein dreistufiges Podest, Thron mit hoher Lehne und Dread-Gesichtern zwischen zwei Eissäulen. Die Queen wartet schlafend davor.
+  - **Bergfried** hinter dem Thron: 35 hoch, 4 Ecktürmchen, Halle mit langer Tafel, 3 Stockwerke mit Schatztruhen und ein Dread-Knight-Spawner.
+  - Banner mit dem Dread-Muster von IaF an den Mauern, Schneeverwehungen überall. Die Burgen liegen etwas weiter auseinander (Abstand 48 Chunks).
+- **Dichter Nebel in den Dreadlands:** bläulich-grau, undurchsichtig ab 36 Blöcken. Wasser, Lava und Pulverschnee behalten ihren eigenen Nebel. Einstellbar in `iaf_legends-client.toml` (`fogStart`, `fogEnd`).
+- **Dauerhafter Schneesturm:**
+  - Es schneit immer, egal wie das Wetter in der Overworld ist.
+  - Dazu vom Wind getriebene Schneeflocken, deren Richtung sich langsam dreht und die in Böen stärker werden, sowie Windgeräusche. In Gebäuden und Höhlen bleibt es ruhig.
+  - Abschaltbar oder in der Stärke regelbar über `blizzard` und `blizzardParticles`.
+- **Die Kälte des Sturms:**
+  - Wer unter freiem Himmel steht, erfriert nach etwa 7 Sekunden. Danach gibt es Frostschaden wie im Pulverschnee.
+  - Schutz bieten ein Dach, Bäume, ein Feuer, Lagerfeuer, Lava oder Magma in 3 Blöcken Umkreis oder ein frostfestes Rüstungsteil (Leder, Frostbein-Rüstung, die Krone).
+  - Abschaltbar über `dread.blizzardFreezing`.
+- Tests: 25 Gametests bestanden. Neu sind die möblierte Burg (Queen, offener Himmel über dem Thronplatz, 4 Pferde, 4 Spawner, mindestens 16 Truhen) und die Sturmkälte (offen, Lagerfeuer, Dach, Leder). Der Smoke-Test findet die Burg mit ihrer Queen in den echten Dreadlands.
+
 ## 0.3.0 (M3: Dread Update – die Dread Queen)
 - **Cryona, die Dread Queen:** eigenes GeckoLib-Modell (Kronenhelm mit offenem Visier, leuchtende Augen, Eisschwert, Kristallstab, weiße Schulterpanzer, wie im Wiki beschrieben). Animationen: ruhend, erwachen, Idle, gehen, Schlag, Zauber, Beschwören. In Phase 2 wechselt sie auf eine verletzte Textur.
   - Sie wartet schlafend vor ihrem Thron. Kommt ein Spieler in Reichweite, erwacht sie und **beschwört sofort Black Frost**.

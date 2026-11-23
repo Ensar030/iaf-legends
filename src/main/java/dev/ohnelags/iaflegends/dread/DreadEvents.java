@@ -9,7 +9,12 @@ import dev.ohnelags.iaflegends.dread.entity.BlackFrost;
 import dev.ohnelags.iaflegends.dread.entity.DreadQueen;
 import dev.ohnelags.iaflegends.dread.entity.FrostOrb;
 import dev.ohnelags.iaflegends.registry.LegendsItems;
+import dev.ohnelags.iaflegends.config.LegendsConfig;
+import dev.ohnelags.iaflegends.dread.portal.DreadPortalTravel;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -113,6 +118,46 @@ public final class DreadEvents {
         if (event.getLevel() instanceof ServerLevel level) {
             castStaff(level, event.getEntity());
         }
+    }
+
+    /** The snowstorm of the Dreadlands freezes players who stand unprotected under the open sky. */
+    @SubscribeEvent
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
+        if (event.getEntity() instanceof ServerPlayer player && player.level() instanceof ServerLevel level
+                && DreadPortalTravel.isDreadlands(level) && LegendsConfig.BLIZZARD_FREEZING.get()) {
+            blizzardTick(level, player);
+        }
+    }
+
+    /** Returns true if the storm chilled the player this tick. */
+    public static boolean blizzardTick(ServerLevel level, Player player) {
+        if (player.isCreative() || player.isSpectator() || !player.canFreeze() || !exposedToStorm(level, player.blockPosition())) {
+            return false;
+        }
+        // vanilla thaws 2 per tick outside powder snow, so +3 freezes 1 per tick: fully frozen after 7 seconds
+        int required = player.getTicksRequiredToFreeze();
+        player.setTicksFrozen(Math.min(required + 2, player.getTicksFrozen() + 3));
+        if (player.getTicksFrozen() >= required && player.tickCount % 100 == 0) {
+            player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.iaf_legends.blizzard.freezing"), true);
+        }
+        return true;
+    }
+
+    /** Under the open sky and with no fire, campfire, lava or magma within three blocks. */
+    public static boolean exposedToStorm(ServerLevel level, BlockPos pos) {
+        // anything solid above (roof, leaves, a cave) shelters from the snow
+        if (pos.getY() + 1 < level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ())) {
+            return false;
+        }
+        for (BlockPos p : BlockPos.betweenClosed(pos.offset(-3, -2, -3), pos.offset(3, 2, 3))) {
+            var state = level.getBlockState(p);
+            if (state.is(net.minecraft.tags.BlockTags.FIRE) || state.is(net.minecraft.world.level.block.Blocks.LAVA)
+                    || state.is(net.minecraft.world.level.block.Blocks.MAGMA_BLOCK)
+                    || state.is(net.minecraft.tags.BlockTags.CAMPFIRES) && state.getValue(net.minecraft.world.level.block.CampfireBlock.LIT)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /** Returns the number of orbs cast (0 while on cooldown). */
