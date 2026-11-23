@@ -343,6 +343,53 @@ public final class DreadQueenGameTests {
     }
 
     @GameTest(template = "arena", timeoutTicks = 40)
+    public static void dreadCastlesAreAtLeast2500BlocksApart(GameTestHelper helper) {
+        var registry = helper.getLevel().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE_SET);
+        var set = registry.get(IafLegends.id("dread_citadel"));
+        helper.assertTrue(set != null && set.placement() instanceof net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement,
+                "castle structure set must use random spread");
+        var placement = (net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement) set.placement();
+        // every possible castle position (before the biome check) in a 12x12 grid of placement cells, for several seeds
+        double closest = Double.MAX_VALUE;
+        for (long seed : new long[]{0L, 42L, 1234567L, -987654321L}) {
+            List<net.minecraft.world.level.ChunkPos> spots = new java.util.ArrayList<>();
+            for (int cx = -6; cx < 6; cx++) {
+                for (int cz = -6; cz < 6; cz++) {
+                    spots.add(placement.getPotentialStructureChunk(seed, cx * placement.spacing(), cz * placement.spacing()));
+                }
+            }
+            for (int i = 0; i < spots.size(); i++) {
+                for (int j = i + 1; j < spots.size(); j++) {
+                    double dx = (spots.get(i).x - spots.get(j).x) * 16.0;
+                    double dz = (spots.get(i).z - spots.get(j).z) * 16.0;
+                    closest = Math.min(closest, Math.sqrt(dx * dx + dz * dz));
+                }
+            }
+        }
+        helper.assertTrue(closest >= 2500, "two castles only " + (int) closest + " blocks apart");
+        IafLegends.LOGGER.info("Closest possible Dread castles: {} blocks", (int) closest);
+        helper.succeed();
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 40)
+    public static void blackFrostGrowsBeyondStageFive(GameTestHelper helper) {
+        BlackFrost frost = spawn(helper, LegendsEntities.BLACK_FROST.get(), new BlockPos(20, 2, 20));
+        helper.assertTrue(frost.getSizeStage() == dev.ohnelags.iaflegends.config.LegendsConfig.BLACK_FROST_STAGE.get(), "size stage from config");
+        helper.assertTrue(frost.getDragonStage() == 5, "game logic must stay at stage 5");
+        frost.setSizeStage(5);
+        float stage5 = frost.getRenderSize();
+        frost.setSizeStage(6);
+        helper.assertTrue(frost.getRenderSize() == 42.5F && frost.getRenderSize() > stage5, "stage 6 size " + frost.getRenderSize() + " vs " + stage5);
+        frost.setSizeStage(7);
+        helper.assertTrue(frost.getRenderSize() == 57.5F, "stage 7 size " + frost.getRenderSize());
+        BlackFrost copy = LegendsEntities.BLACK_FROST.get().create(helper.getLevel());
+        copy.load(frost.saveWithoutId(new net.minecraft.nbt.CompoundTag()));
+        helper.assertTrue(copy.getSizeStage() == 7, "size stage not saved");
+        frost.discard();
+        helper.succeed();
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 40)
     public static void recipesAndAdvancementsAreLoaded(GameTestHelper helper) {
         var server = helper.getLevel().getServer();
         for (String r : new String[]{"dragonforge/dreadsteel_ingot", "dreadsteel_sword", "frostbone_chestplate", "eye_of_the_dread", "dread_altar"}) {

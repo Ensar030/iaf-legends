@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.2
+- **Burgen der Dread Queen sind viel seltener:**
+  - Zwei Burgen liegen mindestens 2560 Blöcke auseinander, im Schnitt etwa 3200 (Raster von 200 Chunks, Mindestabstand 160 Chunks). Dazu kommt die Biom-Prüfung.
+  - In bestehenden Welten gilt das nur für neu generiertes Land; bereits generierte Burgen bleiben stehen.
+- **Black Frost ist größer:**
+  - Sie wird jetzt standardmäßig in der Größe einer **Stufe 6** gezeichnet (Rendergröße 42,5 statt 30, etwa 1,4-fach). Ice and Fire kennt nur 5 Stufen; Stufe 6 und 7 setzen dessen Wachstumskurve fort.
+  - **Stufe 7** (57,5, etwa 1,9-fach) lässt sich über `dread.blackFrostStage` einstellen.
+  - Atem- und Angriffsreichweite wachsen mit. Die Spiellogik und die Hitbox-Obergrenze von IaF bleiben die eines Stufe-5-Drachen.
+  - Die Größe wird als Entity-Wert synchronisiert und gespeichert, im Multiplayer sehen also alle denselben Drachen. Bereits gespawnte Black Frosts behalten ihre alte Größe.
+- Tests: 27 Gametests bestanden. Neu: Mindestabstand der Burgen über vier Seeds (engster möglicher Abstand: 2576 Blöcke) sowie Größe, Synchronisierung und Speichern bei Stufe 6 und 7. Der Smoke-Test ist grün.
+
 ## 0.3.1 (Burg der Dread Queen, Nebel und Schneesturm)
 - **Neue Burg der Dread Queen** (ersetzt die kleine Citadel, die Struktur-ID `iaf_legends:dread_citadel` bleibt):
   - 97×97 Blöcke, bis 39 hoch.

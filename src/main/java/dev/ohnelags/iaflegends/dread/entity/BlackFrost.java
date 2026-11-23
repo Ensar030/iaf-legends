@@ -6,6 +6,9 @@ import com.iafenvoy.iceandfire.entity.util.IDreadMob;
 import dev.ohnelags.iaflegends.IafLegends;
 import dev.ohnelags.iaflegends.config.LegendsConfig;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.DifficultyInstance;
@@ -35,6 +38,13 @@ public class BlackFrost extends IceDragonEntity implements IDreadMob {
     public static final int AGE_IN_DAYS = 125;
     public static final ResourceLocation CORPSE_LOOT = IafLegends.id("entities/black_frost");
 
+    /**
+     * Full-grown render size per stage. Stages 1-5 follow Ice and Fire (stage 5 ends at 30); 6 and 7 continue its
+     * growth curve (steps 2, 4, 5.5, 7.5, 10, then 12.5 and 15).
+     */
+    public static final float[] STAGE_SIZE = {3.0F, 7.0F, 12.5F, 20.0F, 30.0F, 42.5F, 57.5F};
+    private static final EntityDataAccessor<Integer> SIZE_STAGE = SynchedEntityData.defineId(BlackFrost.class, EntityDataSerializers.INT);
+
     @Nullable
     private UUID queenId;
 
@@ -46,11 +56,33 @@ public class BlackFrost extends IceDragonEntity implements IDreadMob {
     public @NotNull SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor level, @NotNull DifficultyInstance difficulty,
                                                  @NotNull MobSpawnType reason, @Nullable SpawnGroupData data) {
         SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, data);
+        this.setSizeStage(LegendsConfig.BLACK_FROST_STAGE.get());
         this.setGender(false);
         this.setAgeInDays(AGE_IN_DAYS);
         this.refreshDirtyAttributes();
         this.setHealth(this.getMaxHealth());
         return result;
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.@NotNull Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(SIZE_STAGE, 5);
+    }
+
+    /** The size Black Frost is drawn at (5 = a full-grown Ice and Fire dragon). Her game logic stays that of stage 5. */
+    public int getSizeStage() {
+        return this.entityData.get(SIZE_STAGE);
+    }
+
+    public void setSizeStage(int stage) {
+        this.entityData.set(SIZE_STAGE, Math.max(5, Math.min(7, stage)));
+    }
+
+    @Override
+    public float getRenderSize() {
+        int stage = this.getSizeStage();
+        return stage <= 5 ? super.getRenderSize() : STAGE_SIZE[stage - 1];
     }
 
     @Override
@@ -137,6 +169,7 @@ public class BlackFrost extends IceDragonEntity implements IDreadMob {
     @Override
     public void addAdditionalSaveData(@NotNull CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        tag.putInt("SizeStage", this.getSizeStage());
         if (this.queenId != null) {
             tag.putUUID("QueenUUID", this.queenId);
         }
@@ -145,6 +178,9 @@ public class BlackFrost extends IceDragonEntity implements IDreadMob {
     @Override
     public void readAdditionalSaveData(@NotNull CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        if (tag.contains("SizeStage")) {
+            this.setSizeStage(tag.getInt("SizeStage"));
+        }
         this.queenId = tag.hasUUID("QueenUUID") ? tag.getUUID("QueenUUID") : null;
     }
 }

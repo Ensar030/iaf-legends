@@ -13,6 +13,7 @@ public final class LegendsConfig {
     public static final ModConfigSpec.DoubleValue DREAD_QUEEN_HEALTH;
     public static final ModConfigSpec.DoubleValue DREAD_QUEEN_AWAKEN_RANGE;
     public static final ModConfigSpec.DoubleValue BLACK_FROST_HEALTH;
+    public static final ModConfigSpec.IntValue BLACK_FROST_STAGE;
     public static final ModConfigSpec.DoubleValue PORTAL_SHARD_FIRST_CHANCE;
     public static final ModConfigSpec.DoubleValue PORTAL_SHARD_SECOND_CHANCE;
     public static final ModConfigSpec.DoubleValue LICH_STAFF_CHANCE;
@@ -36,6 +37,9 @@ public final class LegendsConfig {
         DREAD_QUEEN_AWAKEN_RANGE = b.comment("Distance in blocks at which a player awakens the Dread Queen. She then summons Black Frost.")
                 .defineInRange("dreadQueenAwakenRange", 32.0, 4.0, 128.0);
         BLACK_FROST_HEALTH = b.comment("Max health of Black Frost.").defineInRange("blackFrostHealth", 500.0, 1.0, 100000.0);
+        BLACK_FROST_STAGE = b.comment("Size of Black Frost as a dragon stage. Ice and Fire dragons end at stage 5;",
+                        "6 and 7 continue their growth curve (stage 6 is about 1.4x, stage 7 about 1.9x the size of a stage 5 dragon).")
+                .defineInRange("blackFrostStage", 6, 5, 7);
         PORTAL_SHARD_FIRST_CHANCE = b.comment("Chance that a mausoleum hides a first Dread Portal Shard in one of its chests.",
                         "9 shards awaken a Dread Portal; a mausoleum never holds more than 2.")
                 .defineInRange("portalShardFirstChance", 0.75, 0.0, 1.0);
