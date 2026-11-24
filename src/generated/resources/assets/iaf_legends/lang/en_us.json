@@ -92,5 +92,6 @@
   "tooltip.iaf_legends.queen_staff.0": "Tap right click: fast ice shard",
   "tooltip.iaf_legends.queen_staff.1": "Hold right click: charge a glacial orb",
   "tooltip.iaf_legends.queen_staff.2": "Look down and hold right click on your block: ice pillar",
-  "tooltip.iaf_legends.queen_staff.3": "Strikes deepen the frostbite"
+  "tooltip.iaf_legends.queen_staff.3": "Strikes deepen the frostbite",
+  "tooltip.iaf_legends.queen_staff.stamina": "Stamina: %s%% (10 shards, 1 full orb or 30 pillar blocks)"
 }

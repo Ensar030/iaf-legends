@@ -4,6 +4,7 @@ import dev.ohnelags.iaflegends.config.LegendsClientConfig;
 import dev.ohnelags.iaflegends.config.LegendsConfig;
 import dev.ohnelags.iaflegends.registry.LegendsArmor;
 import dev.ohnelags.iaflegends.registry.LegendsAttachments;
+import dev.ohnelags.iaflegends.registry.LegendsDataComponents;
 import dev.ohnelags.iaflegends.registry.LegendsBlockEntities;
 import dev.ohnelags.iaflegends.registry.LegendsBlocks;
 import dev.ohnelags.iaflegends.registry.LegendsCreativeTab;
@@ -33,6 +34,7 @@ public final class IafLegends {
         container.registerConfig(ModConfig.Type.CLIENT, LegendsClientConfig.SPEC);
         LegendsBlocks.REGISTRY.register(modBus);
         LegendsAttachments.REGISTRY.register(modBus);
+        LegendsDataComponents.REGISTRY.register(modBus);
         LegendsBlockEntities.REGISTRY.register(modBus);
         LegendsLootModifiers.REGISTRY.register(modBus);
         LegendsEntities.REGISTRY.register(modBus);

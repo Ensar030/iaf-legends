@@ -169,6 +169,97 @@ public final class QueenStaffGameTests {
         });
     }
 
+    @GameTest(template = "arena", timeoutTicks = 40)
+    public static void tenShardsEmptyTheStaffAndExhaustIt(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer player = wielder(helper, new BlockPos(5, 2, 5), 0);
+        player.setXRot(-60); // into the sky
+        ItemStack staff = player.getMainHandItem();
+        int fired = 0;
+        for (int i = 0; i < 12; i++) {
+            QueenStaff.state(player).lastShardTick = -100;
+            if (QueenStaff.shootShard(level, player) != null) {
+                fired++;
+            }
+        }
+        helper.assertTrue(fired == 10, "a full staff must fire exactly 10 shards, fired " + fired);
+        helper.assertTrue(QueenStaff.stamina(staff) == 0, "stamina left: " + QueenStaff.stamina(staff));
+        helper.assertTrue(player.getCooldowns().isOnCooldown(IafItems.DREAD_QUEEN_STAFF.get()), "an empty staff must be exhausted");
+        helper.assertTrue(QueenStaff.isBarVisible(staff) && QueenStaff.barWidth(staff) == 0, "the bar must show an empty staff");
+        helper.succeed();
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 40)
+    public static void aFullOrbEmptiesTheStaffAndWeakChargesAreCappedByStamina(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer player = wielder(helper, new BlockPos(5, 2, 5), 0);
+        player.setXRot(-60);
+        ItemStack staff = player.getMainHandItem();
+        helper.assertTrue(QueenStaff.shootGlacialOrb(level, player, 1.0F) != null, "full orb not fired");
+        helper.assertTrue(QueenStaff.stamina(staff) == 0, "a full orb must empty the staff, left " + QueenStaff.stamina(staff));
+
+        ServerPlayer other = wielder(helper, new BlockPos(9, 2, 5), 0);
+        other.setXRot(-60);
+        ItemStack half = other.getMainHandItem();
+        QueenStaff.setStamina(half, QueenStaff.STAMINA_MAX / 2);
+        helper.assertTrue(Math.abs(QueenStaff.affordablePower(other, half) - 0.5F) < 0.01, "half stamina allows half an orb");
+        QueenStaff.use(level, other, InteractionHand.MAIN_HAND);
+        QueenStaff.releaseUsing(level, other, QueenStaff.USE_DURATION - 70); // charged fully, but only half is paid for
+        List<GlacialOrb> orbs = level.getEntitiesOfClass(GlacialOrb.class, other.getBoundingBox().inflate(10), o -> o.getOwner() == other);
+        helper.assertTrue(orbs.size() == 1 && Math.abs(orbs.get(0).getRadius() - GlacialOrb.radiusFor(0.5F)) < 0.01,
+                "orb must be capped at half power: " + (orbs.isEmpty() ? "none" : orbs.get(0).getRadius()));
+        helper.assertTrue(QueenStaff.stamina(half) == 0, "the half orb must use the rest of the stamina");
+        orbs.forEach(GlacialOrb::discard);
+        helper.succeed();
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 40)
+    public static void meleeCostsNoStaminaAndStaminaRefillsWhenResting(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer player = wielder(helper, new BlockPos(5, 2, 5), 0);
+        ItemStack staff = player.getMainHandItem();
+        Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(5, 2, 7));
+        zombie.hurt(level.damageSources().playerAttack(player), 2.0F);
+        helper.assertTrue(QueenStaff.stamina(staff) == QueenStaff.STAMINA_MAX, "melee must not cost stamina");
+
+        QueenStaff.setStamina(staff, 0);
+        QueenStaff.state(player).lastSpendTick = level.getGameTime(); // just spent
+        QueenStaff.regenerate(level, player, staff);
+        helper.assertTrue(QueenStaff.stamina(staff) == 0, "no refill right after use");
+        QueenStaff.state(player).lastSpendTick = level.getGameTime() - QueenStaff.REGEN_DELAY;
+        for (int i = 0; i < 10; i++) {
+            QueenStaff.regenerate(level, player, staff);
+        }
+        helper.assertTrue(QueenStaff.stamina(staff) == 10 * QueenStaff.STAMINA_REGEN, "refill: " + QueenStaff.stamina(staff));
+        for (int i = 0; i < 400; i++) {
+            QueenStaff.regenerate(level, player, staff);
+        }
+        helper.assertTrue(QueenStaff.stamina(staff) == QueenStaff.STAMINA_MAX && !QueenStaff.isBarVisible(staff), "refill must stop at full");
+        helper.succeed();
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 60)
+    public static void aFullStaffRaisesAPillarOfAboutThirtyBlocks(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        // a column of open sky far from the other tests (the arena is only 26 high)
+        BlockPos base = helper.absolutePos(BlockPos.ZERO).offset(0, 0, -7000);
+        level.getChunk(base.getX() >> 4, base.getZ() >> 4);
+        BlockPos ground = base.atY(level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, base.getX(), base.getZ()));
+        level.setBlock(ground, Blocks.STONE.defaultBlockState(), 3);
+        ServerPlayer player = wielder(helper, new BlockPos(0, 0, 0), 0);
+        player.moveTo(Vec3.atBottomCenterOf(ground.above()));
+        ItemStack staff = player.getMainHandItem();
+        QueenStaff.state(player).mode = QueenStaff.Mode.PILLAR;
+        int height = 0;
+        while (height < 40 && QueenStaff.raisePillar(level, player)) {
+            height++;
+        }
+        helper.assertTrue(height == 30, "a full staff must raise 30 blocks, raised " + height);
+        helper.assertTrue(QueenStaff.stamina(staff) == 0, "stamina left after the pillar: " + QueenStaff.stamina(staff));
+        QueenStaff.stopUsing(level, player);
+        helper.succeed();
+    }
+
     @GameTest(template = "arena", timeoutTicks = 700)
     public static void icePillarLiftsThePlayerAndCrumblesFromTheTopAfterHalfAMinute(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();

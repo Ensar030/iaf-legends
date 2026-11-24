@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.3.4 – Ausdauer für den Stab der Dreaded Queen
+- Der Stab hat jetzt **Ausdauer**. Sie wird wie die Haltbarkeit als hellblaue Leiste am Item angezeigt, im Tooltip in Prozent.
+  - **Kurz Rechtsklick (Eissplitter):** kostet ein Zehntel, nach **10 Splittern** ist der Stab leer.
+  - **Rechtsklick halten (Gletscherkugel):** kostet je nach Ladung, eine **voll geladene Kugel** leert ihn. Bei wenig Ausdauer lädt die Kugel nur so weit, wie die Ausdauer reicht.
+  - **Eisturm:** kostet pro Block, nach **30 Blöcken** ist der Stab leer. Die Höchsthöhe ist von 24 auf 30 gestiegen.
+  - **Linksklick schlagen:** kostet nichts.
+- Ist der Stab leer, ist er **3 Sekunden erschöpft**: Abklingzeit mit der Anzeige wie bei einer Enderperle. Die feste Abklingzeit nach der Kugel entfällt.
+- Die Ausdauer füllt sich eine Sekunde nach dem letzten Einsatz von selbst wieder auf, von leer bis voll in 7,5 Sekunden, solange der Stab nicht benutzt wird. Sie wird mit dem Item gespeichert.
+- Im Kreativmodus kostet nichts Ausdauer.
+- Tests: 36 Gametests, dreimal hintereinander bestanden. Neu getestet:
+  - 10 Splitter leeren den Stab.
+  - Eine volle Kugel leert ihn, eine Kugel mit halber Ausdauer wird auf halbe Stärke begrenzt.
+  - Ein voller Stab baut genau 30 Blöcke Turm.
+  - Der Nahkampf kostet nichts.
+  - Die Ausdauer füllt sich wieder auf und stoppt bei voll.
+
+  Der Strukturtest lädt seine weit entfernten Chunks jetzt zwangsweise und wackelt nicht mehr.
+
 ## 0.3.3 – Die Kräfte des Stabs der Dreaded Queen
 - **Eisturm:** Nach unten schauen und Rechtsklick auf den Block, auf dem man steht, gedrückt halten. Alle 5 Ticks wächst eine 1×1-Säule aus magischem Eis unter einem und hebt einen mit, höchstens 24 Blöcke hoch.
   - Eine halbe Minute nach dem Loslassen bröckelt die Säule wieder ab, von oben nach unten, ein Block alle 3 Ticks.

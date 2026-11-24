@@ -252,25 +252,57 @@ public final class DreadQueenGameTests {
         });
     }
 
+    private static final BlockPos CITADEL_AT = new BlockPos(0, 10, 2000);
+    private static final BlockPos SPIRE_AT = new BlockPos(200, 10, 2000);
+    private static final BlockPos CRYPT_AT = new BlockPos(300, 10, 2000);
+
+    /**
+     * Force-loads the chunks a template will cover. Far-away chunks that are merely loaded do not make their entities
+     * visible to lookups reliably; force-loaded ones do (after a short while).
+     */
+    private static List<net.minecraft.world.level.ChunkPos> forceArea(GameTestHelper helper, String name, BlockPos offset, boolean force) {
+        ServerLevel level = helper.getLevel();
+        StructureTemplate template = level.getStructureManager().getOrCreate(IafLegends.id(name));
+        BlockPos pos = helper.absolutePos(BlockPos.ZERO).offset(offset);
+        List<net.minecraft.world.level.ChunkPos> chunks = new java.util.ArrayList<>();
+        for (int x = pos.getX() >> 4; x <= (pos.getX() + template.getSize().getX()) >> 4; x++) {
+            for (int z = pos.getZ() >> 4; z <= (pos.getZ() + template.getSize().getZ()) >> 4; z++) {
+                level.setChunkForced(x, z, force);
+                chunks.add(new net.minecraft.world.level.ChunkPos(x, z));
+            }
+        }
+        return chunks;
+    }
+
     private static BlockPos placeTemplate(GameTestHelper helper, String name, BlockPos offset) {
         ServerLevel level = helper.getLevel();
         StructureTemplate template = level.getStructureManager().getOrCreate(IafLegends.id(name));
         helper.assertTrue(template.getSize().getX() > 0, "template " + name + " missing");
         BlockPos pos = helper.absolutePos(BlockPos.ZERO).offset(offset);
-        int chunks = (Math.max(template.getSize().getX(), template.getSize().getZ()) >> 4) + 1;
-        for (int cx = -1; cx <= chunks; cx++) {
-            for (int cz = -1; cz <= chunks; cz++) {
-                level.getChunk((pos.getX() >> 4) + cx, (pos.getZ() >> 4) + cz);
-            }
-        }
         template.placeInWorld(level, pos, pos, new StructurePlaceSettings(), level.getRandom(), 2);
         return pos;
     }
 
-    @GameTest(template = "arena", timeoutTicks = 100)
+    @GameTest(template = "arena", timeoutTicks = 140)
     public static void dreadlandsStructuresAreFurnishedAndTheCryptVaultOpensWithAKey(GameTestHelper helper) {
+        forceArea(helper, "dread_citadel", CITADEL_AT, true);
+        forceArea(helper, "lich_spire", SPIRE_AT, true);
+        forceArea(helper, "frozen_crypt", CRYPT_AT, true);
+        helper.runAfterDelay(40, () -> {
+            try {
+                checkStructures(helper);
+            } finally {
+                forceArea(helper, "dread_citadel", CITADEL_AT, false);
+                forceArea(helper, "lich_spire", SPIRE_AT, false);
+                forceArea(helper, "frozen_crypt", CRYPT_AT, false);
+            }
+            helper.succeed();
+        });
+    }
+
+    private static void checkStructures(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        BlockPos citadel = placeTemplate(helper, "dread_citadel", new BlockPos(0, 10, 2000));
+        BlockPos citadel = placeTemplate(helper, "dread_citadel", CITADEL_AT);
         AABB castle = new AABB(citadel).expandTowards(97, 48, 97);
         List<DreadQueen> queens = level.getEntitiesOfClass(DreadQueen.class, castle);
         helper.assertTrue(queens.size() == 1 && queens.get(0).isDormant(), "castle must hold one dormant queen, found " + queens.size());
@@ -284,17 +316,18 @@ public final class DreadQueenGameTests {
         helper.assertTrue(castleSpawners == 4, "castle spawners: " + castleSpawners);
         helper.assertTrue(castleChests >= 16, "castle chests: " + castleChests);
 
-        BlockPos spire = placeTemplate(helper, "lich_spire", new BlockPos(200, 10, 2000));
+        BlockPos spire = placeTemplate(helper, "lich_spire", SPIRE_AT);
         AABB spireBox = new AABB(spire).expandTowards(11, 31, 11);
         helper.assertTrue(level.getEntitiesOfClass(DreadLichEntity.class, spireBox).size() == 1, "spire must hold a lich");
         long spawners = BlockPos.betweenClosedStream(spire, spire.offset(10, 30, 10)).filter(p -> level.getBlockState(p).is(Blocks.SPAWNER)).count();
         helper.assertTrue(spawners == 3, "spire spawners: " + spawners);
 
-        BlockPos crypt = placeTemplate(helper, "frozen_crypt", new BlockPos(300, 10, 2000));
+        BlockPos crypt = placeTemplate(helper, "frozen_crypt", CRYPT_AT);
         BlockPos lock = crypt.offset(7, 2, 5);
         helper.assertTrue(level.getBlockState(lock).is(IafBlocks.DREADWOOD_PLANKS_LOCK.get()), "vault lock missing");
-        helper.assertTrue(level.getEntitiesOfClass(DreadThrallEntity.class, new AABB(crypt).expandTowards(15, 20, 15)).size() == 3, "crypt guards: " + level.getEntitiesOfClass(DreadThrallEntity.class, new AABB(crypt).expandTowards(15, 20, 15)).size());
-        ServerPlayer player = FakePlayerFactory.getMinecraft(level);
+        int guards = level.getEntitiesOfClass(DreadThrallEntity.class, new AABB(crypt).expandTowards(15, 20, 15)).size();
+        helper.assertTrue(guards == 3, "crypt guards: " + guards);
+        ServerPlayer player = FakePlayerFactory.get(level, new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "crypt_test"));
         player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         ItemStack key = new ItemStack(IafItems.DREAD_KEY.get());
         player.setItemInHand(InteractionHand.MAIN_HAND, key);
@@ -304,7 +337,6 @@ public final class DreadQueenGameTests {
                 .filter(p -> level.getBlockState(p).is(IafBlocks.DREADWOOD_PLANKS_LOCK.get())).count();
         helper.assertTrue(locks == 0, "the key left " + locks + " lock blocks");
         helper.assertTrue(key.isEmpty(), "the key was not used up");
-        helper.succeed();
     }
 
     @GameTest(template = "arena", timeoutTicks = 40)

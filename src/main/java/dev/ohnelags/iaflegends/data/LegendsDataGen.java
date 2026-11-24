@@ -100,6 +100,7 @@ public final class LegendsDataGen {
             add("tooltip.iaf_legends.queen_staff.1", "Hold right click: charge a glacial orb");
             add("tooltip.iaf_legends.queen_staff.2", "Look down and hold right click on your block: ice pillar");
             add("tooltip.iaf_legends.queen_staff.3", "Strikes deepen the frostbite");
+            add("tooltip.iaf_legends.queen_staff.stamina", "Stamina: %s%% (10 shards, 1 full orb or 30 pillar blocks)");
             advancement(this::add, "root", "Ice and Fire: Legends", "Find a Dread Portal Shard in a mausoleum");
             advancement(this::add, "awaken_portal", "Nine Shards", "Set a shard into a Dread Portal Keystone");
             advancement(this::add, "enter_dreadlands", "Eternal Night", "Step through a Dread Portal into the Dreadlands");
@@ -206,6 +207,7 @@ public final class LegendsDataGen {
             add("tooltip.iaf_legends.queen_staff.1", "Rechtsklick halten: Gletscherkugel aufladen");
             add("tooltip.iaf_legends.queen_staff.2", "Nach unten schauen, Rechtsklick auf deinen Block halten: Eisturm");
             add("tooltip.iaf_legends.queen_staff.3", "Schläge vertiefen die Erfrierung");
+            add("tooltip.iaf_legends.queen_staff.stamina", "Ausdauer: %s%% (10 Splitter, 1 volle Kugel oder 30 Blöcke Turm)");
             advancement(this::add, "root", "Ice and Fire: Legends", "Finde eine Dread-Portalscherbe in einem Mausoleum");
             advancement(this::add, "awaken_portal", "Neun Scherben", "Setze eine Scherbe in einen Dread-Portal-Schlussstein");
             advancement(this::add, "enter_dreadlands", "Ewige Nacht", "Betritt durch ein Dread-Portal die Dreadlands");

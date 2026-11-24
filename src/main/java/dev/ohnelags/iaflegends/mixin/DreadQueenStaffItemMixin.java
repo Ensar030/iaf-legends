@@ -56,6 +56,33 @@ public abstract class DreadQueenStaffItemMixin extends Item {
     }
 
     @Override
+    public void inventoryTick(@NotNull ItemStack stack, @NotNull Level level, @NotNull net.minecraft.world.entity.Entity entity, int slot, boolean selected) {
+        if (entity instanceof Player player) {
+            QueenStaff.regenerate(level, player, stack);
+        }
+    }
+
+    @Override
+    public boolean isBarVisible(@NotNull ItemStack stack) {
+        return QueenStaff.isBarVisible(stack);
+    }
+
+    @Override
+    public int getBarWidth(@NotNull ItemStack stack) {
+        return QueenStaff.barWidth(stack);
+    }
+
+    @Override
+    public int getBarColor(@NotNull ItemStack stack) {
+        return QueenStaff.BAR_COLOR;
+    }
+
+    @Override
+    public boolean shouldCauseReequipAnimation(@NotNull ItemStack oldStack, @NotNull ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !ItemStack.isSameItem(oldStack, newStack); // no bobbing while the stamina changes
+    }
+
+    @Override
     public void onStopUsing(@NotNull ItemStack stack, @NotNull LivingEntity entity, int count) {
         QueenStaff.stopUsing(entity.level(), entity);
     }
