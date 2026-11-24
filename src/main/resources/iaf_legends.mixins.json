@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.ohnelags.iaflegends.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "DreadQueenStaffItemMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

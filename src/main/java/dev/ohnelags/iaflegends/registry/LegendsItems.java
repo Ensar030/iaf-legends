@@ -61,6 +61,9 @@ public final class LegendsItems {
             () -> new DreadsteelSwordItem(LegendsArmor.DREADSTEEL, new Item.Properties().rarity(Rarity.EPIC).fireResistant()
                     .attributes(SwordItem.createAttributes(LegendsArmor.DREADSTEEL, 3, -2.4F))));
 
+    /** Ammunition look of the staff's ice shards (not obtainable). */
+    public static final DeferredItem<Item> ICE_SHARD = REGISTRY.registerSimpleItem("ice_shard", new Item.Properties());
+
     // finding the queen
     public static final DeferredItem<Item> EYE_OF_THE_DREAD = REGISTRY.register("eye_of_the_dread",
             () -> new EyeOfTheDreadItem(new Item.Properties().rarity(Rarity.RARE)));

@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.3.3 – Die Kräfte des Stabs der Dreaded Queen
+- **Eisturm:** Nach unten schauen und Rechtsklick auf den Block, auf dem man steht, gedrückt halten. Alle 5 Ticks wächst eine 1×1-Säule aus magischem Eis unter einem und hebt einen mit, höchstens 24 Blöcke hoch.
+  - Eine halbe Minute nach dem Loslassen bröckelt die Säule wieder ab, von oben nach unten, ein Block alle 3 Ticks.
+  - Das Eis droppt nichts.
+- **Nahkampf:** etwas mehr Reichweite (+1,5 Blöcke) und 4 Schaden. Jeder Schlag vertieft die neue **Erfrierung** um eine Stufe.
+- **Erfrierung (Frostbite):** ein Effekt mit 5 Stufen, der 5 Sekunden hält und sich bei jedem Treffer erneuert.
+  - Jede Stufe verlangsamt um weitere 15 % und lässt das Ziel stärker erfrieren.
+  - Ab Stufe 5 ist das Ziel völlig eingefroren: Frostbild, Frostschaden und kaum noch Bewegung.
+- **Kurz Rechtsklick:** ein schmaler, schneller **Eissplitter** (4 Schaden, +1 Erfrierungsstufe). Er lässt sich schnell hintereinander feuern, alle 4 Ticks.
+- **Rechtsklick halten:** lädt sichtbar eine wachsende **Gletscherkugel** auf, voll nach 3 Sekunden. Beim Loslassen fliegt sie langsam los.
+  - Sie wird mit der Ladung größer: Radius 1 bis 3,5 Blöcke.
+  - Sie fliegt durch Kreaturen hindurch und friert jede ein, die sie berührt: 3 bis 12 Schaden und 1 bis 3 Erfrierungsstufen.
+  - An einer Wand oder nach 5 Sekunden zerplatzt sie und friert alles im Umkreis ein.
+  - Danach braucht der Stab 1,5 Sekunden Abklingzeit.
+- Der Tooltip des Stabs erklärt die Steuerung (DE/EN).
+- Technik: Der Stab ist eine Ice-and-Fire-Klasse ohne Inhalt. Die Fähigkeiten zum Halten und Aufladen kommen per Mixin hinzu (`iaf_legends.mixins.json`), die Reichweite über die Standard-Komponenten des Items.
+- Tests: 32 Gametests, dreimal hintereinander bestanden. Neu sind 6 Stab-Tests: Mixin und Reichweite, Erfrierung von schwach bis eingefroren, Schläge, Splitter und schnelles Feuern, Gletscherkugel friert drei Ziele, Eisturm hebt den Spieler und bröckelt nach 30 Sekunden von oben ab. Die Tests sind jetzt sauber getrennt: eigene Fake-Spieler, eigene Bereiche für weit entfernte Strukturen. Das behebt auch den gelegentlich wackelnden Gruft-Test.
+
 ## 0.3.2
 - **Burgen der Dread Queen sind viel seltener:**
   - Zwei Burgen liegen mindestens 2560 Blöcke auseinander, im Schnitt etwa 3200 (Raster von 200 Chunks, Mindestabstand 160 Chunks). Dazu kommt die Biom-Prüfung.

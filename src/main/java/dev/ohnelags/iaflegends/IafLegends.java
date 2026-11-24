@@ -3,6 +3,7 @@ package dev.ohnelags.iaflegends;
 import dev.ohnelags.iaflegends.config.LegendsClientConfig;
 import dev.ohnelags.iaflegends.config.LegendsConfig;
 import dev.ohnelags.iaflegends.registry.LegendsArmor;
+import dev.ohnelags.iaflegends.registry.LegendsAttachments;
 import dev.ohnelags.iaflegends.registry.LegendsBlockEntities;
 import dev.ohnelags.iaflegends.registry.LegendsBlocks;
 import dev.ohnelags.iaflegends.registry.LegendsCreativeTab;
@@ -31,6 +32,7 @@ public final class IafLegends {
         container.registerConfig(ModConfig.Type.COMMON, LegendsConfig.SPEC);
         container.registerConfig(ModConfig.Type.CLIENT, LegendsClientConfig.SPEC);
         LegendsBlocks.REGISTRY.register(modBus);
+        LegendsAttachments.REGISTRY.register(modBus);
         LegendsBlockEntities.REGISTRY.register(modBus);
         LegendsLootModifiers.REGISTRY.register(modBus);
         LegendsEntities.REGISTRY.register(modBus);
@@ -42,7 +44,28 @@ public final class IafLegends {
         modBus.addListener(LegendsEntities::registerAttributes);
         modBus.addListener(LegendsEntities::modifyAttributes);
         modBus.addListener(LegendsEntities::registerSpawnPlacements);
+        modBus.addListener(IafLegends::modifyDefaultComponents);
         NeoForge.EVENT_BUS.addListener(LegendsEffects::registerBrewing);
+    }
+
+    /** The Staff of the Dreaded Queen strikes a little farther and harder than a bare hand. */
+    private static void modifyDefaultComponents(net.neoforged.neoforge.event.ModifyDefaultComponentsEvent event) {
+        event.modify(com.iafenvoy.iceandfire.registry.IafItems.DREAD_QUEEN_STAFF.get(), builder -> builder.set(
+                net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS,
+                net.minecraft.world.item.component.ItemAttributeModifiers.builder()
+                        .add(net.minecraft.world.entity.ai.attributes.Attributes.ENTITY_INTERACTION_RANGE,
+                                new net.minecraft.world.entity.ai.attributes.AttributeModifier(id("staff_reach"), 1.5,
+                                        net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),
+                                net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
+                        .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE,
+                                new net.minecraft.world.entity.ai.attributes.AttributeModifier(net.minecraft.world.item.Item.BASE_ATTACK_DAMAGE_ID, 3.0,
+                                        net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),
+                                net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
+                        .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED,
+                                new net.minecraft.world.entity.ai.attributes.AttributeModifier(net.minecraft.world.item.Item.BASE_ATTACK_SPEED_ID, -2.2,
+                                        net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),
+                                net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
+                        .build()));
     }
 
     public static ResourceLocation id(String path) {

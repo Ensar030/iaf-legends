@@ -7,6 +7,8 @@ import dev.ohnelags.iaflegends.IafLegends;
 import dev.ohnelags.iaflegends.dread.entity.BlackFrost;
 import dev.ohnelags.iaflegends.dread.entity.DreadQueen;
 import dev.ohnelags.iaflegends.dread.entity.FrostOrb;
+import dev.ohnelags.iaflegends.dread.entity.GlacialOrb;
+import dev.ohnelags.iaflegends.dread.entity.IceShard;
 import dev.ohnelags.iaflegends.unicorn.entity.Unicorn;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.SpawnPlacementTypes;
@@ -39,6 +41,15 @@ public final class LegendsEntities {
             () -> EntityType.Builder.<FrostOrb>of(FrostOrb::new, MobCategory.MISC)
                     .sized(0.6F, 0.6F).clientTrackingRange(8).updateInterval(2)
                     .build(IafLegends.id("frost_orb").toString()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<IceShard>> ICE_SHARD = REGISTRY.register("ice_shard",
+            () -> EntityType.Builder.<IceShard>of(IceShard::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F).clientTrackingRange(8).updateInterval(1)
+                    .build(IafLegends.id("ice_shard").toString()));
+    public static final DeferredHolder<EntityType<?>, EntityType<GlacialOrb>> GLACIAL_ORB = REGISTRY.register("glacial_orb",
+            () -> EntityType.Builder.<GlacialOrb>of(GlacialOrb::new, MobCategory.MISC)
+                    .sized(1.0F, 1.0F).clientTrackingRange(10).updateInterval(2)
+                    .build(IafLegends.id("glacial_orb").toString()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<Unicorn>> UNICORN = REGISTRY.register("unicorn",
             () -> EntityType.Builder.of(Unicorn::new, MobCategory.CREATURE)

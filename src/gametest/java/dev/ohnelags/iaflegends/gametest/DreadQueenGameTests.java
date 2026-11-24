@@ -204,16 +204,6 @@ public final class DreadQueenGameTests {
     }
 
     @GameTest(template = "arena", timeoutTicks = 40)
-    public static void queenStaffCastsOrbsWithCooldown(GameTestHelper helper) {
-        ServerPlayer player = FakePlayerFactory.getMinecraft(helper.getLevel());
-        player.getCooldowns().removeCooldown(IafItems.DREAD_QUEEN_STAFF.get());
-        player.moveTo(helper.absoluteVec(new Vec3(5, 2, 5)));
-        helper.assertTrue(DreadEvents.castStaff(helper.getLevel(), player) == 3, "staff did not cast three orbs");
-        helper.assertTrue(DreadEvents.castStaff(helper.getLevel(), player) == 0, "staff ignored its cooldown");
-        helper.succeed();
-    }
-
-    @GameTest(template = "arena", timeoutTicks = 40)
     public static void crownWardsOffDreadMobsAndFrostboneChillsAttackers(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         DreadThrallEntity thrall = spawn(helper, IafEntities.DREAD_THRALL.get(), new BlockPos(5, 2, 5));
@@ -236,23 +226,30 @@ public final class DreadQueenGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "arena", timeoutTicks = 60)
+    @GameTest(template = "arena", timeoutTicks = 100)
     public static void altarCallsTheQueenBackOnlyOnceAndOnlyInTheDreadlands(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        BlockPos altar = helper.absolutePos(new BlockPos(20, 1, 20));
-        helper.assertTrue(DreadAltarBlock.summon(level, altar, null) == null, "altar worked outside the Dreadlands");
-        var previous = DreadPortalTravel.dreadlandsLevel;
-        DreadPortalTravel.dreadlandsLevel = server -> level;
-        try {
-            DreadQueen queen = DreadAltarBlock.summon(level, altar, FakePlayerFactory.getMinecraft(level));
-            helper.assertTrue(queen != null && !queen.isDormant() && queen.getBlackFrost() != null, "altar did not call an awake queen");
-            helper.assertTrue(DreadAltarBlock.summon(level, altar, null) == null, "altar called a second queen");
-            queen.getBlackFrost().discard();
-            queen.discard();
-        } finally {
-            DreadPortalTravel.dreadlandsLevel = previous;
-        }
-        helper.succeed();
+        // far from the other tests' queens; force-loaded so the summoned entities can be looked up
+        BlockPos altar = helper.absolutePos(new BlockPos(0, 1, -3000));
+        int cx = altar.getX() >> 4;
+        int cz = altar.getZ() >> 4;
+        level.setChunkForced(cx, cz, true);
+        helper.runAfterDelay(40, () -> {
+            helper.assertTrue(DreadAltarBlock.summon(level, altar, null) == null, "altar worked outside the Dreadlands");
+            var previous = DreadPortalTravel.dreadlandsLevel;
+            DreadPortalTravel.dreadlandsLevel = server -> level;
+            try {
+                DreadQueen queen = DreadAltarBlock.summon(level, altar, FakePlayerFactory.getMinecraft(level));
+                helper.assertTrue(queen != null && !queen.isDormant() && queen.getBlackFrost() != null, "altar did not call an awake queen");
+                helper.assertTrue(DreadAltarBlock.summon(level, altar, null) == null, "altar called a second queen");
+                queen.getBlackFrost().discard();
+                queen.discard();
+            } finally {
+                DreadPortalTravel.dreadlandsLevel = previous;
+                level.setChunkForced(cx, cz, false);
+            }
+            helper.succeed();
+        });
     }
 
     private static BlockPos placeTemplate(GameTestHelper helper, String name, BlockPos offset) {
@@ -273,7 +270,7 @@ public final class DreadQueenGameTests {
     @GameTest(template = "arena", timeoutTicks = 100)
     public static void dreadlandsStructuresAreFurnishedAndTheCryptVaultOpensWithAKey(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        BlockPos citadel = placeTemplate(helper, "dread_citadel", new BlockPos(2000, 10, 0));
+        BlockPos citadel = placeTemplate(helper, "dread_citadel", new BlockPos(0, 10, 2000));
         AABB castle = new AABB(citadel).expandTowards(97, 48, 97);
         List<DreadQueen> queens = level.getEntitiesOfClass(DreadQueen.class, castle);
         helper.assertTrue(queens.size() == 1 && queens.get(0).isDormant(), "castle must hold one dormant queen, found " + queens.size());
@@ -287,13 +284,13 @@ public final class DreadQueenGameTests {
         helper.assertTrue(castleSpawners == 4, "castle spawners: " + castleSpawners);
         helper.assertTrue(castleChests >= 16, "castle chests: " + castleChests);
 
-        BlockPos spire = placeTemplate(helper, "lich_spire", new BlockPos(2200, 10, 0));
+        BlockPos spire = placeTemplate(helper, "lich_spire", new BlockPos(200, 10, 2000));
         AABB spireBox = new AABB(spire).expandTowards(11, 31, 11);
         helper.assertTrue(level.getEntitiesOfClass(DreadLichEntity.class, spireBox).size() == 1, "spire must hold a lich");
         long spawners = BlockPos.betweenClosedStream(spire, spire.offset(10, 30, 10)).filter(p -> level.getBlockState(p).is(Blocks.SPAWNER)).count();
         helper.assertTrue(spawners == 3, "spire spawners: " + spawners);
 
-        BlockPos crypt = placeTemplate(helper, "frozen_crypt", new BlockPos(2300, 10, 0));
+        BlockPos crypt = placeTemplate(helper, "frozen_crypt", new BlockPos(300, 10, 2000));
         BlockPos lock = crypt.offset(7, 2, 5);
         helper.assertTrue(level.getBlockState(lock).is(IafBlocks.DREADWOOD_PLANKS_LOCK.get()), "vault lock missing");
         helper.assertTrue(level.getEntitiesOfClass(DreadThrallEntity.class, new AABB(crypt).expandTowards(15, 20, 15)).size() == 3, "crypt guards: " + level.getEntitiesOfClass(DreadThrallEntity.class, new AABB(crypt).expandTowards(15, 20, 15)).size());
@@ -319,7 +316,7 @@ public final class DreadQueenGameTests {
             player.setItemSlot(slot, ItemStack.EMPTY);
         }
         // outside the barrier box that encloses every gametest
-        BlockPos column = helper.absolutePos(BlockPos.ZERO).offset(3000, 0, 40);
+        BlockPos column = helper.absolutePos(BlockPos.ZERO).offset(0, 0, -5000);
         level.getChunk(column.getX() >> 4, column.getZ() >> 4);
         BlockPos open = new BlockPos(column.getX(), level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING,
                 column.getX(), column.getZ()), column.getZ());

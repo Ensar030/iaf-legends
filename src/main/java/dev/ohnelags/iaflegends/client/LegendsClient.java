@@ -18,6 +18,8 @@ public final class LegendsClient {
         event.registerEntityRenderer(LegendsEntities.BLACK_FROST.get(), BlackFrostRenderer::new);
         event.registerEntityRenderer(LegendsEntities.UNICORN.get(), UnicornRenderer::new);
         event.registerEntityRenderer(LegendsEntities.FROST_ORB.get(), ctx -> new com.iafenvoy.iceandfire.render.entity.DragonChargeEntityRenderer(ctx, false));
+        event.registerEntityRenderer(LegendsEntities.GLACIAL_ORB.get(), ctx -> new com.iafenvoy.iceandfire.render.entity.DragonChargeEntityRenderer(ctx, false));
+        event.registerEntityRenderer(LegendsEntities.ICE_SHARD.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
     }
 
     private LegendsClient() {

@@ -1,6 +1,7 @@
 package dev.ohnelags.iaflegends.registry;
 
 import dev.ohnelags.iaflegends.IafLegends;
+import dev.ohnelags.iaflegends.dread.staff.FrostbiteEffect;
 import dev.ohnelags.iaflegends.unicorn.PurityEffect;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
@@ -16,6 +17,8 @@ public final class LegendsEffects {
     public static final DeferredRegister<Potion> POTIONS = DeferredRegister.create(Registries.POTION, IafLegends.MOD_ID);
 
     public static final DeferredHolder<MobEffect, PurityEffect> PURITY = EFFECTS.register("purity", PurityEffect::new);
+    /** Staged frost from the Staff of the Dreaded Queen. */
+    public static final DeferredHolder<MobEffect, FrostbiteEffect> FROSTBITE = EFFECTS.register("frostbite", FrostbiteEffect::new);
 
     public static final DeferredHolder<Potion, Potion> PURITY_POTION = POTIONS.register("purity",
             () -> new Potion("purity", new MobEffectInstance(PURITY, 1)));

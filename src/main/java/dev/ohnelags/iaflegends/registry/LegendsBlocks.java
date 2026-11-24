@@ -2,6 +2,7 @@ package dev.ohnelags.iaflegends.registry;
 
 import dev.ohnelags.iaflegends.IafLegends;
 import dev.ohnelags.iaflegends.dread.block.DreadAltarBlock;
+import dev.ohnelags.iaflegends.dread.block.FrostPillarBlock;
 import dev.ohnelags.iaflegends.dread.portal.DreadPortalBlock;
 import dev.ohnelags.iaflegends.dread.portal.DreadPortalKeystoneBlock;
 import net.minecraft.core.registries.Registries;
@@ -45,6 +46,16 @@ public final class LegendsBlocks {
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.DEEPSLATE_BRICKS)
                     .lightLevel(state -> 7)));
+
+    /** Temporary ice of the staff's pillar; crumbles by itself. */
+    public static final DeferredBlock<FrostPillarBlock> FROST_PILLAR = REGISTRY.register("frost_pillar",
+            () -> new FrostPillarBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.ICE)
+                    .strength(0.5F)
+                    .friction(0.98F)
+                    .sound(SoundType.GLASS)
+                    .noLootTable()
+                    .lightLevel(state -> 3)));
 
     private LegendsBlocks() {
     }

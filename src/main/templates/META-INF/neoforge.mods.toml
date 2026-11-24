@@ -41,3 +41,6 @@ reason = "Models and animations of the new creatures."
 versionRange = "[${geckolib_version},)"
 ordering = "AFTER"
 side = "BOTH"
+
+[[mixins]]
+config = "iaf_legends.mixins.json"

@@ -91,6 +91,15 @@ public final class LegendsDataGen {
             add("message.iaf_legends.altar.wrong_dimension", "The altar only answers in the Dreadlands");
             add("message.iaf_legends.altar.queen_near", "The Dread Queen is already near");
             add("message.iaf_legends.blizzard.freezing", "The blizzard freezes you - seek shelter, a fire or warm clothing");
+            add(LegendsEffects.FROSTBITE.get(), "Frostbite");
+            add(LegendsEntities.ICE_SHARD.get(), "Ice Shard");
+            add(LegendsEntities.GLACIAL_ORB.get(), "Glacial Orb");
+            add(LegendsItems.ICE_SHARD.get(), "Ice Shard");
+            add(LegendsBlocks.FROST_PILLAR.get(), "Frost Pillar");
+            add("tooltip.iaf_legends.queen_staff.0", "Tap right click: fast ice shard");
+            add("tooltip.iaf_legends.queen_staff.1", "Hold right click: charge a glacial orb");
+            add("tooltip.iaf_legends.queen_staff.2", "Look down and hold right click on your block: ice pillar");
+            add("tooltip.iaf_legends.queen_staff.3", "Strikes deepen the frostbite");
             advancement(this::add, "root", "Ice and Fire: Legends", "Find a Dread Portal Shard in a mausoleum");
             advancement(this::add, "awaken_portal", "Nine Shards", "Set a shard into a Dread Portal Keystone");
             advancement(this::add, "enter_dreadlands", "Eternal Night", "Step through a Dread Portal into the Dreadlands");
@@ -188,6 +197,15 @@ public final class LegendsDataGen {
             add("message.iaf_legends.altar.wrong_dimension", "Der Altar antwortet nur in den Dreadlands");
             add("message.iaf_legends.altar.queen_near", "Die Dread Queen ist bereits in der Nähe");
             add("message.iaf_legends.blizzard.freezing", "Der Schneesturm lässt dich erfrieren - suche Schutz, ein Feuer oder warme Kleidung");
+            add(LegendsEffects.FROSTBITE.get(), "Erfrierung");
+            add(LegendsEntities.ICE_SHARD.get(), "Eissplitter");
+            add(LegendsEntities.GLACIAL_ORB.get(), "Gletscherkugel");
+            add(LegendsItems.ICE_SHARD.get(), "Eissplitter");
+            add(LegendsBlocks.FROST_PILLAR.get(), "Frostsäule");
+            add("tooltip.iaf_legends.queen_staff.0", "Kurz Rechtsklick: schneller Eissplitter");
+            add("tooltip.iaf_legends.queen_staff.1", "Rechtsklick halten: Gletscherkugel aufladen");
+            add("tooltip.iaf_legends.queen_staff.2", "Nach unten schauen, Rechtsklick auf deinen Block halten: Eisturm");
+            add("tooltip.iaf_legends.queen_staff.3", "Schläge vertiefen die Erfrierung");
             advancement(this::add, "root", "Ice and Fire: Legends", "Finde eine Dread-Portalscherbe in einem Mausoleum");
             advancement(this::add, "awaken_portal", "Neun Scherben", "Setze eine Scherbe in einen Dread-Portal-Schlussstein");
             advancement(this::add, "enter_dreadlands", "Ewige Nacht", "Betritt durch ein Dread-Portal die Dreadlands");
@@ -218,6 +236,7 @@ public final class LegendsDataGen {
                 basicItem(item);
             }
             handheldItem(LegendsItems.DREADSTEEL_SWORD.get());
+            basicItem(LegendsItems.ICE_SHARD.get());
             spawnEggItem(LegendsItems.DREAD_QUEEN_SPAWN_EGG.get());
             spawnEggItem(LegendsItems.BLACK_FROST_SPAWN_EGG.get());
         }
