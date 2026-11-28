@@ -8,10 +8,10 @@
   - **Silber:** Alles andere als Silber richtet nur ein Viertel Schaden an (`nonSilverDamageFactor`). Als Silber zählen die Silberwerkzeuge von Ice and Fire sowie alles im Tag `iaf_legends:silver_weapons`; andere Mods können dort eintragen.
   - Er spawnt nachts in Taiga, Altwald-Taiga, Schnee-Taiga und Dunkelwald, bei Vollmond viel öfter.
 - **Lykanthropie:** Ein Biss infiziert mit 35 % (bei Vollmond sicher). Wolfsbann-Schutz verhindert es, im Kreativmodus ist man immun.
-  - Der Infizierte verwandelt sich **einmal pro Nacht** und am Morgen zurück. Als Werwolf hat er Klauen (+4 Schaden), 25 % mehr Tempo, höhere Sprünge, Nachtsicht und ist etwas größer. Die Boni sind vorübergehend und enden mit dem Fluch oder der Gestalt.
+  - Der Infizierte verwandelt sich **einmal pro Nacht** und am Morgen zurück. Als Werwolf hat er Klauen (+4 Schaden), 25 % mehr Tempo, höhere Sprünge und Nachtsicht. Die Boni sind vorübergehend und enden mit dem Fluch oder der Gestalt. Die Hitbox bleibt die eines Menschen, man passt weiter durch jede Tür.
   - In Dimensionen ohne Tag-Nacht-Zyklus (Nether, End, Dreadlands) läuft der Wechsel nicht, ein automatisch erzwungener Wechsel endet dort.
   - **Ohne Wolfsamulett ist der Wolf ein Berserker:** Er zerfleischt automatisch jedes Lebewesen in 3,5 Blöcken Reichweite (nicht Haustiere, Kreative, Rüstungsständer) und kann keine Gegenstände benutzen, essen aber schon. Spieler ohne Kontrolle können andere anstecken.
-  - **Heilung nur durch den Tod von einer Silberwaffe.** Jeder andere Tod behält den Fluch, auch über den Respawn hinweg.
+  - **Heilung nur durch den Tod von einer Silberwaffe.** Jeder andere Tod behält den Fluch, auch über den Respawn hinweg. Ein Tod, den eine andere Mod abbricht (Grabmod, Wiederbelebung), heilt nicht. Auch ein Mob mit Silberschwert zählt als Silber.
 - **Wolfsamulett:** Im Inventar getragen behält der Infizierte als Werwolf seinen Verstand (Gegenstände benutzbar) und kann mit der Taste **V** die Gestalt wechseln, auch tagsüber. Eine so gewählte Gestalt bleibt, bis man zurückwechselt. Herstellung: 2 Reißzähne, Silberbarren, Fell und Faden.
 - **Mondfell-Rüstung** aus Werwolffell: etwas robuster als Leder. Mit vollem Set springt man höher, und Monster bemerken einen beim Schleichen nicht, solange sie weiter als 3 Blöcke weg sind und einen nicht verletzt haben.
 - **Wolfsbann:** eine bleiche Blume in Taiga, Wald, Birkenwald und Dunkelwald. Gebraut mit dem Seltsamen Trank ergibt sie den Trank des Wolfsbann-Schutzes (10 Minuten).

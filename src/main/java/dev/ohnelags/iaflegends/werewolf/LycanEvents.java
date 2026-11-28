@@ -58,7 +58,6 @@ public final class LycanEvents {
     private static final ResourceLocation CLAWS = IafLegends.id("lycan_claws");
     private static final ResourceLocation SPEED = IafLegends.id("lycan_speed");
     private static final ResourceLocation LEAP = IafLegends.id("lycan_leap");
-    private static final ResourceLocation SCALE = IafLegends.id("lycan_scale");
     private static final ResourceLocation STEP = IafLegends.id("lycan_step");
     private static final ResourceLocation MOONHIDE_LEAP = IafLegends.id("moonhide_leap");
 
@@ -119,7 +118,8 @@ public final class LycanEvents {
 
     // --- cure: dying by silver ---
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
+    /** Last in line, so a death that another mod cancels (a grave, a revive) never cures. Cancelled events are not delivered. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onDeath(LivingDeathEvent event) {
         if (event.getEntity() instanceof ServerPlayer player && get(player).infected() && SilverWeapons.isSilverHit(event.getSource())) {
             cure(player);
@@ -195,7 +195,6 @@ public final class LycanEvents {
         modifier(player.getAttribute(Attributes.ATTACK_DAMAGE), CLAWS, 4.0, AttributeModifier.Operation.ADD_VALUE, wolf);
         modifier(player.getAttribute(Attributes.MOVEMENT_SPEED), SPEED, 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, wolf);
         modifier(player.getAttribute(Attributes.JUMP_STRENGTH), LEAP, 0.15, AttributeModifier.Operation.ADD_VALUE, wolf);
-        modifier(player.getAttribute(Attributes.SCALE), SCALE, 0.12, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, wolf);
         modifier(player.getAttribute(Attributes.STEP_HEIGHT), STEP, 0.4, AttributeModifier.Operation.ADD_VALUE, wolf);
     }
 

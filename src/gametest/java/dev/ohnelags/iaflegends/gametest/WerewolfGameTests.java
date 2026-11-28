@@ -29,6 +29,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Wolf;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -189,6 +190,18 @@ public final class WerewolfGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "arena", timeoutTicks = 20)
+    public static void aMobWithASilverSwordDealsASilverBlow(GameTestHelper helper) {
+        // in singleplayer a mob is the only one who can end the curse, so its blow must count
+        Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(5, 2, 5));
+        zombie.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(IafItems.SILVER_SWORD.get()));
+        helper.assertTrue(SilverWeapons.isSilverHit(helper.getLevel().damageSources().mobAttack(zombie)), "a zombie with a silver sword");
+        zombie.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
+        helper.assertTrue(!SilverWeapons.isSilverHit(helper.getLevel().damageSources().mobAttack(zombie)), "a zombie with an iron sword");
+        zombie.discard();
+        helper.succeed();
+    }
+
     // --- bite, infection, cure ---
 
     @GameTest(template = "arena", timeoutTicks = 40)
@@ -265,7 +278,8 @@ public final class WerewolfGameTests {
         LycanEvents.tickSecond(level, p);
         helper.assertTrue(p.getAttributeValue(Attributes.ATTACK_DAMAGE) >= baseDamage + 3.9, "claws");
         helper.assertTrue(p.getAttributeValue(Attributes.MOVEMENT_SPEED) > baseSpeed * 1.2, "speed");
-        helper.assertTrue(p.getAttributeValue(Attributes.SCALE) > 1.1, "size");
+        helper.assertTrue(p.getAttributeValue(Attributes.SCALE) == 1.0 && p.getBbHeight() < 2.0F,
+                "no size buff: a wolf must still fit through a two-block doorway, height " + p.getBbHeight());
         helper.assertTrue(p.hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION), "night vision");
         LycanEvents.tickSecond(level, p);
         helper.assertTrue(p.getAttributeValue(Attributes.ATTACK_DAMAGE) < baseDamage + 4.1, "buffs must not stack");
@@ -294,7 +308,13 @@ public final class WerewolfGameTests {
         p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, cow.position());
         LivingEntity struck = LycanEvents.berserkStrike(level, p);
         helper.assertTrue(struck == cow && cow.getHealth() < cow.getMaxHealth(), "the nearest creature is clawed: " + struck);
-        helper.assertTrue(pet.getHealth() == pet.getMaxHealth() && spectator.getHealth() == spectator.getMaxHealth(), "pets and creative players are spared");
+        // who may be a target, tested directly (fake players cannot be hurt, so "health unchanged" would prove nothing)
+        ArmorStand stand = helper.spawn(EntityType.ARMOR_STAND, new BlockPos(22, 2, 20));
+        helper.assertTrue(LycanEvents.isValidTarget(p, cow), "a cow is a target");
+        helper.assertTrue(!LycanEvents.isValidTarget(p, pet), "the player's own pet is spared");
+        helper.assertTrue(!LycanEvents.isValidTarget(p, spectator), "creative players are spared");
+        helper.assertTrue(!LycanEvents.isValidTarget(p, stand), "armour stands are spared");
+        helper.assertTrue(!LycanEvents.isValidTarget(p, p), "never itself");
 
         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD));
         var useSword = new PlayerInteractEvent.RightClickItem(p, InteractionHand.MAIN_HAND);
