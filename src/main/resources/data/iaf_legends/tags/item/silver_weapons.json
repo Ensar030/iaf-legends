@@ -1,0 +1,13 @@
+{
+  "values": [
+    "iceandfire:silver_sword",
+    "iceandfire:silver_axe",
+    "iceandfire:silver_pickaxe",
+    "iceandfire:silver_shovel",
+    "iceandfire:silver_hoe",
+    {
+      "id": "#c:tools/silver",
+      "required": false
+    }
+  ]
+}

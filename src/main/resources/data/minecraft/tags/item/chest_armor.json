@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "iaf_legends:frostbone_chestplate"
+    "iaf_legends:frostbone_chestplate",
+    "iaf_legends:moonhide_chestplate"
   ]
 }

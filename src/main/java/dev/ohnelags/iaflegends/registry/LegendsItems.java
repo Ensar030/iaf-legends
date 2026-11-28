@@ -61,6 +61,25 @@ public final class LegendsItems {
             () -> new DreadsteelSwordItem(LegendsArmor.DREADSTEEL, new Item.Properties().rarity(Rarity.EPIC).fireResistant()
                     .attributes(SwordItem.createAttributes(LegendsArmor.DREADSTEEL, 3, -2.4F))));
 
+    // --- Werewolf ---
+    public static final DeferredItem<Item> WEREWOLF_PELT = REGISTRY.registerSimpleItem("werewolf_pelt", new Item.Properties());
+    public static final DeferredItem<Item> WEREWOLF_FANG = REGISTRY.registerSimpleItem("werewolf_fang", new Item.Properties().rarity(Rarity.UNCOMMON));
+    /** Carried anywhere in the inventory: an infected player keeps their mind as a werewolf and can change form with a key. */
+    public static final DeferredItem<Item> WOLF_AMULET = REGISTRY.register("wolf_amulet",
+            () -> new DescribedItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
+    public static final DeferredItem<ArmorItem> MOONHIDE_HELMET = moonhide("moonhide_helmet", ArmorItem.Type.HELMET);
+    public static final DeferredItem<ArmorItem> MOONHIDE_CHESTPLATE = moonhide("moonhide_chestplate", ArmorItem.Type.CHESTPLATE);
+    public static final DeferredItem<ArmorItem> MOONHIDE_LEGGINGS = moonhide("moonhide_leggings", ArmorItem.Type.LEGGINGS);
+    public static final DeferredItem<ArmorItem> MOONHIDE_BOOTS = moonhide("moonhide_boots", ArmorItem.Type.BOOTS);
+    public static final DeferredItem<BlockItem> WOLFSBANE = REGISTRY.registerSimpleBlockItem(LegendsBlocks.WOLFSBANE, new Item.Properties());
+    public static final DeferredItem<DeferredSpawnEggItem> WEREWOLF_SPAWN_EGG = REGISTRY.register("werewolf_spawn_egg",
+            () -> new DeferredSpawnEggItem(LegendsEntities.WEREWOLF, 0x4A4F5C, 0xE8B83A, new Item.Properties()));
+
+    private static DeferredItem<ArmorItem> moonhide(String name, ArmorItem.Type type) {
+        return REGISTRY.register(name, () -> new DescribedArmorItem(LegendsArmor.MOONHIDE, type,
+                new Item.Properties().durability(type.getDurability(24)).rarity(Rarity.UNCOMMON)));
+    }
+
     /** Ammunition look of the staff's ice shards (not obtainable). */
     public static final DeferredItem<Item> ICE_SHARD = REGISTRY.registerSimpleItem("ice_shard", new Item.Properties());
 

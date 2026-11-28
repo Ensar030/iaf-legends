@@ -26,6 +26,21 @@ public final class LegendsCreativeTab {
                             output.accept(PotionContents.createItemStack(Items.LINGERING_POTION, purity));
                         });
                 output.accept(LegendsItems.UNICORN_SPAWN_EGG.get());
+                output.accept(LegendsItems.WEREWOLF_PELT.get());
+                output.accept(LegendsItems.WEREWOLF_FANG.get());
+                output.accept(LegendsItems.WOLF_AMULET.get());
+                output.accept(LegendsItems.MOONHIDE_HELMET.get());
+                output.accept(LegendsItems.MOONHIDE_CHESTPLATE.get());
+                output.accept(LegendsItems.MOONHIDE_LEGGINGS.get());
+                output.accept(LegendsItems.MOONHIDE_BOOTS.get());
+                output.accept(LegendsItems.WOLFSBANE.get());
+                params.holders().lookup(Registries.POTION).flatMap(potions -> potions.get(LegendsEffects.WOLFSBANE_POTION.getKey()))
+                        .ifPresent(ward -> {
+                            output.accept(PotionContents.createItemStack(Items.POTION, ward));
+                            output.accept(PotionContents.createItemStack(Items.SPLASH_POTION, ward));
+                            output.accept(PotionContents.createItemStack(Items.LINGERING_POTION, ward));
+                        });
+                output.accept(LegendsItems.WEREWOLF_SPAWN_EGG.get());
                 output.accept(LegendsItems.DREAD_PORTAL_SHARD.get());
                 output.accept(LegendsItems.DREAD_PORTAL_KEYSTONE.get());
                 // Ice and Fire items that this addon makes obtainable

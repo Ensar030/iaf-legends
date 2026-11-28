@@ -49,7 +49,7 @@ public final class LegendsDataGen {
             add(LegendsItems.UNICORN_BANNER_PATTERN.get().getDescriptionId() + ".desc", "Unicorn");
             add(LegendsItems.UNICORN_SPAWN_EGG.get(), "Unicorn Spawn Egg");
             add(LegendsEffects.PURITY.get(), "Purity");
-            potion(this::add, "Potion of Purity", "Splash Potion of Purity", "Lingering Potion of Purity", "Arrow of Purity");
+            potion(this::add, "purity", "Potion of Purity", "Splash Potion of Purity", "Lingering Potion of Purity", "Arrow of Purity");
             bannerColors(this::add, "Unicorn", ENGLISH_COLORS);
 
             add(LegendsBlocks.DREAD_PORTAL_KEYSTONE.get(), "Dread Portal Keystone");
@@ -108,6 +108,37 @@ public final class LegendsDataGen {
             advancement(this::add, "find_citadel", "The Frozen Throne", "Enter the Dread Citadel");
             advancement(this::add, "defeat_queen", "Long Live the Queen?", "Defeat Cryona, the Dread Queen");
             advancement(this::add, "dreadsteel", "Colder than Steel", "Forge Dreadsteel with the blood of Black Frost");
+            add(LegendsEntities.WEREWOLF.get(), "Werewolf");
+            add(LegendsItems.WEREWOLF_SPAWN_EGG.get(), "Werewolf Spawn Egg");
+            add(LegendsItems.WEREWOLF_PELT.get(), "Werewolf Pelt");
+            add(LegendsItems.WEREWOLF_FANG.get(), "Werewolf Fang");
+            add(LegendsItems.WOLF_AMULET.get(), "Wolf Amulet");
+            add(LegendsItems.WOLF_AMULET.get().getDescriptionId() + ".desc", "Carry it to keep your mind as a werewolf. Key: change form");
+            add(LegendsItems.MOONHIDE_HELMET.get(), "Moonhide Cap");
+            add(LegendsItems.MOONHIDE_CHESTPLATE.get(), "Moonhide Jerkin");
+            add(LegendsItems.MOONHIDE_LEGGINGS.get(), "Moonhide Leggings");
+            add(LegendsItems.MOONHIDE_BOOTS.get(), "Moonhide Boots");
+            for (var item : new net.minecraft.world.item.Item[]{LegendsItems.MOONHIDE_HELMET.get(), LegendsItems.MOONHIDE_CHESTPLATE.get(),
+                    LegendsItems.MOONHIDE_LEGGINGS.get(), LegendsItems.MOONHIDE_BOOTS.get()}) {
+                add(item.getDescriptionId() + ".desc", "Full set: higher jumps, unseen while sneaking");
+            }
+            add(LegendsBlocks.WOLFSBANE.get(), "Wolfsbane");
+            add(LegendsEffects.WOLFSBANE.get(), "Wolfsbane Ward");
+            potion(this::add, "wolfsbane", "Potion of Wolfsbane", "Splash Potion of Wolfsbane", "Lingering Potion of Wolfsbane", "Arrow of Wolfsbane");
+            add("key.iaf_legends.transform", "Change form (Wolf Amulet)");
+            add("key.categories.iaf_legends", "Ice and Fire: Legends");
+            add("message.iaf_legends.lycan.bitten", "The bite burns. Something in your blood answers the moon...");
+            add("message.iaf_legends.lycan.transform", "The moon takes you! You are no longer yourself...");
+            add("message.iaf_legends.lycan.transform_aware", "The moon calls - but the amulet keeps your mind");
+            add("message.iaf_legends.lycan.dawn", "Dawn. The wolf withdraws");
+            add("message.iaf_legends.lycan.cured", "The silver cuts the curse from your blood. You are free.");
+            advancement(this::add, "lycan.root", "Mark of the Beast", "Obtain a werewolf's fang or pelt");
+            advancement(this::add, "lycan.wolfsbane", "Pale Flower", "Pick wolfsbane in a dark forest");
+            advancement(this::add, "lycan.bitten", "Moonstruck", "Be infected by a werewolf");
+            advancement(this::add, "lycan.howl", "Howl at the Moon", "Turn into a werewolf for the first time");
+            advancement(this::add, "lycan.wolf_amulet", "Master of the Beast", "Obtain a Wolf Amulet");
+            advancement(this::add, "lycan.cured", "Silver Lining", "Be cured of the curse by dying by a silver weapon");
+
         }
     }
 
@@ -128,11 +159,11 @@ public final class LegendsDataGen {
         }
     }
 
-    static void potion(java.util.function.BiConsumer<String, String> add, String potion, String splash, String lingering, String arrow) {
-        add.accept("item.minecraft.potion.effect.purity", potion);
-        add.accept("item.minecraft.splash_potion.effect.purity", splash);
-        add.accept("item.minecraft.lingering_potion.effect.purity", lingering);
-        add.accept("item.minecraft.tipped_arrow.effect.purity", arrow);
+    static void potion(java.util.function.BiConsumer<String, String> add, String effect, String potion, String splash, String lingering, String arrow) {
+        add.accept("item.minecraft.potion.effect." + effect, potion);
+        add.accept("item.minecraft.splash_potion.effect." + effect, splash);
+        add.accept("item.minecraft.lingering_potion.effect." + effect, lingering);
+        add.accept("item.minecraft.tipped_arrow.effect." + effect, arrow);
     }
 
     static final class German extends LanguageProvider {
@@ -156,7 +187,7 @@ public final class LegendsDataGen {
             add(LegendsItems.UNICORN_BANNER_PATTERN.get().getDescriptionId() + ".desc", "Einhorn");
             add(LegendsItems.UNICORN_SPAWN_EGG.get(), "Einhorn-Spawn-Ei");
             add(LegendsEffects.PURITY.get(), "Reinheit");
-            potion(this::add, "Trank der Reinheit", "Wurftrank der Reinheit", "Verweiltrank der Reinheit", "Pfeil der Reinheit");
+            potion(this::add, "purity", "Trank der Reinheit", "Wurftrank der Reinheit", "Verweiltrank der Reinheit", "Pfeil der Reinheit");
             bannerColors(this::add, "Einhorn", GERMAN_COLORS);
 
             add(LegendsBlocks.DREAD_PORTAL_KEYSTONE.get(), "Dread-Portal-Schlussstein");
@@ -215,6 +246,37 @@ public final class LegendsDataGen {
             advancement(this::add, "find_citadel", "Der gefrorene Thron", "Betritt die Dread-Zitadelle");
             advancement(this::add, "defeat_queen", "Lang lebe die Königin?", "Besiege Cryona, die Dread Queen");
             advancement(this::add, "dreadsteel", "Kälter als Stahl", "Schmiede Dreadstahl mit dem Blut von Black Frost");
+            add(LegendsEntities.WEREWOLF.get(), "Werwolf");
+            add(LegendsItems.WEREWOLF_SPAWN_EGG.get(), "Werwolf-Spawn-Ei");
+            add(LegendsItems.WEREWOLF_PELT.get(), "Werwolffell");
+            add(LegendsItems.WEREWOLF_FANG.get(), "Werwolf-Reißzahn");
+            add(LegendsItems.WOLF_AMULET.get(), "Wolfsamulett");
+            add(LegendsItems.WOLF_AMULET.get().getDescriptionId() + ".desc", "Bei dir getragen behältst du als Werwolf deinen Verstand. Taste: Gestalt wechseln");
+            add(LegendsItems.MOONHIDE_HELMET.get(), "Mondfell-Kappe");
+            add(LegendsItems.MOONHIDE_CHESTPLATE.get(), "Mondfell-Wams");
+            add(LegendsItems.MOONHIDE_LEGGINGS.get(), "Mondfell-Hose");
+            add(LegendsItems.MOONHIDE_BOOTS.get(), "Mondfell-Stiefel");
+            for (var item : new net.minecraft.world.item.Item[]{LegendsItems.MOONHIDE_HELMET.get(), LegendsItems.MOONHIDE_CHESTPLATE.get(),
+                    LegendsItems.MOONHIDE_LEGGINGS.get(), LegendsItems.MOONHIDE_BOOTS.get()}) {
+                add(item.getDescriptionId() + ".desc", "Volles Set: höher springen, beim Schleichen ungesehen");
+            }
+            add(LegendsBlocks.WOLFSBANE.get(), "Wolfsbann");
+            add(LegendsEffects.WOLFSBANE.get(), "Wolfsbann-Schutz");
+            potion(this::add, "wolfsbane", "Wolfsbann-Trank", "Wolfsbann-Wurftrank", "Wolfsbann-Verweiltrank", "Wolfsbann-Pfeil");
+            add("key.iaf_legends.transform", "Gestalt wechseln (Wolfsamulett)");
+            add("key.categories.iaf_legends", "Ice and Fire: Legends");
+            add("message.iaf_legends.lycan.bitten", "Der Biss brennt. Etwas in deinem Blut antwortet dem Mond ...");
+            add("message.iaf_legends.lycan.transform", "Der Mond ergreift dich! Du bist nicht mehr du selbst ...");
+            add("message.iaf_legends.lycan.transform_aware", "Der Mond ruft - doch das Amulett bewahrt deinen Verstand");
+            add("message.iaf_legends.lycan.dawn", "Morgendämmerung. Der Wolf zieht sich zurück");
+            add("message.iaf_legends.lycan.cured", "Das Silber schneidet den Fluch aus deinem Blut. Du bist frei.");
+            advancement(this::add, "lycan.root", "Zeichen der Bestie", "Erbeute den Reißzahn oder das Fell eines Werwolfs");
+            advancement(this::add, "lycan.wolfsbane", "Bleiche Blume", "Pflücke Wolfsbann in einem dunklen Wald");
+            advancement(this::add, "lycan.bitten", "Mondsüchtig", "Lass dich von einem Werwolf anstecken");
+            advancement(this::add, "lycan.howl", "Den Mond anheulen", "Verwandle dich zum ersten Mal in einen Werwolf");
+            advancement(this::add, "lycan.wolf_amulet", "Herr der Bestie", "Erhalte ein Wolfsamulett");
+            advancement(this::add, "lycan.cured", "Silberstreif", "Werde durch den Tod von einer Silberwaffe vom Fluch geheilt");
+
         }
     }
 
@@ -239,6 +301,13 @@ public final class LegendsDataGen {
             }
             handheldItem(LegendsItems.DREADSTEEL_SWORD.get());
             basicItem(LegendsItems.ICE_SHARD.get());
+            for (var item : new net.minecraft.world.item.Item[]{LegendsItems.WEREWOLF_PELT.get(), LegendsItems.WEREWOLF_FANG.get(),
+                    LegendsItems.WOLF_AMULET.get(), LegendsItems.MOONHIDE_HELMET.get(), LegendsItems.MOONHIDE_CHESTPLATE.get(),
+                    LegendsItems.MOONHIDE_LEGGINGS.get(), LegendsItems.MOONHIDE_BOOTS.get()}) {
+                basicItem(item);
+            }
+            withExistingParent("wolfsbane", mcLoc("item/generated")).texture("layer0", modLoc("block/wolfsbane"));
+            spawnEggItem(LegendsItems.WEREWOLF_SPAWN_EGG.get());
             spawnEggItem(LegendsItems.DREAD_QUEEN_SPAWN_EGG.get());
             spawnEggItem(LegendsItems.BLACK_FROST_SPAWN_EGG.get());
         }

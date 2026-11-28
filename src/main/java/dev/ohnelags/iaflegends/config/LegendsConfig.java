@@ -21,6 +21,10 @@ public final class LegendsConfig {
 
     // other categories (their content follows in later milestones)
     public static final ModConfigSpec.BooleanValue WEREWOLF_ENABLED;
+    public static final ModConfigSpec.DoubleValue INFECTION_CHANCE;
+    public static final ModConfigSpec.DoubleValue NON_SILVER_DAMAGE_FACTOR;
+    public static final ModConfigSpec.DoubleValue CLAW_DAMAGE;
+    public static final ModConfigSpec.BooleanValue BERSERK;
     public static final ModConfigSpec.BooleanValue VAMPIRE_ENABLED;
     public static final ModConfigSpec.BooleanValue GOBLIN_ENABLED;
     public static final ModConfigSpec.BooleanValue KRAKEN_ENABLED;
@@ -51,7 +55,16 @@ public final class LegendsConfig {
                 .define("blizzardFreezing", true);
         b.pop();
 
-        WEREWOLF_ENABLED = toggle(b, "werewolf", "Werewolves, lycanthropy and the Wolf Amulet");
+        b.comment("Werewolves, lycanthropy and the Wolf Amulet").push("werewolf");
+        WEREWOLF_ENABLED = b.comment("Enable werewolves and lycanthropy.").define("enabled", true);
+        INFECTION_CHANCE = b.comment("Chance that a werewolf bite infects a player. On a full moon night it always does.")
+                .defineInRange("infectionChance", 0.35, 0.0, 1.0);
+        NON_SILVER_DAMAGE_FACTOR = b.comment("Damage a werewolf takes from everything that is not silver (1 = normal damage).")
+                .defineInRange("nonSilverDamageFactor", 0.25, 0.0, 1.0);
+        CLAW_DAMAGE = b.comment("Damage of the claws of a transformed player.").defineInRange("clawDamage", 6.0, 0.0, 100.0);
+        BERSERK = b.comment("A transformed player without a Wolf Amulet claws everything around and cannot use items.")
+                .define("berserk", true);
+        b.pop();
         VAMPIRE_ENABLED = toggle(b, "vampire", "Vampires and the Vampire Castle");
         GOBLIN_ENABLED = toggle(b, "goblin", "Goblin tribes, camps and warrens");
         KRAKEN_ENABLED = toggle(b, "kraken", "The Kraken");

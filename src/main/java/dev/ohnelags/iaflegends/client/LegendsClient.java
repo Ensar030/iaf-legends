@@ -5,6 +5,7 @@ import dev.ohnelags.iaflegends.dread.client.BlackFrostRenderer;
 import dev.ohnelags.iaflegends.dread.client.DreadQueenRenderer;
 import dev.ohnelags.iaflegends.registry.LegendsEntities;
 import dev.ohnelags.iaflegends.unicorn.client.UnicornRenderer;
+import dev.ohnelags.iaflegends.werewolf.client.WerewolfRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -17,6 +18,7 @@ public final class LegendsClient {
         event.registerEntityRenderer(LegendsEntities.DREAD_QUEEN.get(), DreadQueenRenderer::new);
         event.registerEntityRenderer(LegendsEntities.BLACK_FROST.get(), BlackFrostRenderer::new);
         event.registerEntityRenderer(LegendsEntities.UNICORN.get(), UnicornRenderer::new);
+        event.registerEntityRenderer(LegendsEntities.WEREWOLF.get(), WerewolfRenderer::new);
         event.registerEntityRenderer(LegendsEntities.FROST_ORB.get(), ctx -> new com.iafenvoy.iceandfire.render.entity.DragonChargeEntityRenderer(ctx, false));
         event.registerEntityRenderer(LegendsEntities.GLACIAL_ORB.get(), ctx -> new com.iafenvoy.iceandfire.render.entity.DragonChargeEntityRenderer(ctx, false));
         event.registerEntityRenderer(LegendsEntities.ICE_SHARD.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);

@@ -43,6 +43,18 @@ public final class LegendsArmor {
             18, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Ingredient.of(LegendsItems.BLACK_FROST_SCALES.get()),
             List.of(new ArmorMaterial.Layer(IafLegends.id("frostbone"))), 3.5F, 0.15F));
 
+    /** Moonhide: armour from werewolf pelts. Light, a little tougher than leather. */
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> MOONHIDE = MATERIALS.register("moonhide", () -> new ArmorMaterial(
+            Util.make(new EnumMap<>(ArmorItem.Type.class), m -> {
+                m.put(ArmorItem.Type.HELMET, 3);
+                m.put(ArmorItem.Type.CHESTPLATE, 7);
+                m.put(ArmorItem.Type.LEGGINGS, 5);
+                m.put(ArmorItem.Type.BOOTS, 3);
+                m.put(ArmorItem.Type.BODY, 8);
+            }),
+            16, SoundEvents.ARMOR_EQUIP_LEATHER, () -> Ingredient.of(LegendsItems.WEREWOLF_PELT.get()),
+            List.of(new ArmorMaterial.Layer(IafLegends.id("moonhide"))), 1.5F, 0.05F));
+
     /** Dreadsteel: forged from ice dragonsteel and the blood of Black Frost. */
     public static final Tier DREADSTEEL = new SimpleTier(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 4000, 10.0F, 9.0F, 18,
             () -> Ingredient.of(LegendsItems.DREADSTEEL_INGOT.get()));

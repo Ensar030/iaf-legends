@@ -3,6 +3,7 @@ package dev.ohnelags.iaflegends;
 import dev.ohnelags.iaflegends.config.LegendsClientConfig;
 import dev.ohnelags.iaflegends.config.LegendsConfig;
 import dev.ohnelags.iaflegends.registry.LegendsArmor;
+import dev.ohnelags.iaflegends.werewolf.LycanNetwork;
 import dev.ohnelags.iaflegends.registry.LegendsAttachments;
 import dev.ohnelags.iaflegends.registry.LegendsDataComponents;
 import dev.ohnelags.iaflegends.registry.LegendsBlockEntities;
@@ -46,6 +47,7 @@ public final class IafLegends {
         modBus.addListener(LegendsEntities::registerAttributes);
         modBus.addListener(LegendsEntities::modifyAttributes);
         modBus.addListener(LegendsEntities::registerSpawnPlacements);
+        modBus.addListener(LycanNetwork::register);
         modBus.addListener(IafLegends::modifyDefaultComponents);
         NeoForge.EVENT_BUS.addListener(LegendsEffects::registerBrewing);
     }

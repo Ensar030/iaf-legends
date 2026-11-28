@@ -7,7 +7,9 @@ import dev.ohnelags.iaflegends.dread.portal.DreadPortalBlock;
 import dev.ohnelags.iaflegends.dread.portal.DreadPortalKeystoneBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -56,6 +58,16 @@ public final class LegendsBlocks {
                     .sound(SoundType.GLASS)
                     .noLootTable()
                     .lightLevel(state -> 3)));
+
+    /** A pale flower of the dark forests. Brewed, it wards off the werewolf curse. */
+    public static final DeferredBlock<FlowerBlock> WOLFSBANE = REGISTRY.register("wolfsbane",
+            () -> new FlowerBlock(MobEffects.NIGHT_VISION, 6.0F, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollission()
+                    .instabreak()
+                    .sound(SoundType.GRASS)
+                    .offsetType(BlockBehaviour.OffsetType.XZ)
+                    .pushReaction(PushReaction.DESTROY)));
 
     private LegendsBlocks() {
     }

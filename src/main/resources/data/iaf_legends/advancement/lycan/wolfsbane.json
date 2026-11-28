@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "iaf_legends:wolfsbane"
+    },
+    "title": {
+      "translate": "advancements.iaf_legends.lycan.wolfsbane.title"
+    },
+    "description": {
+      "translate": "advancements.iaf_legends.lycan.wolfsbane.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wolfsbane": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "iaf_legends:wolfsbane"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wolfsbane"
+    ]
+  ],
+  "parent": "iaf_legends:lycan/root"
+}

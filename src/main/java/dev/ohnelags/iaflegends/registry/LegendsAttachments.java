@@ -2,6 +2,7 @@ package dev.ohnelags.iaflegends.registry;
 
 import dev.ohnelags.iaflegends.IafLegends;
 import dev.ohnelags.iaflegends.dread.staff.QueenStaff;
+import dev.ohnelags.iaflegends.werewolf.Lycanthropy;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -13,6 +14,14 @@ public final class LegendsAttachments {
     /** What the player is doing with the Staff of the Dreaded Queen right now. Not saved, separate on client and server. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<QueenStaff.State>> STAFF_STATE =
             REGISTRY.register("staff_state", () -> AttachmentType.builder(QueenStaff.State::new).build());
+
+    /** The werewolf curse of a player. Saved, kept through death (a silver death cures it), synced to everyone who sees the player. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Lycanthropy>> LYCANTHROPY =
+            REGISTRY.register("lycanthropy", () -> AttachmentType.builder(() -> Lycanthropy.NONE)
+                    .serialize(Lycanthropy.CODEC)
+                    .sync((holder, to) -> !(to instanceof net.neoforged.neoforge.common.util.FakePlayer), Lycanthropy.STREAM_CODEC)
+                    .copyOnDeath()
+                    .build());
 
     private LegendsAttachments() {
     }

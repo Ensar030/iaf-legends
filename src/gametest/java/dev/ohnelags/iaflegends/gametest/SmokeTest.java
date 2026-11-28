@@ -81,11 +81,28 @@ public final class SmokeTest {
                             "the Eye of the Dread points elsewhere: " + eye);
                 }
             }
+            checkBiomeModifiers(server);
             IafLegends.LOGGER.info("SMOKETEST PASSED");
         } catch (Throwable t) {
             IafLegends.LOGGER.error("SMOKETEST FAILED", t);
         }
         server.halt(false);
+    }
+
+    /** The biome modifiers of the real server: werewolves spawn in taiga and dark forest, wolfsbane grows there, nowhere else. */
+    private static void checkBiomeModifiers(MinecraftServer server) {
+        var biomes = server.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.BIOME);
+        for (String name : new String[]{"taiga", "dark_forest", "old_growth_pine_taiga", "desert", "plains"}) {
+            var biome = biomes.get(net.minecraft.resources.ResourceLocation.withDefaultNamespace(name));
+            boolean werewolves = biome.getMobSettings().getMobs(net.minecraft.world.entity.MobCategory.MONSTER).unwrap().stream()
+                    .anyMatch(d -> d.type == dev.ohnelags.iaflegends.registry.LegendsEntities.WEREWOLF.get());
+            boolean wolfsbane = biome.getGenerationSettings().features().stream().flatMap(set -> set.stream())
+                    .anyMatch(f -> f.unwrapKey().map(k -> k.location().equals(IafLegends.id("wolfsbane"))).orElse(false));
+            boolean forest = !name.equals("desert") && !name.equals("plains");
+            IafLegends.LOGGER.info("SMOKETEST {}: werewolves={} wolfsbane={}", name, werewolves, wolfsbane);
+            check(werewolves == forest, name + ": werewolf spawns " + werewolves);
+            check(wolfsbane == forest, name + ": wolfsbane " + wolfsbane);
+        }
     }
 
     private static void check(boolean ok, String message) {

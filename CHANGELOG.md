@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.4.0 – Werwölfe, Lykanthropie und das Wolfsamulett
+- **Werwolf (Mob):** ein Einsiedler bei Tag, ein reißender Wolfsmensch bei Nacht.
+  - Zwei GeckoLib-Modelle: der **Einsiedler** (Kapuze, Bart, Laternenstab) und der **Werwolf** (gebückt, lange Arme mit Klauen, drei Fellfarben, leuchtende Augen). Animationen: Idle, Gehen, Rennen, Klauenhieb, Heulen.
+  - Die Gestalt folgt der Nacht (bei fester Dimensionszeit wie im Nether nach dieser Zeit). Als Einsiedler ist er friedlich. Wer ihn angreift, enttarnt ihn für 30 Sekunden: Der erste Schlag trifft noch einen Menschen, danach gelten die Wolfswerte (60 HP, 9 Schaden, schneller) und die größere Hitbox.
+  - Als Wolf jagt er Spieler und Dorfbewohner, springt und beißt.
+  - **Silber:** Alles andere als Silber richtet nur ein Viertel Schaden an (`nonSilverDamageFactor`). Als Silber zählen die Silberwerkzeuge von Ice and Fire sowie alles im Tag `iaf_legends:silver_weapons`; andere Mods können dort eintragen.
+  - Er spawnt nachts in Taiga, Altwald-Taiga, Schnee-Taiga und Dunkelwald, bei Vollmond viel öfter.
+- **Lykanthropie:** Ein Biss infiziert mit 35 % (bei Vollmond sicher). Wolfsbann-Schutz verhindert es, im Kreativmodus ist man immun.
+  - Der Infizierte verwandelt sich **einmal pro Nacht** und am Morgen zurück. Als Werwolf hat er Klauen (+4 Schaden), 25 % mehr Tempo, höhere Sprünge, Nachtsicht und ist etwas größer. Die Boni sind vorübergehend und enden mit dem Fluch oder der Gestalt.
+  - In Dimensionen ohne Tag-Nacht-Zyklus (Nether, End, Dreadlands) läuft der Wechsel nicht, ein automatisch erzwungener Wechsel endet dort.
+  - **Ohne Wolfsamulett ist der Wolf ein Berserker:** Er zerfleischt automatisch jedes Lebewesen in 3,5 Blöcken Reichweite (nicht Haustiere, Kreative, Rüstungsständer) und kann keine Gegenstände benutzen, essen aber schon. Spieler ohne Kontrolle können andere anstecken.
+  - **Heilung nur durch den Tod von einer Silberwaffe.** Jeder andere Tod behält den Fluch, auch über den Respawn hinweg.
+- **Wolfsamulett:** Im Inventar getragen behält der Infizierte als Werwolf seinen Verstand (Gegenstände benutzbar) und kann mit der Taste **V** die Gestalt wechseln, auch tagsüber. Eine so gewählte Gestalt bleibt, bis man zurückwechselt. Herstellung: 2 Reißzähne, Silberbarren, Fell und Faden.
+- **Mondfell-Rüstung** aus Werwolffell: etwas robuster als Leder. Mit vollem Set springt man höher, und Monster bemerken einen beim Schleichen nicht, solange sie weiter als 3 Blöcke weg sind und einen nicht verletzt haben.
+- **Wolfsbann:** eine bleiche Blume in Taiga, Wald, Birkenwald und Dunkelwald. Gebraut mit dem Seltsamen Trank ergibt sie den Trank des Wolfsbann-Schutzes (10 Minuten).
+- Drops: Werwolffell, Reißzahn, Knochen. Dazu 6 neue Erfolge der Linie „Mark der Bestie“ (DE/EN).
+- Spielerverwandlung im Client: Ein verwandelter Spieler wird für alle als Werwolf gezeichnet (mit einem Stellvertreter-Werwolf, der nie in die Welt kommt). **Das konnte ich nur laden, nicht im Spiel prüfen.**
+- Technik: erster Netzwerk-Payload der Mod (die Amulett-Taste), Attachment mit Sync zu allen, die den Spieler sehen.
+- Tests: 48 Gametests, dreimal hintereinander bestanden (11 neu für Werwolf und Fluch). Dazu der Smoke-Test auf einem echten Server: Spawns und Wolfsbann stimmen in Taiga und Dunkelwald und fehlen in Wüste und Ebene. Zeitlogik, Fluch und Heilung sind reine Funktionen und laufen ohne die Weltuhr anzufassen.
+
 ## 0.3.4 – Ausdauer für den Stab der Dreaded Queen
 - Der Stab hat jetzt **Ausdauer**. Sie wird wie die Haltbarkeit als hellblaue Leiste am Item angezeigt, im Tooltip in Prozent.
   - **Kurz Rechtsklick (Eissplitter):** kostet ein Zehntel, nach **10 Splittern** ist der Stab leer.

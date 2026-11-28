@@ -10,6 +10,7 @@ import dev.ohnelags.iaflegends.dread.entity.FrostOrb;
 import dev.ohnelags.iaflegends.dread.entity.GlacialOrb;
 import dev.ohnelags.iaflegends.dread.entity.IceShard;
 import dev.ohnelags.iaflegends.unicorn.entity.Unicorn;
+import dev.ohnelags.iaflegends.werewolf.entity.Werewolf;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -51,18 +52,27 @@ public final class LegendsEntities {
                     .sized(1.0F, 1.0F).clientTrackingRange(10).updateInterval(2)
                     .build(IafLegends.id("glacial_orb").toString()));
 
+    /** The werewolf: a hermit by day, a wolf-man by night. Its size changes with its form (see Werewolf#getDefaultDimensions). */
+    public static final DeferredHolder<EntityType<?>, EntityType<Werewolf>> WEREWOLF = REGISTRY.register("werewolf",
+            () -> EntityType.Builder.of(Werewolf::new, MobCategory.MONSTER)
+                    .sized(0.9F, 2.3F).eyeHeight(2.0F).clientTrackingRange(10)
+                    .build(IafLegends.id("werewolf").toString()));
+
     public static final DeferredHolder<EntityType<?>, EntityType<Unicorn>> UNICORN = REGISTRY.register("unicorn",
             () -> EntityType.Builder.of(Unicorn::new, MobCategory.CREATURE)
                     .sized(1.3964844F, 1.6F).eyeHeight(1.52F).clientTrackingRange(10)
                     .build(IafLegends.id("unicorn").toString()));
 
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
+        event.register(WEREWOLF.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Werewolf::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(UNICORN.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Unicorn::checkUnicornSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(UNICORN.get(), Unicorn.createAttributes().build());
+        event.put(WEREWOLF.get(), Werewolf.createAttributes().build());
         event.put(DREAD_QUEEN.get(), DreadQueenEntity.bakeAttributes()
                 .add(Attributes.MAX_HEALTH, DreadQueen.DEFAULT_HEALTH)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
