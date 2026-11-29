@@ -11,7 +11,8 @@ Laut Wiki: kriegerische Stämme in zwei Arten (Höhle und Wald), geführt vom H�
 - **Höhlenbau:** ein tiefer Saal unter Bergen und Hügeln mit Thron, Gold, Netzen und Truhen. Ein Schacht mit Leiter führt zu einer kleinen Hütte an der Oberfläche. Erscheint in Bergen und Hügeln, selten.
 - Natürliche Spawns: Waldgoblins in Wäldern und Taiga, Höhlengoblins unter der Oberfläche überall in der Oberwelt, jeweils in Gruppen.
 - **Modelle:** ein GeckoLib-Modell für alle Goblins (Stammesfarbe auf der Kleidung), Häuptling mit Federkopfschmuck, König mit Krone. Das Aussehen **konnte ich nicht im Spiel prüfen**.
-- Tests: 85 Gametests (10 neu für Goblins), der Smoke-Test erzeugt auf einem echten Server ein Lager und einen Bau (Stamm, Anführer, Reiter, Boden, Truhe, Schachtleiter). Der Smoke-Test läuft jetzt auf einer festen Welt (`level-seed`) und ohne Watchdog, weil die Strukturen sonst manchmal übereinanderlagen oder die Suche zu lange dauerte.
+- Tests: 85 Gametests (10 neu für Goblins), der Smoke-Test erzeugt auf einem echten Server ein Lager und einen Bau (Stamm, Anführer, Reiter, Boden, Truhe, Schachtleiter). Der Smoke-Test läuft jetzt auf einer festen Welt (`level-seed`) und ohne Watchdog, damit er reproduzierbar ist: Auf zufälligen Welten lagen Strukturen manchmal übereinander (ein Schiffswrack im Krakenhort), und die Strukturensuche dauerte länger als eine Minute. Das kann auch in echten Welten passieren.
+- Seltene Goblin-Drops (Dolch, Bomben, Smaragd) gibt es nur bei Kills durch Spieler.
 - Nicht gemacht: Kriegshorn, Stammesraids auf Lager, Goblins reiten keine Creeper. Die Goblins tragen ihre Waffen nur im Modell, nicht als Gegenstand in der Hand.
 
 ## 0.6.0 – Vampire

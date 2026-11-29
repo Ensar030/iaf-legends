@@ -225,8 +225,15 @@ public class Goblin extends Monster implements GeoEntity, RangedAttackMob {
         if (!LegendsConfig.GOBLIN_ENABLED.get() || !Monster.checkAnyLightMonsterSpawnRules(type, level, reason, pos, random)) {
             return false;
         }
-        boolean underground = pos.getY() < 48 && !level.canSeeSky(pos);
-        return underground ? Monster.isDarkEnoughToSpawn(level, pos, random) : level.getRawBrightness(pos, 0) > 8 || Monster.isDarkEnoughToSpawn(level, pos, random);
+        return habitatAllows(type, level, pos, random);
+    }
+
+    /** Cave goblins live underground in the dark, forest goblins under the open sky. */
+    public static boolean habitatAllows(EntityType<? extends Goblin> type, ServerLevelAccessor level, BlockPos pos, RandomSource random) {
+        if (type == dev.ohnelags.iaflegends.registry.LegendsEntities.CAVE_GOBLIN.get()) {
+            return pos.getY() < 48 && !level.canSeeSky(pos) && Monster.isDarkEnoughToSpawn(level, pos, random);
+        }
+        return level.canSeeSky(pos);
     }
 
     // --- combat ---

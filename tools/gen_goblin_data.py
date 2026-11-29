@@ -39,15 +39,21 @@ def template_pool(root, pool_name, templates):
                                   "processors": "minecraft:empty", "projection": "rigid"}} for t in templates]})
 
 
+def by_player(p):
+    """Rare drops only for kills by players: tribes fight each other, and the woods must not fill up with loot."""
+    p.setdefault("conditions", []).append({"condition": "minecraft:killed_by_player"})
+    return p
+
+
 def main(root: Path):
     write(root, "loot_table/entities/forest_goblin.json", {"pools": [
         pool([item("minecraft:stick", 1, 2), item("minecraft:leather", 0, 1), item("minecraft:iron_nugget", 1, 3)]),
-        pool([item("iaf_legends:goblin_dagger")], chance=0.08), pool([item("iaf_legends:goblin_bomb", 1, 2)], chance=0.12),
-        pool([item("minecraft:emerald")], chance=0.1)]})
+        by_player(pool([item("iaf_legends:goblin_dagger")], chance=0.08)), by_player(pool([item("iaf_legends:goblin_bomb", 1, 2)], chance=0.12)),
+        by_player(pool([item("minecraft:emerald")], chance=0.1))]})
     write(root, "loot_table/entities/cave_goblin.json", {"pools": [
         pool([item("minecraft:coal", 1, 3), item("minecraft:iron_nugget", 1, 4), item("minecraft:raw_copper", 0, 2)]),
-        pool([item("iaf_legends:goblin_dagger")], chance=0.08), pool([item("iaf_legends:goblin_bomb", 1, 2)], chance=0.12),
-        pool([item("minecraft:gold_nugget", 1, 4)], chance=0.3)]})
+        by_player(pool([item("iaf_legends:goblin_dagger")], chance=0.08)), by_player(pool([item("iaf_legends:goblin_bomb", 1, 2)], chance=0.12)),
+        by_player(pool([item("minecraft:gold_nugget", 1, 4)], chance=0.3))]})
     write(root, "loot_table/entities/goblin_chief.json", {"pools": [
         pool([item("iaf_legends:chief_totem")]), pool([item("iaf_legends:goblin_dagger")], chance=0.5),
         pool([item("iaf_legends:goblin_bomb", 2, 5)]), pool([item("minecraft:emerald", 2, 6), item("minecraft:iron_ingot", 3, 8)], rolls=2)]})

@@ -227,4 +227,15 @@ public final class GoblinGameTests {
         helper.assertTrue(!second.climbOnto(), "a wolf carries one rider");
         helper.succeed();
     }
+
+    @GameTest(template = "arena", timeoutTicks = 20)
+    public static void goblinsSpawnWhereTheirKindLives(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(AT);
+        helper.assertTrue(!Goblin.habitatAllows(LegendsEntities.CAVE_GOBLIN.get(), level, pos, level.random),
+                "cave goblins never spawn under open sky");
+        helper.assertTrue(Goblin.habitatAllows(LegendsEntities.FOREST_GOBLIN.get(), level, pos, level.random),
+                "forest goblins do");
+        helper.succeed();
+    }
 }
