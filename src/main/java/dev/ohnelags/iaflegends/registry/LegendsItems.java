@@ -7,6 +7,8 @@ import dev.ohnelags.iaflegends.dread.item.DreadsteelSwordItem;
 import dev.ohnelags.iaflegends.dread.item.EyeOfTheDreadItem;
 import dev.ohnelags.iaflegends.vampire.item.SanguineBladeItem;
 import dev.ohnelags.iaflegends.vampire.item.VialOfBloodItem;
+import dev.ohnelags.iaflegends.goblin.item.GoblinBombItem;
+import dev.ohnelags.iaflegends.goblin.item.GoblinDaggerItem;
 import dev.ohnelags.iaflegends.kraken.item.AbyssalLureItem;
 import dev.ohnelags.iaflegends.kraken.item.KrakenGraspItem;
 import net.minecraft.world.item.ArmorItem;
@@ -27,6 +29,28 @@ public final class LegendsItems {
             () -> new DescribedItem(new Item.Properties().rarity(Rarity.RARE).fireResistant()));
     public static final DeferredItem<BlockItem> DREAD_PORTAL_KEYSTONE = REGISTRY.registerSimpleBlockItem(LegendsBlocks.DREAD_PORTAL_KEYSTONE,
             new Item.Properties().rarity(Rarity.EPIC));
+
+    // --- Goblins ---
+    public static final DeferredItem<SwordItem> GOBLIN_DAGGER = REGISTRY.register("goblin_dagger",
+            () -> new GoblinDaggerItem(LegendsArmor.GOBLIN, new Item.Properties()
+                    .attributes(SwordItem.createAttributes(LegendsArmor.GOBLIN, 1, -1.8F))));
+    public static final DeferredItem<Item> GOBLIN_BOMB = REGISTRY.register("goblin_bomb",
+            () -> new GoblinBombItem(new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<Item> CHIEF_TOTEM = REGISTRY.register("chief_totem",
+            () -> new DescribedItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final DeferredItem<ArmorItem> KING_CROWN = REGISTRY.register("king_crown",
+            () -> new DescribedArmorItem(LegendsArmor.GOBLIN_CROWN, ArmorItem.Type.HELMET,
+                    new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(25)).rarity(Rarity.RARE)));
+    public static final DeferredItem<BannerPatternItem> GOBLIN_BANNER_PATTERN = REGISTRY.register("goblin_banner_pattern",
+            () -> new BannerPatternItem(LegendsBannerPatterns.GOBLIN_PATTERN_ITEM, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<DeferredSpawnEggItem> FOREST_GOBLIN_SPAWN_EGG = REGISTRY.register("forest_goblin_spawn_egg",
+            () -> new DeferredSpawnEggItem(LegendsEntities.FOREST_GOBLIN, 0x6B8F3A, 0x3B2A1A, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> CAVE_GOBLIN_SPAWN_EGG = REGISTRY.register("cave_goblin_spawn_egg",
+            () -> new DeferredSpawnEggItem(LegendsEntities.CAVE_GOBLIN, 0x6A7480, 0x2A2A33, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> GOBLIN_CHIEF_SPAWN_EGG = REGISTRY.register("goblin_chief_spawn_egg",
+            () -> new DeferredSpawnEggItem(LegendsEntities.GOBLIN_CHIEF, 0x4F7A2A, 0xD8C46A, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> GOBLIN_KING_SPAWN_EGG = REGISTRY.register("goblin_king_spawn_egg",
+            () -> new DeferredSpawnEggItem(LegendsEntities.GOBLIN_KING, 0x55606A, 0xD4AF37, new Item.Properties()));
 
     // --- Vampire ---
     public static final DeferredItem<Item> VAMPIRE_FANG = REGISTRY.registerSimpleItem("vampire_fang", new Item.Properties().rarity(Rarity.UNCOMMON));

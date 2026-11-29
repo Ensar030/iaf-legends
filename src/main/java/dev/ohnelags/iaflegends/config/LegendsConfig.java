@@ -31,6 +31,9 @@ public final class LegendsConfig {
     public static final ModConfigSpec.BooleanValue VAMPIRE_BURN_IN_SUN;
     public static final ModConfigSpec.DoubleValue SILVER_VAMPIRE_FACTOR;
     public static final ModConfigSpec.BooleanValue GOBLIN_ENABLED;
+    public static final ModConfigSpec.BooleanValue GOBLIN_TRIBAL_WAR;
+    public static final ModConfigSpec.BooleanValue GOBLIN_BOMBS_BREAK_BLOCKS;
+    public static final ModConfigSpec.DoubleValue GOBLIN_LEADER_HEALTH;
     public static final ModConfigSpec.BooleanValue KRAKEN_ENABLED;
     public static final ModConfigSpec.DoubleValue KRAKEN_HEALTH;
     public static final ModConfigSpec.DoubleValue KRAKEN_WAKE_RADIUS;
@@ -82,7 +85,12 @@ public final class LegendsConfig {
         VAMPIRE_BURN_IN_SUN = b.comment("Cave and castle vampires burn in daylight under the open sky.").define("burnInSun", true);
         SILVER_VAMPIRE_FACTOR = b.comment("Damage multiplier of silver weapons against vampires.").defineInRange("silverFactor", 1.5, 1.0, 10.0);
         b.pop();
-        GOBLIN_ENABLED = toggle(b, "goblin", "Goblin tribes, camps and warrens");
+        b.comment("Goblin tribes, camps and warrens").push("goblin");
+        GOBLIN_ENABLED = b.comment("Enable goblins.").define("enabled", true);
+        GOBLIN_TRIBAL_WAR = b.comment("Goblins of different tribes attack each other on sight.").define("tribalWar", true);
+        GOBLIN_BOMBS_BREAK_BLOCKS = b.comment("Goblin bombs (thrown by goblins and by players) destroy blocks.").define("bombsBreakBlocks", false);
+        GOBLIN_LEADER_HEALTH = b.comment("Max health of the Goblin Chief and the Goblin King.").defineInRange("leaderHealth", 120.0, 1.0, 100000.0);
+        b.pop();
         b.comment("The Kraken").push("kraken");
         KRAKEN_ENABLED = b.comment("Enable the Kraken. When off, sleeping Krakens never wake (the Abyssal Lure does nothing).").define("enabled", true);
         KRAKEN_HEALTH = b.comment("Max health of the Kraken. Each tentacle also has its own health pool of 40.")

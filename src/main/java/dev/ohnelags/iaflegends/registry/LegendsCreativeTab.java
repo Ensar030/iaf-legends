@@ -41,6 +41,15 @@ public final class LegendsCreativeTab {
                             output.accept(PotionContents.createItemStack(Items.LINGERING_POTION, ward));
                         });
                 output.accept(LegendsItems.WEREWOLF_SPAWN_EGG.get());
+                output.accept(LegendsItems.GOBLIN_DAGGER.get());
+                output.accept(LegendsItems.GOBLIN_BOMB.get());
+                output.accept(LegendsItems.CHIEF_TOTEM.get());
+                output.accept(LegendsItems.KING_CROWN.get());
+                output.accept(LegendsItems.GOBLIN_BANNER_PATTERN.get());
+                output.accept(LegendsItems.FOREST_GOBLIN_SPAWN_EGG.get());
+                output.accept(LegendsItems.CAVE_GOBLIN_SPAWN_EGG.get());
+                output.accept(LegendsItems.GOBLIN_CHIEF_SPAWN_EGG.get());
+                output.accept(LegendsItems.GOBLIN_KING_SPAWN_EGG.get());
                 output.accept(LegendsItems.VAMPIRE_FANG.get());
                 output.accept(LegendsItems.VIAL_OF_BLOOD.get());
                 output.accept(LegendsItems.GARLIC.get());

@@ -84,6 +84,7 @@ public final class SmokeTest {
             checkBiomeModifiers(server);
             checkKrakenLair(server, structures);
             checkVampires(server, structures);
+            checkGoblins(server, structures);
             IafLegends.LOGGER.info("SMOKETEST PASSED");
         } catch (Throwable t) {
             IafLegends.LOGGER.error("SMOKETEST FAILED", t);
@@ -188,6 +189,58 @@ public final class SmokeTest {
             chest |= overworld.getBlockState(p).is(net.minecraft.world.level.block.Blocks.CHEST);
         }
         check(chest, "the castle has no chest");
+    }
+
+    /** Goblin camp and warren on a real world: one tribe each, leader inside, riders mounted, solid floor, a chest. */
+    private static void checkGoblins(MinecraftServer server, net.minecraft.core.Registry<net.minecraft.world.level.levelgen.structure.Structure> structures) {
+        ServerLevel overworld = server.overworld();
+        for (String name : new String[]{"goblin_camp", "goblin_warren"}) {
+            boolean cave = name.equals("goblin_warren");
+            var holder = structures.getHolderOrThrow(net.minecraft.resources.ResourceKey.create(
+                    net.minecraft.core.registries.Registries.STRUCTURE, IafLegends.id(name)));
+            var found = overworld.getChunkSource().getGenerator().findNearestMapStructure(overworld,
+                    net.minecraft.core.HolderSet.direct(holder), new BlockPos(0, 64, 0), 250, false);
+            check(found != null, "no " + name + " within 250 chunks of the origin");
+            BlockPos c = found.getFirst();
+            IafLegends.LOGGER.info("SMOKETEST {} at {}", name, c);
+            for (int cx = -3; cx <= 3; cx++) {
+                for (int cz = -3; cz <= 3; cz++) {
+                    overworld.getChunk((c.getX() >> 4) + cx, (c.getZ() >> 4) + cz);
+                }
+            }
+            var box = new net.minecraft.world.phys.AABB(c).inflate(40, 150, 40);
+            var goblins = overworld.getEntitiesOfClass(dev.ohnelags.iaflegends.goblin.entity.Goblin.class, box);
+            var leaders = goblins.stream().filter(dev.ohnelags.iaflegends.goblin.entity.Goblin::isLeader).toList();
+            var tribes = goblins.stream().map(dev.ohnelags.iaflegends.goblin.entity.Goblin::getTribeId).distinct().toList();
+            long riders = goblins.stream().filter(g -> g.getVehicle() != null || g.isSeekingMount()).count();
+            IafLegends.LOGGER.info("SMOKETEST {}: {} goblins, {} leaders, tribes {}, {} riders", name, goblins.size(), leaders.size(), tribes, riders);
+            check(leaders.size() == 1 && goblins.size() >= 8, name + " court is missing: " + goblins.size());
+            check(tribes.size() == 1 && tribes.get(0) >= 0 && GoblinTribeCheck.isCave(tribes.get(0)) == cave, name + " mixes tribes: " + tribes);
+            check(riders == 2, name + " riders: " + riders);
+            var leaderBox = leaders.get(0).getBoundingBox();
+            check(overworld.noCollision(leaderBox) && !overworld.noCollision(leaderBox.move(0.0, -0.6, 0.0)), name + ": the leader stands in a wall or on air");
+            boolean chest = false;
+            BlockPos at = leaders.get(0).blockPosition();
+            for (BlockPos p : BlockPos.betweenClosed(at.offset(-16, -4, -16), at.offset(16, 8, 16))) {
+                chest |= overworld.getBlockState(p).is(net.minecraft.world.level.block.Blocks.CHEST);
+            }
+            check(chest, name + " has no chest");
+            if (cave) {
+                boolean ladder = false;
+                for (int dy = 0; dy < 45 && !ladder; dy++) {
+                    for (BlockPos p : BlockPos.betweenClosed(at.offset(-12, dy, -12), at.offset(12, dy, 12))) {
+                        ladder |= overworld.getBlockState(p).is(net.minecraft.world.level.block.Blocks.LADDER);
+                    }
+                }
+                check(ladder, "the warren has no shaft ladder");
+            }
+        }
+    }
+
+    private static final class GoblinTribeCheck {
+        static boolean isCave(int tribe) {
+            return dev.ohnelags.iaflegends.goblin.GoblinTribe.byId(tribe).cave;
+        }
     }
 
     private static void check(boolean ok, String message) {

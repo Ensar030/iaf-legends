@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "iaf_legends:goblin_dagger"
+    },
+    "title": {
+      "translate": "advancements.iaf_legends.goblin.root.title"
+    },
+    "description": {
+      "translate": "advancements.iaf_legends.goblin.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/mossy_cobblestone.png"
+  },
+  "criteria": {
+    "dagger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "iaf_legends:goblin_dagger"
+          }
+        ]
+      }
+    },
+    "bomb": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "iaf_legends:goblin_bomb"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "dagger",
+      "bomb"
+    ]
+  ]
+}

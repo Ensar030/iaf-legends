@@ -20,6 +20,9 @@ public final class LegendsBannerPatterns {
     public static final ResourceKey<BannerPattern> VAMPIRE = ResourceKey.create(Registries.BANNER_PATTERN, IafLegends.id("vampire"));
     public static final TagKey<BannerPattern> VAMPIRE_PATTERN_ITEM = TagKey.create(Registries.BANNER_PATTERN, IafLegends.id("pattern_item/vampire"));
 
+    public static final ResourceKey<BannerPattern> GOBLIN = ResourceKey.create(Registries.BANNER_PATTERN, IafLegends.id("goblin"));
+    public static final TagKey<BannerPattern> GOBLIN_PATTERN_ITEM = TagKey.create(Registries.BANNER_PATTERN, IafLegends.id("pattern_item/goblin"));
+
     private LegendsBannerPatterns() {
     }
 }

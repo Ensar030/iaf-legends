@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#iaf_legends:has_structure/goblin_warren",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "start_pool": "iaf_legends:goblin_warren/start",
+  "size": 1,
+  "start_height": {
+    "absolute": -37
+  },
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "max_distance_from_center": 40,
+  "use_expansion_hack": false
+}

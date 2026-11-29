@@ -9,6 +9,9 @@ import dev.ohnelags.iaflegends.dread.entity.DreadQueen;
 import dev.ohnelags.iaflegends.dread.entity.FrostOrb;
 import dev.ohnelags.iaflegends.dread.entity.GlacialOrb;
 import dev.ohnelags.iaflegends.dread.entity.IceShard;
+import dev.ohnelags.iaflegends.goblin.entity.Goblin;
+import dev.ohnelags.iaflegends.goblin.entity.GoblinBomb;
+import dev.ohnelags.iaflegends.goblin.entity.GoblinLeader;
 import dev.ohnelags.iaflegends.kraken.entity.Kraken;
 import dev.ohnelags.iaflegends.vampire.entity.CastleVampire;
 import dev.ohnelags.iaflegends.vampire.entity.CaveVampire;
@@ -68,6 +71,22 @@ public final class LegendsEntities {
                     .sized(3.6F, 3.6F).eyeHeight(2.0F).clientTrackingRange(16).fireImmune().updateInterval(2)
                     .build(IafLegends.id("kraken").toString()));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<Goblin>> FOREST_GOBLIN = REGISTRY.register("forest_goblin",
+            () -> EntityType.Builder.<Goblin>of((type, level) -> new Goblin(type, level, false), MobCategory.MONSTER)
+                    .sized(0.5F, 1.3F).eyeHeight(1.1F).clientTrackingRange(8).build(IafLegends.id("forest_goblin").toString()));
+    public static final DeferredHolder<EntityType<?>, EntityType<Goblin>> CAVE_GOBLIN = REGISTRY.register("cave_goblin",
+            () -> EntityType.Builder.<Goblin>of((type, level) -> new Goblin(type, level, true), MobCategory.MONSTER)
+                    .sized(0.5F, 1.3F).eyeHeight(1.1F).clientTrackingRange(8).build(IafLegends.id("cave_goblin").toString()));
+    public static final DeferredHolder<EntityType<?>, EntityType<GoblinLeader>> GOBLIN_CHIEF = REGISTRY.register("goblin_chief",
+            () -> EntityType.Builder.<GoblinLeader>of((type, level) -> new GoblinLeader(type, level, false), MobCategory.MONSTER)
+                    .sized(0.7F, 1.8F).eyeHeight(1.55F).clientTrackingRange(10).build(IafLegends.id("goblin_chief").toString()));
+    public static final DeferredHolder<EntityType<?>, EntityType<GoblinLeader>> GOBLIN_KING = REGISTRY.register("goblin_king",
+            () -> EntityType.Builder.<GoblinLeader>of((type, level) -> new GoblinLeader(type, level, true), MobCategory.MONSTER)
+                    .sized(0.7F, 1.8F).eyeHeight(1.55F).clientTrackingRange(10).build(IafLegends.id("goblin_king").toString()));
+    public static final DeferredHolder<EntityType<?>, EntityType<GoblinBomb>> GOBLIN_BOMB = REGISTRY.register("goblin_bomb",
+            () -> EntityType.Builder.<GoblinBomb>of(GoblinBomb::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F).clientTrackingRange(8).updateInterval(10).build(IafLegends.id("goblin_bomb").toString()));
+
     /** A bat-winged blood drinker of the caves; flies in swarms. */
     public static final DeferredHolder<EntityType<?>, EntityType<CaveVampire>> CAVE_VAMPIRE = REGISTRY.register("cave_vampire",
             () -> EntityType.Builder.of(CaveVampire::new, MobCategory.MONSTER)
@@ -90,6 +109,12 @@ public final class LegendsEntities {
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
         event.register(WEREWOLF.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Werewolf::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        for (var type : java.util.List.of(FOREST_GOBLIN, CAVE_GOBLIN, GOBLIN_CHIEF, GOBLIN_KING)) {
+            @SuppressWarnings("unchecked")
+            EntityType<Goblin> goblinType = (EntityType<Goblin>) (EntityType<?>) type.get();
+            event.register(goblinType, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    Goblin::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        }
         event.register(CAVE_VAMPIRE.get(), SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 CaveVampire::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(UNICORN.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
@@ -99,6 +124,10 @@ public final class LegendsEntities {
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(UNICORN.get(), Unicorn.createAttributes().build());
         event.put(KRAKEN.get(), Kraken.createAttributes().build());
+        event.put(FOREST_GOBLIN.get(), Goblin.createAttributes().build());
+        event.put(CAVE_GOBLIN.get(), Goblin.createAttributes().build());
+        event.put(GOBLIN_CHIEF.get(), GoblinLeader.createLeaderAttributes().build());
+        event.put(GOBLIN_KING.get(), GoblinLeader.createLeaderAttributes().build());
         event.put(CAVE_VAMPIRE.get(), CaveVampire.createAttributes().build());
         event.put(CASTLE_VAMPIRE.get(), CastleVampire.createAttributes().build());
         event.put(VAMPIRE_LORD.get(), VampireLord.createAttributes().build());

@@ -71,6 +71,22 @@ public final class LegendsArmor {
     public static final Tier DREADSTEEL = new SimpleTier(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 4000, 10.0F, 9.0F, 18,
             () -> Ingredient.of(LegendsItems.DREADSTEEL_INGOT.get()));
 
+    /** The crown of the Goblin King: a gold-trimmed helm. */
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> GOBLIN_CROWN = MATERIALS.register("goblin_crown", () -> new ArmorMaterial(
+            Util.make(new EnumMap<>(ArmorItem.Type.class), m -> {
+                m.put(ArmorItem.Type.HELMET, 3);
+                m.put(ArmorItem.Type.CHESTPLATE, 0);
+                m.put(ArmorItem.Type.LEGGINGS, 0);
+                m.put(ArmorItem.Type.BOOTS, 0);
+                m.put(ArmorItem.Type.BODY, 0);
+            }),
+            25, SoundEvents.ARMOR_EQUIP_GOLD, () -> Ingredient.of(net.minecraft.world.item.Items.GOLD_INGOT),
+            List.of(new ArmorMaterial.Layer(IafLegends.id("goblin_crown"))), 0.0F, 0.0F));
+
+    /** A goblin dagger: poor iron, good poison. */
+    public static final Tier GOBLIN = new SimpleTier(BlockTags.INCORRECT_FOR_IRON_TOOL, 200, 6.0F, 1.0F, 10,
+            () -> Ingredient.of(net.minecraft.world.item.Items.IRON_NUGGET));
+
     /** The Sanguine Blade: iron-fast, netherite-hard, and it drinks. */
     public static final Tier SANGUINE = new SimpleTier(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 1800, 8.0F, 4.0F, 20,
             () -> Ingredient.of(LegendsItems.VAMPIRE_FANG.get()));

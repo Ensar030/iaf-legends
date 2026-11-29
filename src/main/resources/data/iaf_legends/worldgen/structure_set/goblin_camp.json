@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "iaf_legends:goblin_camp",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 32,
+    "separation": 16,
+    "salt": 77210341
+  }
+}

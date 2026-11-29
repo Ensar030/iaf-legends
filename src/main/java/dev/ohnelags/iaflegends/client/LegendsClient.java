@@ -18,6 +18,11 @@ public final class LegendsClient {
         event.registerEntityRenderer(LegendsEntities.DREAD_QUEEN.get(), DreadQueenRenderer::new);
         event.registerEntityRenderer(LegendsEntities.BLACK_FROST.get(), BlackFrostRenderer::new);
         event.registerEntityRenderer(LegendsEntities.UNICORN.get(), UnicornRenderer::new);
+        event.registerEntityRenderer(LegendsEntities.FOREST_GOBLIN.get(), dev.ohnelags.iaflegends.goblin.client.GoblinRenderer::new);
+        event.registerEntityRenderer(LegendsEntities.CAVE_GOBLIN.get(), dev.ohnelags.iaflegends.goblin.client.GoblinRenderer::new);
+        event.registerEntityRenderer(LegendsEntities.GOBLIN_CHIEF.get(), dev.ohnelags.iaflegends.goblin.client.GoblinRenderer::new);
+        event.registerEntityRenderer(LegendsEntities.GOBLIN_KING.get(), dev.ohnelags.iaflegends.goblin.client.GoblinRenderer::new);
+        event.registerEntityRenderer(LegendsEntities.GOBLIN_BOMB.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         event.registerEntityRenderer(LegendsEntities.CAVE_VAMPIRE.get(), dev.ohnelags.iaflegends.vampire.client.VampireRenderers.Cave::new);
         event.registerEntityRenderer(LegendsEntities.CASTLE_VAMPIRE.get(), dev.ohnelags.iaflegends.vampire.client.VampireRenderers.Castle::new);
         event.registerEntityRenderer(LegendsEntities.VAMPIRE_LORD.get(), dev.ohnelags.iaflegends.vampire.client.VampireRenderers.Lord::new);

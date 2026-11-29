@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.7.0 – Goblins
+Laut Wiki: kriegerische Stämme in zwei Arten (Höhle und Wald), geführt vom Häuptling beziehungsweise König, mit Waffen, Rüstung, Verbündeten, Gift und TNT.
+- **Waldgoblin und Höhlengoblin:** kleine, flinke Krieger. Jeder gehört einem **Stamm** (Waldstämme: Mooskralle, Dornenspeer, Rotkappe; Höhlenstämme: Tiefgräber, Düsterzahn, Eisenkiefer) und **Stämme führen Krieg gegeneinander** (Config `tribalWar`). Goblins, die zusammen spawnen, teilen ihren Stamm.
+- **Rollen:** Kämpfer (vergifteter Dolch), Werfer (vergiftete Pfeile) und Bomber (werfen Goblinbomben).
+- **Goblin-Häuptling (Wald) und Goblinkönig (Höhlen):** 120 HP, stark gepanzert. Sie geben dem Stamm in 16 Blöcken Stärke und rufen ihn mit einem Kriegsschrei zur Hilfe, sobald sie ein Ziel haben. Der Häuptling lässt sein Totem fallen, der König seine Krone.
+- **Verbündete:** Wolfsreiter im Waldlager, Spinnenreiter im Bau, und ein Troll als Wächter im Waldlager.
+- **Items:** Goblindolch (vergiftet), **Goblinbombe** (wirfbar; zerstört standardmäßig keine Blöcke, `bombsBreakBlocks`), **Totem des Häuptlings** (im Inventar: Goblins lassen dich in Ruhe) und **Krone des Königs** (Helm, dasselbe), Bannervorlage (Papier + Totem), 4 Spawn-Eier. Dazu 5 Erfolge (DE/EN). Wer einen Goblin zuerst angreift, wird trotz Totem bekämpft.
+- **Waldlager:** Palisade, vier Hütten, Häuptlingszelt in Stammesfarbe, Totempfahl mit Stammesbanner, Lagerfeuer, Truhen, Wolfsreiter und Troll. Erscheint in Wäldern, Taiga, Dschungel und Sumpf.
+- **Höhlenbau:** ein tiefer Saal unter Bergen und Hügeln mit Thron, Gold, Netzen und Truhen. Ein Schacht mit Leiter führt zu einer kleinen Hütte an der Oberfläche. Erscheint in Bergen und Hügeln, selten.
+- Natürliche Spawns: Waldgoblins in Wäldern und Taiga, Höhlengoblins unter der Oberfläche überall in der Oberwelt, jeweils in Gruppen.
+- **Modelle:** ein GeckoLib-Modell für alle Goblins (Stammesfarbe auf der Kleidung), Häuptling mit Federkopfschmuck, König mit Krone. Das Aussehen **konnte ich nicht im Spiel prüfen**.
+- Tests: 85 Gametests (10 neu für Goblins), der Smoke-Test erzeugt auf einem echten Server ein Lager und einen Bau (Stamm, Anführer, Reiter, Boden, Truhe, Schachtleiter). Der Smoke-Test läuft jetzt auf einer festen Welt (`level-seed`) und ohne Watchdog, weil die Strukturen sonst manchmal übereinanderlagen oder die Suche zu lange dauerte.
+- Nicht gemacht: Kriegshorn, Stammesraids auf Lager, Goblins reiten keine Creeper. Die Goblins tragen ihre Waffen nur im Modell, nicht als Gegenstand in der Hand.
+
 ## 0.6.0 – Vampire
 Laut Wiki gibt es zwei Arten: eine in Höhlen und eine in Schlössern.
 - **Höhlenvampir:** fliegt in kleinen Schwärmen (2–3) durch dunkle Höhlen, Fledermausflügel, jeder Biss heilt ihn. Spawnt im ganzen Overworld unter der Oberfläche (unter Y 40, ohne Himmelssicht, im Dunkeln).
