@@ -97,7 +97,7 @@ public class AeonRenderer extends EntityRenderer<AeonDragon> {
         if (this.proxy == null || this.proxy.level() != dragon.level()) {
             this.proxy = new Proxy(dragon.level());
         }
-        this.pose(dragon, partialTick);
+        this.pose(dragon);
         poseStack.pushPose();
         poseStack.translate(0.0, -MODEL_DROP, 0.0);
         this.painter.render(this.proxy, entityYaw, partialTick, poseStack, bufferSource, packedLight);
@@ -106,7 +106,7 @@ public class AeonRenderer extends EntityRenderer<AeonDragon> {
     }
 
     /** Puts the proxy where and how the Aeon Dragon is, in the pose of a flying (or, while it attacks, hovering) dragon. */
-    private void pose(AeonDragon dragon, float partialTick) {
+    private void pose(AeonDragon dragon) {
         Proxy p = this.proxy;
         p.setPos(dragon.getX(), dragon.getY(), dragon.getZ());
         p.xo = p.xOld = dragon.xo;
@@ -128,8 +128,6 @@ public class AeonRenderer extends EntityRenderer<AeonDragon> {
         p.hoverProgress = hovering ? 20.0F : 0.0F;
         p.prevAnimationProgresses[2] = p.hoverProgress;
         p.prevAnimationProgresses[3] = p.flyProgress;
-        // the wing beat: the model reads its flap from a cycle the real dragons advance on their own every tick
-        p.flightCycle = (int) ((dragon.tickCount + partialTick) * 2.0F) % 58;
         p.setBreathingFire(dragon.state() == AeonDragon.State.LASER_FIRE);
     }
 

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.4 – Äon-Drache: Flügelschlag ruckelt nicht mehr
+- Der in 0.8.3 von Hand gesetzte Flug-Zyklus ließ die Flügel hin und her springen. Echte Ice-and-Fire-Drachen zählen diesen Wert gar nicht, die Flügel schlagen aus der Spielzeit. Der Boss tut jetzt dasselbe.
+
 ## 0.8.3 – Äon-Drache: viel kleiner, Höhengrenze, Laser aus dem Maul, Flügelschlag
 - **Größe:** Darstellungsgröße 15 statt 48, etwa so groß wie der Vanilla-Enderdrache. Hitboxen und Effekte (Laser, Schildkugel) wurden passend verkleinert.
 - **Höhengrenze:** Er fliegt nur noch zwischen Y 80 und 108 (vorher 100 bis 150) und wird nach oben und unten begrenzt, auch wenn ein Spieler weit höher fliegt.
