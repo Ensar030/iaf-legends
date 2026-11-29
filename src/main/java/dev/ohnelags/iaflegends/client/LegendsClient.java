@@ -18,6 +18,7 @@ public final class LegendsClient {
         event.registerEntityRenderer(LegendsEntities.DREAD_QUEEN.get(), DreadQueenRenderer::new);
         event.registerEntityRenderer(LegendsEntities.BLACK_FROST.get(), BlackFrostRenderer::new);
         event.registerEntityRenderer(LegendsEntities.UNICORN.get(), UnicornRenderer::new);
+        event.registerEntityRenderer(LegendsEntities.KRAKEN.get(), dev.ohnelags.iaflegends.kraken.client.KrakenRenderer::new);
         event.registerEntityRenderer(LegendsEntities.WEREWOLF.get(), WerewolfRenderer::new);
         event.registerEntityRenderer(LegendsEntities.FROST_ORB.get(), ctx -> new com.iafenvoy.iceandfire.render.entity.DragonChargeEntityRenderer(ctx, false));
         event.registerEntityRenderer(LegendsEntities.GLACIAL_ORB.get(), ctx -> new com.iafenvoy.iceandfire.render.entity.DragonChargeEntityRenderer(ctx, false));

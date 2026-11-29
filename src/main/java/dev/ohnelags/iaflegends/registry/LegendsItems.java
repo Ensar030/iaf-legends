@@ -5,6 +5,8 @@ import dev.ohnelags.iaflegends.common.DescribedArmorItem;
 import dev.ohnelags.iaflegends.common.DescribedItem;
 import dev.ohnelags.iaflegends.dread.item.DreadsteelSwordItem;
 import dev.ohnelags.iaflegends.dread.item.EyeOfTheDreadItem;
+import dev.ohnelags.iaflegends.kraken.item.AbyssalLureItem;
+import dev.ohnelags.iaflegends.kraken.item.KrakenGraspItem;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.BannerPatternItem;
@@ -62,6 +64,21 @@ public final class LegendsItems {
                     .attributes(SwordItem.createAttributes(LegendsArmor.DREADSTEEL, 3, -2.4F))));
 
     // --- Werewolf ---
+    // Kraken
+    public static final DeferredItem<Item> KRAKEN_BEAK = REGISTRY.registerSimpleItem("kraken_beak", new Item.Properties().rarity(Rarity.RARE));
+    public static final DeferredItem<Item> KRAKEN_TENTACLE = REGISTRY.registerSimpleItem("kraken_tentacle", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> ABYSSAL_INK = REGISTRY.registerSimpleItem("abyssal_ink", new Item.Properties().rarity(Rarity.UNCOMMON));
+    /** Wakes every sleeping Kraken in range. Craftable from sea loot alone, so the first Kraken never needs another. */
+    public static final DeferredItem<Item> ABYSSAL_LURE = REGISTRY.register("abyssal_lure",
+            () -> new AbyssalLureItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
+    /** The legendary drop of the Kraken: a living tentacle that drags its prey to the wielder. */
+    public static final DeferredItem<Item> KRAKEN_GRASP = REGISTRY.register("kraken_grasp",
+            () -> new KrakenGraspItem(new Item.Properties().stacksTo(1).durability(400).rarity(Rarity.EPIC)));
+    public static final DeferredItem<BannerPatternItem> KRAKEN_BANNER_PATTERN = REGISTRY.register("kraken_banner_pattern",
+            () -> new BannerPatternItem(LegendsBannerPatterns.KRAKEN_PATTERN_ITEM, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<DeferredSpawnEggItem> KRAKEN_SPAWN_EGG = REGISTRY.register("kraken_spawn_egg",
+            () -> new DeferredSpawnEggItem(LegendsEntities.KRAKEN, 0x1E2A4A, 0x7A2E5E, new Item.Properties()));
+
     public static final DeferredItem<Item> WEREWOLF_PELT = REGISTRY.registerSimpleItem("werewolf_pelt", new Item.Properties());
     public static final DeferredItem<Item> WEREWOLF_FANG = REGISTRY.registerSimpleItem("werewolf_fang", new Item.Properties().rarity(Rarity.UNCOMMON));
     /** Carried anywhere in the inventory: an infected player keeps their mind as a werewolf and can change form with a key. */

@@ -82,6 +82,7 @@ public final class SmokeTest {
                 }
             }
             checkBiomeModifiers(server);
+            checkKrakenLair(server, structures);
             IafLegends.LOGGER.info("SMOKETEST PASSED");
         } catch (Throwable t) {
             IafLegends.LOGGER.error("SMOKETEST FAILED", t);
@@ -103,6 +104,49 @@ public final class SmokeTest {
             check(werewolves == forest, name + ": werewolf spawns " + werewolves);
             check(wolfsbane == forest, name + ": wolfsbane " + wolfsbane);
         }
+    }
+
+    /** The Kraken's lair generates on a real deep-sea floor: the sea stays water around it, and the Kraken sleeps in it. */
+    private static void checkKrakenLair(MinecraftServer server, net.minecraft.core.Registry<net.minecraft.world.level.levelgen.structure.Structure> structures) {
+        ServerLevel overworld = server.overworld();
+        var holder = structures.getHolderOrThrow(net.minecraft.resources.ResourceKey.create(
+                net.minecraft.core.registries.Registries.STRUCTURE, IafLegends.id("kraken_lair")));
+        var found = overworld.getChunkSource().getGenerator().findNearestMapStructure(overworld,
+                net.minecraft.core.HolderSet.direct(holder), new BlockPos(0, 64, 0), 150, false);
+        check(found != null, "no Kraken lair within 150 chunks of the origin");
+        BlockPos c = found.getFirst();
+        IafLegends.LOGGER.info("SMOKETEST kraken lair at {}", c);
+        for (int cx = -3; cx <= 3; cx++) {
+            for (int cz = -3; cz <= 3; cz++) {
+                overworld.getChunk((c.getX() >> 4) + cx, (c.getZ() >> 4) + cz);
+            }
+        }
+        var krakens = overworld.getEntitiesOfClass(dev.ohnelags.iaflegends.kraken.entity.Kraken.class,
+                new net.minecraft.world.phys.AABB(c).inflate(48, 120, 48));
+        check(krakens.size() == 1, "krakens in the lair: " + krakens.size());
+        var kraken = krakens.get(0);
+        check(kraken.isSleeping(), "the lair's Kraken is awake");
+        BlockPos at = kraken.blockPosition();
+        int water = 0;
+        for (int dy = 0; dy <= 6; dy++) {
+            if (overworld.getFluidState(at.above(dy)).is(net.minecraft.tags.FluidTags.WATER)) {
+                water++;
+            }
+        }
+        IafLegends.LOGGER.info("SMOKETEST kraken at {}, water blocks in the 7 above it: {}", at, water);
+        StringBuilder column = new StringBuilder();
+        for (int dy = -1; dy <= 6; dy++) {
+            column.append(dy).append('=').append(overworld.getBlockState(at.above(dy)).getBlock().builtInRegistryHolder().key().location().getPath()).append(' ');
+        }
+        check(water == 7, "the Kraken does not sleep in open water: " + water + "/7 " + column);
+        boolean chest = false;
+        for (BlockPos p : BlockPos.betweenClosed(at.offset(-10, -2, -10), at.offset(10, 4, 10))) {
+            if (overworld.getBlockState(p).is(net.minecraft.world.level.block.Blocks.CHEST)) {
+                chest = true;
+                check(overworld.getFluidState(p).is(net.minecraft.tags.FluidTags.WATER), "the lair's chest is not waterlogged");
+            }
+        }
+        check(chest, "the lair has no chest");
     }
 
     private static void check(boolean ok, String message) {

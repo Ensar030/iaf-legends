@@ -41,6 +41,13 @@ public final class LegendsCreativeTab {
                             output.accept(PotionContents.createItemStack(Items.LINGERING_POTION, ward));
                         });
                 output.accept(LegendsItems.WEREWOLF_SPAWN_EGG.get());
+                output.accept(LegendsItems.KRAKEN_BEAK.get());
+                output.accept(LegendsItems.KRAKEN_TENTACLE.get());
+                output.accept(LegendsItems.ABYSSAL_INK.get());
+                output.accept(LegendsItems.ABYSSAL_LURE.get());
+                output.accept(LegendsItems.KRAKEN_GRASP.get());
+                output.accept(LegendsItems.KRAKEN_BANNER_PATTERN.get());
+                output.accept(LegendsItems.KRAKEN_SPAWN_EGG.get());
                 output.accept(LegendsItems.DREAD_PORTAL_SHARD.get());
                 output.accept(LegendsItems.DREAD_PORTAL_KEYSTONE.get());
                 // Ice and Fire items that this addon makes obtainable

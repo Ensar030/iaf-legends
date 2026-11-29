@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "iaf_legends:kraken_tentacle"
+    },
+    "title": {
+      "translate": "advancements.iaf_legends.kraken.severed.title"
+    },
+    "description": {
+      "translate": "advancements.iaf_legends.kraken.severed.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "tentacle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "iaf_legends:kraken_tentacle"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tentacle"
+    ]
+  ],
+  "parent": "iaf_legends:kraken/root"
+}

@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "iaf_legends:abyssal_lure"
+    },
+    "title": {
+      "translate": "advancements.iaf_legends.kraken.root.title"
+    },
+    "description": {
+      "translate": "advancements.iaf_legends.kraken.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/prismarine_bricks.png"
+  },
+  "criteria": {
+    "lure": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "iaf_legends:abyssal_lure"
+          }
+        ]
+      }
+    },
+    "ink": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "iaf_legends:abyssal_ink"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "lure",
+      "ink"
+    ]
+  ]
+}

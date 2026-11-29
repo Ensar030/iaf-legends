@@ -9,6 +9,7 @@ import dev.ohnelags.iaflegends.dread.entity.DreadQueen;
 import dev.ohnelags.iaflegends.dread.entity.FrostOrb;
 import dev.ohnelags.iaflegends.dread.entity.GlacialOrb;
 import dev.ohnelags.iaflegends.dread.entity.IceShard;
+import dev.ohnelags.iaflegends.kraken.entity.Kraken;
 import dev.ohnelags.iaflegends.unicorn.entity.Unicorn;
 import dev.ohnelags.iaflegends.werewolf.entity.Werewolf;
 import net.minecraft.core.registries.Registries;
@@ -58,6 +59,12 @@ public final class LegendsEntities {
                     .sized(0.9F, 2.3F).eyeHeight(2.0F).clientTrackingRange(10)
                     .build(IafLegends.id("werewolf").toString()));
 
+    /** The Kraken. Its beak and tentacles are separate hitboxes (see KrakenPart). */
+    public static final DeferredHolder<EntityType<?>, EntityType<Kraken>> KRAKEN = REGISTRY.register("kraken",
+            () -> EntityType.Builder.of(Kraken::new, MobCategory.MONSTER)
+                    .sized(3.6F, 3.6F).eyeHeight(2.0F).clientTrackingRange(16).fireImmune().updateInterval(2)
+                    .build(IafLegends.id("kraken").toString()));
+
     public static final DeferredHolder<EntityType<?>, EntityType<Unicorn>> UNICORN = REGISTRY.register("unicorn",
             () -> EntityType.Builder.of(Unicorn::new, MobCategory.CREATURE)
                     .sized(1.3964844F, 1.6F).eyeHeight(1.52F).clientTrackingRange(10)
@@ -72,6 +79,7 @@ public final class LegendsEntities {
 
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(UNICORN.get(), Unicorn.createAttributes().build());
+        event.put(KRAKEN.get(), Kraken.createAttributes().build());
         event.put(WEREWOLF.get(), Werewolf.createAttributes().build());
         event.put(DREAD_QUEEN.get(), DreadQueenEntity.bakeAttributes()
                 .add(Attributes.MAX_HEALTH, DreadQueen.DEFAULT_HEALTH)

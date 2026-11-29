@@ -50,7 +50,26 @@ public final class LegendsDataGen {
             add(LegendsItems.UNICORN_SPAWN_EGG.get(), "Unicorn Spawn Egg");
             add(LegendsEffects.PURITY.get(), "Purity");
             potion(this::add, "purity", "Potion of Purity", "Splash Potion of Purity", "Lingering Potion of Purity", "Arrow of Purity");
-            bannerColors(this::add, "Unicorn", ENGLISH_COLORS);
+            bannerColors(this::add, "unicorn", "Unicorn", ENGLISH_COLORS);
+
+            add(LegendsEntities.KRAKEN.get(), "Kraken");
+            add(LegendsItems.KRAKEN_BEAK.get(), "Kraken Beak");
+            add(LegendsItems.KRAKEN_TENTACLE.get(), "Kraken Tentacle");
+            add(LegendsItems.ABYSSAL_INK.get(), "Abyssal Ink");
+            add(LegendsItems.ABYSSAL_LURE.get(), "Abyssal Lure");
+            add(LegendsItems.ABYSSAL_LURE.get().getDescriptionId() + ".desc", "Use it at sea: whatever sleeps in the deep will hear it");
+            add(LegendsItems.KRAKEN_GRASP.get(), "Kraken's Grasp");
+            add(LegendsItems.KRAKEN_GRASP.get().getDescriptionId() + ".desc", "Right click: lash out and drag what you see towards you");
+            add(LegendsItems.KRAKEN_BANNER_PATTERN.get(), "Banner Pattern");
+            add(LegendsItems.KRAKEN_BANNER_PATTERN.get().getDescriptionId() + ".desc", "Kraken");
+            add(LegendsItems.KRAKEN_SPAWN_EGG.get(), "Kraken Spawn Egg");
+            add("message.iaf_legends.kraken.lure_answered", "Something stirs in the deep...");
+            add("message.iaf_legends.kraken.lure_silent", "The lure rings, and nothing answers");
+            bannerColors(this::add, "kraken", "Kraken", ENGLISH_COLORS);
+            advancement(this::add, "kraken.root", "Beware the Great Depths", "Obtain Abyssal Ink or an Abyssal Lure");
+            advancement(this::add, "kraken.severed", "Calamari", "Sever a tentacle of the Kraken");
+            advancement(this::add, "kraken.slain", "Release the Kraken", "Slay a Kraken");
+            advancement(this::add, "kraken.grasp", "Reach of the Deep", "Obtain Kraken's Grasp");
 
             add(LegendsBlocks.DREAD_PORTAL_KEYSTONE.get(), "Dread Portal Keystone");
             add(LegendsBlocks.DREAD_PORTAL.get(), "Dread Portal");
@@ -153,9 +172,9 @@ public final class LegendsDataGen {
     static final String[] GERMAN_COLORS = {"Weißes", "Oranges", "Magenta", "Hellblaues", "Gelbes", "Hellgrünes", "Rosa", "Graues",
             "Hellgraues", "Türkises", "Violettes", "Blaues", "Braunes", "Grünes", "Rotes", "Schwarzes"};
 
-    static void bannerColors(java.util.function.BiConsumer<String, String> add, String name, String[] colors) {
+    static void bannerColors(java.util.function.BiConsumer<String, String> add, String pattern, String name, String[] colors) {
         for (DyeColor color : DyeColor.values()) {
-            add.accept("block.iaf_legends.banner.unicorn." + color.getName(), colors[color.getId()] + " " + name);
+            add.accept("block.iaf_legends.banner." + pattern + "." + color.getName(), colors[color.getId()] + " " + name);
         }
     }
 
@@ -188,7 +207,26 @@ public final class LegendsDataGen {
             add(LegendsItems.UNICORN_SPAWN_EGG.get(), "Einhorn-Spawn-Ei");
             add(LegendsEffects.PURITY.get(), "Reinheit");
             potion(this::add, "purity", "Trank der Reinheit", "Wurftrank der Reinheit", "Verweiltrank der Reinheit", "Pfeil der Reinheit");
-            bannerColors(this::add, "Einhorn", GERMAN_COLORS);
+            bannerColors(this::add, "unicorn", "Einhorn", GERMAN_COLORS);
+
+            add(LegendsEntities.KRAKEN.get(), "Kraken");
+            add(LegendsItems.KRAKEN_BEAK.get(), "Kraken-Schnabel");
+            add(LegendsItems.KRAKEN_TENTACLE.get(), "Kraken-Tentakel");
+            add(LegendsItems.ABYSSAL_INK.get(), "Abgrundtinte");
+            add(LegendsItems.ABYSSAL_LURE.get(), "Abgrundlockruf");
+            add(LegendsItems.ABYSSAL_LURE.get().getDescriptionId() + ".desc", "Auf See benutzen: was in der Tiefe schläft, wird es hören");
+            add(LegendsItems.KRAKEN_GRASP.get(), "Griff des Krakens");
+            add(LegendsItems.KRAKEN_GRASP.get().getDescriptionId() + ".desc", "Rechtsklick: Schlage zu und zieh heran, was du ansiehst");
+            add(LegendsItems.KRAKEN_BANNER_PATTERN.get(), "Bannervorlage");
+            add(LegendsItems.KRAKEN_BANNER_PATTERN.get().getDescriptionId() + ".desc", "Kraken");
+            add(LegendsItems.KRAKEN_SPAWN_EGG.get(), "Kraken-Spawn-Ei");
+            add("message.iaf_legends.kraken.lure_answered", "Etwas regt sich in der Tiefe...");
+            add("message.iaf_legends.kraken.lure_silent", "Der Lockruf hallt, doch nichts antwortet");
+            bannerColors(this::add, "kraken", "Kraken", GERMAN_COLORS);
+            advancement(this::add, "kraken.root", "Hüte dich vor den großen Tiefen", "Erhalte Abgrundtinte oder einen Abgrundlockruf");
+            advancement(this::add, "kraken.severed", "Calamari", "Trenne einen Tentakel des Krakens ab");
+            advancement(this::add, "kraken.slain", "Lasst den Kraken frei", "Erschlage einen Kraken");
+            advancement(this::add, "kraken.grasp", "Reichweite der Tiefe", "Erhalte den Griff des Krakens");
 
             add(LegendsBlocks.DREAD_PORTAL_KEYSTONE.get(), "Dread-Portal-Schlussstein");
             add(LegendsBlocks.DREAD_PORTAL.get(), "Dread-Portal");
@@ -307,6 +345,12 @@ public final class LegendsDataGen {
                 basicItem(item);
             }
             withExistingParent("wolfsbane", mcLoc("item/generated")).texture("layer0", modLoc("block/wolfsbane"));
+            for (var item : new net.minecraft.world.item.Item[]{LegendsItems.KRAKEN_BEAK.get(), LegendsItems.KRAKEN_TENTACLE.get(),
+                    LegendsItems.ABYSSAL_INK.get(), LegendsItems.ABYSSAL_LURE.get(), LegendsItems.KRAKEN_GRASP.get(),
+                    LegendsItems.KRAKEN_BANNER_PATTERN.get()}) {
+                basicItem(item);
+            }
+            spawnEggItem(LegendsItems.KRAKEN_SPAWN_EGG.get());
             spawnEggItem(LegendsItems.WEREWOLF_SPAWN_EGG.get());
             spawnEggItem(LegendsItems.DREAD_QUEEN_SPAWN_EGG.get());
             spawnEggItem(LegendsItems.BLACK_FROST_SPAWN_EGG.get());

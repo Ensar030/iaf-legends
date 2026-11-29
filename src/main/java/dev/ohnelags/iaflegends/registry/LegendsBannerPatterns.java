@@ -14,6 +14,9 @@ public final class LegendsBannerPatterns {
     public static final ResourceKey<BannerPattern> UNICORN = ResourceKey.create(Registries.BANNER_PATTERN, IafLegends.id("unicorn"));
     public static final TagKey<BannerPattern> UNICORN_PATTERN_ITEM = TagKey.create(Registries.BANNER_PATTERN, IafLegends.id("pattern_item/unicorn"));
 
+    public static final ResourceKey<BannerPattern> KRAKEN = ResourceKey.create(Registries.BANNER_PATTERN, IafLegends.id("kraken"));
+    public static final TagKey<BannerPattern> KRAKEN_PATTERN_ITEM = TagKey.create(Registries.BANNER_PATTERN, IafLegends.id("pattern_item/kraken"));
+
     private LegendsBannerPatterns() {
     }
 }

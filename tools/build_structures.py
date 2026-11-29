@@ -549,11 +549,82 @@ def frozen_crypt() -> Template:
     return t
 
 
+def kraken_lair() -> Template:
+    """A sunken den on the deep sea floor. Placed in the water: no air entries anywhere, so the sea is left as it is."""
+    n = 27
+    t = Template(n, 12, n)
+    c = n // 2
+    wet = {"waterlogged": "true"}
+    rnd = [0x9E3779B9]
+
+    def rand():
+        rnd[0] = (rnd[0] * 1103515245 + 12345) & 0x7FFFFFFF
+        return rnd[0] / 0x7FFFFFFF
+
+    def dist(x, z):
+        return math.hypot(x - c, z - c)
+
+    deepslate = [S + "deepslate_tiles", S + "cobbled_deepslate", S + "deepslate_bricks", S + "cracked_deepslate_bricks"]
+    prismarine = [S + "prismarine_bricks", S + "prismarine", S + "dark_prismarine"]
+    for x in range(n):
+        for z in range(n):
+            d = dist(x, z)
+            if d <= 12.5:
+                t.set(x, 0, z, S + "deepslate")
+                t.set(x, 1, z, deepslate[int(rand() * 4) % 4])
+            if d <= 3.4:
+                t.set(x, 1, z, S + "dark_prismarine")
+            elif d <= 4.6:
+                t.set(x, 2, z, S + "bone_block", {"axis": "y"})
+    # the outer wall, broken by four gates
+    for x in range(n):
+        for z in range(n):
+            d = dist(x, z)
+            if 10.0 <= d <= 11.8 and min(abs(x - c), abs(z - c)) > 2:
+                height = 2 + int(rand() * 4)
+                for y in range(2, 2 + height):
+                    t.set(x, y, z, prismarine[int(rand() * 3) % 3])
+    # eight pillars with sea lanterns on top
+    for k in range(8):
+        a = k * math.pi / 4 + math.pi / 8
+        px, pz = int(round(c + math.cos(a) * 7.5)), int(round(c + math.sin(a) * 7.5))
+        for y in range(2, 8):
+            t.set(px, y, pz, S + "prismarine_bricks")
+        t.set(px, 8, pz, S + "sea_lantern")
+        # glowing floor
+        fx, fz = int(round(c + math.cos(a) * 5.8)), int(round(c + math.sin(a) * 5.8))
+        t.set(fx, 1, fz, S + "sea_lantern")
+    # ribs of long-dead leviathans
+    for k in range(5):
+        a = k * 2 * math.pi / 5 + 0.4
+        for r in range(5, 10):
+            x, z = int(round(c + math.cos(a) * r)), int(round(c + math.sin(a) * r))
+            t.set(x, 2 + (r - 5) // 2, z, S + "bone_block", {"axis": "y"})
+    # the hoard: a small alcove on the east side, opened from inside the den
+    t.fill(c + 8, 2, c - 1, c + 8, 4, c + 1, S + "prismarine_bricks")   # back wall
+    t.fill(c + 6, 2, c - 2, c + 8, 4, c - 2, S + "prismarine_bricks")   # side walls
+    t.fill(c + 6, 2, c + 2, c + 8, 4, c + 2, S + "prismarine_bricks")
+    t.fill(c + 6, 5, c - 2, c + 8, 5, c + 2, S + "prismarine_bricks")   # roof
+    t.set(c + 7, 2, c, S + "chest", {"facing": "west", "type": "single", "waterlogged": "true"},
+          nbt.Compound(LootTable="iaf_legends:chest/kraken_lair", id="minecraft:chest"))
+    t.set(c + 7, 4, c, S + "sea_lantern")
+    # whatever the sea floor does inside the den, above the floor there is only water (never air)
+    for x in range(n):
+        for z in range(n):
+            if dist(x, z) <= 12.5:
+                for y in range(2, 11):
+                    if (x, y, z) not in t.blocks:
+                        t.set(x, y, z, S + "water", {"level": "0"})
+    t.entity(c + 0.5, 2.0, c + 0.5, "iaf_legends:kraken", 0.0, {"Sleeping": nbt.Tag(nbt.BYTE, 1)})
+    return t
+
+
 def main(resources: Path):
     out = resources / "data" / "iaf_legends" / "structure"
     citadel().save(out / "dread_citadel.nbt")
     lich_spire().save(out / "lich_spire.nbt")
     frozen_crypt().save(out / "frozen_crypt.nbt")
+    kraken_lair().save(out / "kraken_lair.nbt")
 
 
 if __name__ == "__main__":

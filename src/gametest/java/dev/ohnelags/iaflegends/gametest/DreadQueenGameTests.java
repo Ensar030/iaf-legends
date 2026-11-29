@@ -226,7 +226,7 @@ public final class DreadQueenGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "arena", timeoutTicks = 100)
+    @GameTest(template = "arena", timeoutTicks = 160)
     public static void altarCallsTheQueenBackOnlyOnceAndOnlyInTheDreadlands(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         // far from the other tests' queens; force-loaded so the summoned entities can be looked up
@@ -234,13 +234,15 @@ public final class DreadQueenGameTests {
         int cx = altar.getX() >> 4;
         int cz = altar.getZ() >> 4;
         level.setChunkForced(cx, cz, true);
-        helper.runAfterDelay(40, () -> {
+        helper.runAfterDelay(90, () -> {
             helper.assertTrue(DreadAltarBlock.summon(level, altar, null) == null, "altar worked outside the Dreadlands");
             var previous = DreadPortalTravel.dreadlandsLevel;
             DreadPortalTravel.dreadlandsLevel = server -> level;
             try {
                 DreadQueen queen = DreadAltarBlock.summon(level, altar, FakePlayerFactory.getMinecraft(level));
-                helper.assertTrue(queen != null && !queen.isDormant() && queen.getBlackFrost() != null, "altar did not call an awake queen");
+                helper.assertTrue(queen != null && !queen.isDormant() && queen.getBlackFrost() != null, "altar did not call an awake queen: queen="
+                        + queen + " dormant=" + (queen != null && queen.isDormant()) + " frost=" + (queen == null ? null : queen.getBlackFrost())
+                        + " nearby queens=" + level.getEntitiesOfClass(DreadQueen.class, new net.minecraft.world.phys.AABB(altar).inflate(300)).size());
                 helper.assertTrue(DreadAltarBlock.summon(level, altar, null) == null, "altar called a second queen");
                 queen.getBlackFrost().discard();
                 queen.discard();

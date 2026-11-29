@@ -28,6 +28,10 @@ public final class LegendsConfig {
     public static final ModConfigSpec.BooleanValue VAMPIRE_ENABLED;
     public static final ModConfigSpec.BooleanValue GOBLIN_ENABLED;
     public static final ModConfigSpec.BooleanValue KRAKEN_ENABLED;
+    public static final ModConfigSpec.DoubleValue KRAKEN_HEALTH;
+    public static final ModConfigSpec.DoubleValue KRAKEN_WAKE_RADIUS;
+    public static final ModConfigSpec.DoubleValue KRAKEN_LURE_RANGE;
+    public static final ModConfigSpec.BooleanValue KRAKEN_DESTROYS_BOATS;
     public static final ModConfigSpec.BooleanValue IFRIT_ENABLED;
     public static final ModConfigSpec.BooleanValue AUTOMATON_ENABLED;
     public static final ModConfigSpec.BooleanValue UNICORN_ENABLED;
@@ -67,7 +71,15 @@ public final class LegendsConfig {
         b.pop();
         VAMPIRE_ENABLED = toggle(b, "vampire", "Vampires and the Vampire Castle");
         GOBLIN_ENABLED = toggle(b, "goblin", "Goblin tribes, camps and warrens");
-        KRAKEN_ENABLED = toggle(b, "kraken", "The Kraken");
+        b.comment("The Kraken").push("kraken");
+        KRAKEN_ENABLED = b.comment("Enable the Kraken, its lair and its items.").define("enabled", true);
+        KRAKEN_HEALTH = b.comment("Max health of the Kraken. Each tentacle also has its own health pool of 40.")
+                .defineInRange("health", 400.0, 1.0, 100000.0);
+        KRAKEN_WAKE_RADIUS = b.comment("Horizontal distance in blocks at which a boat with a player, or a swimmer, wakes a sleeping Kraken.")
+                .defineInRange("wakeRadius", 24.0, 4.0, 128.0);
+        KRAKEN_LURE_RANGE = b.comment("Range of the Abyssal Lure in blocks.").defineInRange("lureRange", 64.0, 8.0, 256.0);
+        KRAKEN_DESTROYS_BOATS = b.comment("The Kraken wraps boats in its tentacles and crushes them.").define("destroysBoats", true);
+        b.pop();
         IFRIT_ENABLED = toggle(b, "ifrit", "The Ifrit and its sanctum in the Nether");
         AUTOMATON_ENABLED = toggle(b, "automaton", "Automatons, the Automaton Creator and the Clockwork Foundry");
         UNICORN_ENABLED = toggle(b, "unicorn", "Unicorns");
@@ -84,6 +96,10 @@ public final class LegendsConfig {
 
     /** Reads a config value, or the default before the config file is loaded (e.g. during registration). */
     public static double get(ModConfigSpec.DoubleValue value) {
+        return SPEC.isLoaded() ? value.get() : value.getDefault();
+    }
+
+    public static boolean get(ModConfigSpec.BooleanValue value) {
         return SPEC.isLoaded() ? value.get() : value.getDefault();
     }
 

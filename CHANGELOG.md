@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.0 – Der Kraken
+Reihenfolge geändert: Der Kraken kommt vor Vampiren, Goblins, Ifrit und Automatons (Wunsch des Nutzers).
+- **Kraken (Mini-Boss):** schläft in einer Höhle am Grund von Kalten und Gefrorenen Tiefseen und wacht erst auf, wenn man ihn weckt:
+  - durch **Lärm**: ein Boot mit Spieler in 24 Blöcken, ein Schwimmer in 12 Blöcken, eine Explosion in 48 Blöcken, ein Treffer;
+  - durch den **Abgrundlockruf** (Rechtsklick weckt jeden schlafenden Kraken in 64 Blöcken, einmal pro Kraken verbraucht).
+  - Er geht nach einer halben Minute ohne Beute zu seinem Hort zurück und schläft wieder ein.
+- **Mehrteiliger Körper:** Schnabel und **8 Tentakel** haben eigene Treffer-Boxen. Ein Tentakel hat 40 eigene Lebenspunkte und wird bei 0 **abgetrennt** (er lässt einen Kraken-Tentakel fallen und wächst nach 30 Sekunden nach). Treffer auf Tentakel verletzen auch den Körper (30 %), der Schnabel ist eine Schwachstelle (1,5-facher Schaden).
+- **Angriffe:** Tentakel greifen Schwimmer und ziehen sie zum Schnabel (Quetschen: 3 Schaden pro Sekunde und Tentakel), **Boote mit Spielern werden umschlungen und nach 2 Sekunden zerschmettert**, der Schnabelbiss (14 Schaden) und die **Tintenwolke** (Blindheit), die er auch bei 50 % und 25 % Leben von sich gibt. Unter der Hälfte seiner Gesundheit greift er mit 4 statt 2 Tentakeln und tintet öfter.
+- **Items:** Kraken-Schnabel, Kraken-Tentakel, Abgrundtinte, **Abgrundlockruf** (auch aus Tintenbeutel, Leuchttintenbeutel und Prismarinkristallen herstellbar, damit man den ersten Kraken ohne Kraken-Drops wecken kann), das legendäre **Griff des Krakens** (25 % Drop, Rechtsklick zieht das angesehene Ziel zu dir, 400 Haltbarkeit), die **Kraken-Bannervorlage** (Papier + Schnabel), Spawn-Ei. 4 Erfolge (DE/EN).
+- **Kraken-Hort:** eine versunkene Höhle mit Wall, Säulen mit Seelaternen, Knochenrippen und einer Schatzkammer. Sie erscheint nur in Kalten und Gefrorenen Tiefseen, frühestens alle 384 Blöcke.
+- **Modell:** GeckoLib-Körper (Mantel, Kopf, Schnabel, leuchtende Augen; Animationen für Schlaf, Idle, Schwimmen, Erwachen, Biss, Tinte). Die Tentakel zeichnet der Renderer als Röhren vom Körper zu den Tentakel-Teilen, die der Server berechnet. **Das Aussehen im Spiel konnte ich nicht prüfen, nur dass es lädt.**
+- Technik: IDs der Körperteile wie beim Enderdrachen reserviert, damit Server und Client sie gleich nummerieren; Tentakelpositionen sind eine reine Funktion von Körper, Spielzeit und synchronisiertem Zustand.
+- Tests: 62 Gametests (13 neu für den Kraken), fünfmal in Folge bestanden; der Smoke-Test erzeugt auf einem echten Server einen Hort und prüft, dass der Kraken im Wasser schläft und die Truhe unter Wasser steht. Der Altar-Test aus 0.3 war gelegentlich unzuverlässig und wartet jetzt länger.
+- Noch nicht gemacht: Angriffe auf Sable-Schiffe (optional, erst nach Rückfrage), Sounds sind Vanilla-Platzhalter.
+
 ## 0.4.0 – Werwölfe, Lykanthropie und das Wolfsamulett
 - **Werwolf (Mob):** ein Einsiedler bei Tag, ein reißender Wolfsmensch bei Nacht.
   - Zwei GeckoLib-Modelle: der **Einsiedler** (Kapuze, Bart, Laternenstab) und der **Werwolf** (gebückt, lange Arme mit Klauen, drei Fellfarben, leuchtende Augen). Animationen: Idle, Gehen, Rennen, Klauenhieb, Heulen.
