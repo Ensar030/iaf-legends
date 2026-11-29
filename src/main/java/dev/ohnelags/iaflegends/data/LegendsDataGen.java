@@ -125,6 +125,9 @@ public final class LegendsDataGen {
             add("message.iaf_legends.portal.awakened", "The Dread Portal awakens...");
             add("message.iaf_legends.portal.frame_broken", "The portal frame is broken");
             add("message.iaf_legends.portal.blocked", "Something blocks the portal");
+
+            add("message.iaf_legends.black_frost.bond", "Black Frost shudders... (%s/%s)");
+            add("message.iaf_legends.black_frost.tamed", "Black Frost bows her head. She is yours.");
             add("biome.iaf_legends.dread_wastes", "Dread Wastes");
             add("biome.iaf_legends.dreadwood_forest", "Dreadwood Forest");
             add("biome.iaf_legends.black_glacier", "Black Glacier");
@@ -330,6 +333,8 @@ public final class LegendsDataGen {
             add("message.iaf_legends.portal.awakened", "Das Dread-Portal erwacht ...");
             add("message.iaf_legends.portal.frame_broken", "Der Portalrahmen ist beschädigt");
             add("message.iaf_legends.portal.blocked", "Etwas blockiert das Portal");
+                        add("message.iaf_legends.black_frost.bond", "Black Frost erschaudert... (%s/%s)");
+            add("message.iaf_legends.black_frost.tamed", "Black Frost senkt das Haupt. Sie gehört dir.");
             add("biome.iaf_legends.dread_wastes", "Dread-Ödnis");
             add("biome.iaf_legends.dreadwood_forest", "Dreadwood-Wald");
             add("biome.iaf_legends.black_glacier", "Schwarzer Gletscher");

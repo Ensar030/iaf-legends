@@ -5,6 +5,7 @@ import com.iafenvoy.iceandfire.entity.IceDragonEntity;
 import com.iafenvoy.iceandfire.entity.util.IDreadMob;
 import dev.ohnelags.iaflegends.IafLegends;
 import dev.ohnelags.iaflegends.config.LegendsConfig;
+import dev.ohnelags.iaflegends.dread.DreadEvents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -45,8 +46,13 @@ public class BlackFrost extends IceDragonEntity implements IDreadMob {
     public static final float[] STAGE_SIZE = {3.0F, 7.0F, 12.5F, 20.0F, 30.0F, 42.5F, 57.5F};
     private static final EntityDataAccessor<Integer> SIZE_STAGE = SynchedEntityData.defineId(BlackFrost.class, EntityDataSerializers.INT);
 
+    /** Fully charged shots a player has to land (wearing the crown) within this many ticks of each other. */
+    public static final int TAME_WINDOW = 600;
+
     @Nullable
     private UUID queenId;
+    private int tameShots;
+    private long lastTameShot = Long.MIN_VALUE;
 
     public BlackFrost(EntityType<? extends IceDragonEntity> type, Level level) {
         super(type, level);
@@ -97,17 +103,67 @@ public class BlackFrost extends IceDragonEntity implements IDreadMob {
 
     @Override
     public @NotNull InteractionResult mobInteract(@NotNull Player player, @NotNull InteractionHand hand) {
-        // Her corpse can still be harvested like every Ice and Fire dragon; while alive she does not let anyone near.
-        return this.isModelDead() ? super.mobInteract(player, hand) : InteractionResult.PASS;
+        // Her corpse can still be harvested like every Ice and Fire dragon, and a tamed Black Frost is handled like any
+        // tamed dragon; while she is wild and alive she does not let anyone near.
+        return this.isModelDead() || this.isTame() ? super.mobInteract(player, hand) : InteractionResult.PASS;
     }
 
-    @Override
-    public boolean isTame() {
+    /** True if this player's next fully charged shot counts towards taming her: crowned, and she is wild and alive. */
+    public boolean canBeTamedBy(Player player) {
+        return !this.isTame() && this.isAlive() && !this.isModelDead() && DreadEvents.wearsCrown(player);
+    }
+
+    /**
+     * A fully charged staff shot of a crowned player lands. After {@code blackFrostTameShots} of them in a row she
+     * bows her head and is yours. Returns true once she is tamed.
+     */
+    public boolean tameShot(Player shooter) {
+        if (!this.canBeTamedBy(shooter)) {
+            return false;
+        }
+        long now = this.level().getGameTime();
+        if (now - this.lastTameShot > TAME_WINDOW) {
+            this.tameShots = 0;
+        }
+        this.lastTameShot = now;
+        this.tameShots++;
+        int needed = LegendsConfig.BLACK_FROST_TAME_SHOTS.get();
+        if (this.level() instanceof ServerLevel level) {
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.SNOWFLAKE, this.getX(), this.getY() + this.getBbHeight() / 2, this.getZ(),
+                    60, this.getBbWidth() / 2, this.getBbHeight() / 3, this.getBbWidth() / 2, 0.05);
+            level.playSound(null, this.blockPosition(), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_RESONATE, net.minecraft.sounds.SoundSource.HOSTILE, 3.0F, 0.6F);
+        }
+        if (this.tameShots >= needed) {
+            this.tameBy(shooter);
+            return true;
+        }
+        shooter.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.iaf_legends.black_frost.bond", this.tameShots, needed), true);
         return false;
+    }
+
+    /** She is yours: bound to the queen no more, her owner is the player. */
+    public void tameBy(Player owner) {
+        this.queenId = null;
+        this.tameShots = 0;
+        this.setTarget(null);
+        this.tame(owner);
+        if (this.level() instanceof ServerLevel level) {
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, this.getX(), this.getY() + this.getBbHeight() / 2, this.getZ(),
+                    30, this.getBbWidth() / 2, this.getBbHeight() / 3, this.getBbWidth() / 2, 0.1);
+            level.playSound(null, this.blockPosition(), net.minecraft.sounds.SoundEvents.ENDER_DRAGON_GROWL, net.minecraft.sounds.SoundSource.HOSTILE, 3.0F, 0.8F);
+        }
+        owner.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.iaf_legends.black_frost.tamed"), false);
+    }
+
+    public int tameProgress() {
+        return this.tameShots;
     }
 
     @Override
     protected boolean shouldTarget(Entity entity) {
+        if (this.isTame()) {
+            return !(entity instanceof IDreadMob) && super.shouldTarget(entity);
+        }
         return !(entity instanceof IDreadMob) && super.shouldTarget(entity)
                 || entity instanceof DragonBaseEntity dragon && !(dragon instanceof BlackFrost) && !dragon.isMobDead();
     }

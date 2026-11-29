@@ -239,6 +239,8 @@
   "key.iaf_legends.transform": "Change form (Wolf Amulet)",
   "message.iaf_legends.altar.queen_near": "The Dread Queen is already near",
   "message.iaf_legends.altar.wrong_dimension": "The altar only answers in the Dreadlands",
+  "message.iaf_legends.black_frost.bond": "Black Frost shudders... (%s/%s)",
+  "message.iaf_legends.black_frost.tamed": "Black Frost bows her head. She is yours.",
   "message.iaf_legends.blizzard.freezing": "The blizzard freezes you - seek shelter, a fire or warm clothing",
   "message.iaf_legends.eye.nothing": "The eye finds no citadel",
   "message.iaf_legends.eye.wrong_dimension": "The eye only sees in the Dreadlands",

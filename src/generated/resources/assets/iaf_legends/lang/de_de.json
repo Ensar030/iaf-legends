@@ -239,6 +239,8 @@
   "key.iaf_legends.transform": "Gestalt wechseln (Wolfsamulett)",
   "message.iaf_legends.altar.queen_near": "Die Dread Queen ist bereits in der Nähe",
   "message.iaf_legends.altar.wrong_dimension": "Der Altar antwortet nur in den Dreadlands",
+  "message.iaf_legends.black_frost.bond": "Black Frost erschaudert... (%s/%s)",
+  "message.iaf_legends.black_frost.tamed": "Black Frost senkt das Haupt. Sie gehört dir.",
   "message.iaf_legends.blizzard.freezing": "Der Schneesturm lässt dich erfrieren - suche Schutz, ein Feuer oder warme Kleidung",
   "message.iaf_legends.eye.nothing": "Das Auge findet keine Zitadelle",
   "message.iaf_legends.eye.wrong_dimension": "Das Auge sieht nur in den Dreadlands",

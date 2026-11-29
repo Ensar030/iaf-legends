@@ -301,8 +301,8 @@ public class DreadQueen extends DreadQueenEntity implements GeoEntity {
     @Nullable
     public BlackFrost getBlackFrost() {
         if (this.blackFrostId != null && this.level() instanceof ServerLevel server
-                && server.getEntity(this.blackFrostId) instanceof BlackFrost frost) {
-            return frost;
+                && server.getEntity(this.blackFrostId) instanceof BlackFrost frost && !frost.isTame()) {
+            return frost; // a tamed Black Frost is no longer hers
         }
         return null;
     }

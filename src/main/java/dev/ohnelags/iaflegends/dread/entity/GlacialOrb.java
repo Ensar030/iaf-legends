@@ -131,6 +131,12 @@ public class GlacialOrb extends Fireball {
 
     private void freeze(LivingEntity target, Entity owner) {
         this.frozen.add(target.getUUID());
+        if (this.power >= 0.99F && target instanceof BlackFrost frost && owner instanceof net.minecraft.world.entity.player.Player player
+                && frost.canBeTamedBy(player)) {
+            // a full charge from a crowned player does not hurt her: it works on her will
+            frost.tameShot(player);
+            return;
+        }
         target.hurt(this.damageSources().indirectMagic(this, owner), this.damage());
         QueenStaff.addFrostbite(target, this.frostStages(), owner);
     }
