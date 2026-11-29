@@ -26,6 +26,10 @@ public final class LegendsConfig {
     public static final ModConfigSpec.DoubleValue CLAW_DAMAGE;
     public static final ModConfigSpec.BooleanValue BERSERK;
     public static final ModConfigSpec.BooleanValue VAMPIRE_ENABLED;
+    public static final ModConfigSpec.DoubleValue VAMPIRE_LORD_HEALTH;
+    public static final ModConfigSpec.DoubleValue VAMPIRE_LIFESTEAL;
+    public static final ModConfigSpec.BooleanValue VAMPIRE_BURN_IN_SUN;
+    public static final ModConfigSpec.DoubleValue SILVER_VAMPIRE_FACTOR;
     public static final ModConfigSpec.BooleanValue GOBLIN_ENABLED;
     public static final ModConfigSpec.BooleanValue KRAKEN_ENABLED;
     public static final ModConfigSpec.DoubleValue KRAKEN_HEALTH;
@@ -71,7 +75,13 @@ public final class LegendsConfig {
         BERSERK = b.comment("A transformed player without a Wolf Amulet claws everything around and cannot use items.")
                 .define("berserk", true);
         b.pop();
-        VAMPIRE_ENABLED = toggle(b, "vampire", "Vampires and the Vampire Castle");
+        b.comment("Vampires, the Vampire Lord and the Vampire Castle").push("vampire");
+        VAMPIRE_ENABLED = b.comment("Enable vampires.").define("enabled", true);
+        VAMPIRE_LORD_HEALTH = b.comment("Max health of the Vampire Lord.").defineInRange("lordHealth", 300.0, 1.0, 100000.0);
+        VAMPIRE_LIFESTEAL = b.comment("Share of the damage of a bite that a vampire heals itself.").defineInRange("lifesteal", 0.6, 0.0, 5.0);
+        VAMPIRE_BURN_IN_SUN = b.comment("Cave and castle vampires burn in daylight under the open sky.").define("burnInSun", true);
+        SILVER_VAMPIRE_FACTOR = b.comment("Damage multiplier of silver weapons against vampires.").defineInRange("silverFactor", 1.5, 1.0, 10.0);
+        b.pop();
         GOBLIN_ENABLED = toggle(b, "goblin", "Goblin tribes, camps and warrens");
         b.comment("The Kraken").push("kraken");
         KRAKEN_ENABLED = b.comment("Enable the Kraken. When off, sleeping Krakens never wake (the Abyssal Lure does nothing).").define("enabled", true);

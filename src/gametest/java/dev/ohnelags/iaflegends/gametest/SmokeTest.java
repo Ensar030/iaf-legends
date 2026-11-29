@@ -83,6 +83,7 @@ public final class SmokeTest {
             }
             checkBiomeModifiers(server);
             checkKrakenLair(server, structures);
+            checkVampires(server, structures);
             IafLegends.LOGGER.info("SMOKETEST PASSED");
         } catch (Throwable t) {
             IafLegends.LOGGER.error("SMOKETEST FAILED", t);
@@ -147,6 +148,46 @@ public final class SmokeTest {
             }
         }
         check(chest, "the lair has no chest");
+    }
+
+    /** Vampire castle on a real world: lord and court inside, a chest, solid floor; cave vampires and garlic in the biomes. */
+    private static void checkVampires(MinecraftServer server, net.minecraft.core.Registry<net.minecraft.world.level.levelgen.structure.Structure> structures) {
+        ServerLevel overworld = server.overworld();
+        var biomes = server.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.BIOME);
+        for (String name : new String[]{"plains", "dark_forest", "desert"}) {
+            var biome = biomes.get(net.minecraft.resources.ResourceLocation.withDefaultNamespace(name));
+            boolean bats = biome.getMobSettings().getMobs(net.minecraft.world.entity.MobCategory.MONSTER).unwrap().stream()
+                    .anyMatch(d -> d.type == dev.ohnelags.iaflegends.registry.LegendsEntities.CAVE_VAMPIRE.get());
+            check(bats, name + ": no cave vampires");
+        }
+        var plains = biomes.get(net.minecraft.resources.ResourceLocation.withDefaultNamespace("plains"));
+        check(plains.getGenerationSettings().features().stream().flatMap(set -> set.stream())
+                .anyMatch(f -> f.unwrapKey().map(k -> k.location().equals(IafLegends.id("garlic"))).orElse(false)), "no garlic in the plains");
+        var holder = structures.getHolderOrThrow(net.minecraft.resources.ResourceKey.create(
+                net.minecraft.core.registries.Registries.STRUCTURE, IafLegends.id("vampire_castle")));
+        var found = overworld.getChunkSource().getGenerator().findNearestMapStructure(overworld,
+                net.minecraft.core.HolderSet.direct(holder), new BlockPos(0, 64, 0), 200, false);
+        check(found != null, "no vampire castle within 200 chunks of the origin");
+        BlockPos c = found.getFirst();
+        IafLegends.LOGGER.info("SMOKETEST vampire castle at {}", c);
+        for (int cx = -3; cx <= 3; cx++) {
+            for (int cz = -3; cz <= 3; cz++) {
+                overworld.getChunk((c.getX() >> 4) + cx, (c.getZ() >> 4) + cz);
+            }
+        }
+        var box = new net.minecraft.world.phys.AABB(c).inflate(48, 120, 48);
+        var lords = overworld.getEntitiesOfClass(dev.ohnelags.iaflegends.vampire.entity.VampireLord.class, box);
+        var nobles = overworld.getEntitiesOfClass(dev.ohnelags.iaflegends.vampire.entity.CastleVampire.class, box);
+        IafLegends.LOGGER.info("SMOKETEST castle: {} lords, {} castle vampires (the lord counts as one)", lords.size(), nobles.size());
+        check(lords.size() == 1 && nobles.size() >= 5, "the castle's court is missing: " + lords.size() + "/" + nobles.size());
+        BlockPos at = lords.get(0).blockPosition();
+        var lordBox = lords.get(0).getBoundingBox();
+        check(overworld.noCollision(lordBox) && !overworld.noCollision(lordBox.move(0.0, -0.6, 0.0)), "the lord stands in a wall or on air");
+        boolean chest = false;
+        for (BlockPos p : BlockPos.betweenClosed(at.offset(-20, -3, -20), at.offset(20, 8, 20))) {
+            chest |= overworld.getBlockState(p).is(net.minecraft.world.level.block.Blocks.CHEST);
+        }
+        check(chest, "the castle has no chest");
     }
 
     private static void check(boolean ok, String message) {

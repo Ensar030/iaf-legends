@@ -41,6 +41,15 @@ public final class LegendsCreativeTab {
                             output.accept(PotionContents.createItemStack(Items.LINGERING_POTION, ward));
                         });
                 output.accept(LegendsItems.WEREWOLF_SPAWN_EGG.get());
+                output.accept(LegendsItems.VAMPIRE_FANG.get());
+                output.accept(LegendsItems.VIAL_OF_BLOOD.get());
+                output.accept(LegendsItems.GARLIC.get());
+                output.accept(LegendsItems.VAMPIRE_CLOAK.get());
+                output.accept(LegendsItems.SANGUINE_BLADE.get());
+                output.accept(LegendsItems.VAMPIRE_BANNER_PATTERN.get());
+                output.accept(LegendsItems.CAVE_VAMPIRE_SPAWN_EGG.get());
+                output.accept(LegendsItems.CASTLE_VAMPIRE_SPAWN_EGG.get());
+                output.accept(LegendsItems.VAMPIRE_LORD_SPAWN_EGG.get());
                 output.accept(LegendsItems.KRAKEN_BEAK.get());
                 output.accept(LegendsItems.KRAKEN_TENTACLE.get());
                 output.accept(LegendsItems.ABYSSAL_INK.get());

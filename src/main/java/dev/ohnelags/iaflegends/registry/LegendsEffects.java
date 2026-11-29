@@ -24,6 +24,12 @@ public final class LegendsEffects {
     /** Staged frost from the Staff of the Dreaded Queen. */
     public static final DeferredHolder<MobEffect, FrostbiteEffect> FROSTBITE = EFFECTS.register("frostbite", FrostbiteEffect::new);
 
+    /** Bloodlust from a Vial of Blood: strength, and a share of every blow's damage comes back as health. */
+    public static final DeferredHolder<MobEffect, MobEffect> BLOODLUST = EFFECTS.register("bloodlust",
+            () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0x9B1B30) { }
+                    .addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, IafLegends.id("bloodlust"),
+                            3.0, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+
     public static final DeferredHolder<Potion, Potion> PURITY_POTION = POTIONS.register("purity",
             () -> new Potion("purity", new MobEffectInstance(PURITY, 1)));
 

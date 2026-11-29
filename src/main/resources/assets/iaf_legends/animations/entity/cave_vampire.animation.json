@@ -1,0 +1,136 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.cave_vampire.fly": {
+      "animation_length": 0.8,
+      "bones": {
+        "wing_l": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              -40
+            ],
+            "0.4": [
+              0,
+              0,
+              40
+            ],
+            "0.8": [
+              0,
+              0,
+              -40
+            ]
+          }
+        },
+        "wing_r": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              40
+            ],
+            "0.4": [
+              0,
+              0,
+              -40
+            ],
+            "0.8": [
+              0,
+              0,
+              40
+            ]
+          }
+        },
+        "body": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.4": [
+              0,
+              1,
+              0
+            ],
+            "0.8": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "loop": true
+    },
+    "animation.cave_vampire.idle": {
+      "animation_length": 1.6,
+      "bones": {
+        "wing_l": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              -8
+            ],
+            "0.8": [
+              0,
+              0,
+              8
+            ],
+            "1.6": [
+              0,
+              0,
+              -8
+            ]
+          }
+        },
+        "wing_r": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              8
+            ],
+            "0.8": [
+              0,
+              0,
+              -8
+            ],
+            "1.6": [
+              0,
+              0,
+              8
+            ]
+          }
+        }
+      },
+      "loop": true
+    },
+    "animation.cave_vampire.bite": {
+      "animation_length": 0.4,
+      "bones": {
+        "head": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.15": [
+              35,
+              0,
+              0
+            ],
+            "0.4": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

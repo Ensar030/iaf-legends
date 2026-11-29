@@ -5,6 +5,8 @@ import dev.ohnelags.iaflegends.common.DescribedArmorItem;
 import dev.ohnelags.iaflegends.common.DescribedItem;
 import dev.ohnelags.iaflegends.dread.item.DreadsteelSwordItem;
 import dev.ohnelags.iaflegends.dread.item.EyeOfTheDreadItem;
+import dev.ohnelags.iaflegends.vampire.item.SanguineBladeItem;
+import dev.ohnelags.iaflegends.vampire.item.VialOfBloodItem;
 import dev.ohnelags.iaflegends.kraken.item.AbyssalLureItem;
 import dev.ohnelags.iaflegends.kraken.item.KrakenGraspItem;
 import net.minecraft.world.item.ArmorItem;
@@ -25,6 +27,26 @@ public final class LegendsItems {
             () -> new DescribedItem(new Item.Properties().rarity(Rarity.RARE).fireResistant()));
     public static final DeferredItem<BlockItem> DREAD_PORTAL_KEYSTONE = REGISTRY.registerSimpleBlockItem(LegendsBlocks.DREAD_PORTAL_KEYSTONE,
             new Item.Properties().rarity(Rarity.EPIC));
+
+    // --- Vampire ---
+    public static final DeferredItem<Item> VAMPIRE_FANG = REGISTRY.registerSimpleItem("vampire_fang", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> VIAL_OF_BLOOD = REGISTRY.register("vial_of_blood",
+            () -> new VialOfBloodItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<BlockItem> GARLIC = REGISTRY.registerSimpleBlockItem(LegendsBlocks.GARLIC, new Item.Properties());
+    public static final DeferredItem<ArmorItem> VAMPIRE_CLOAK = REGISTRY.register("vampire_cloak",
+            () -> new DescribedArmorItem(LegendsArmor.VAMPIRE, ArmorItem.Type.CHESTPLATE,
+                    new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(30)).rarity(Rarity.EPIC)));
+    public static final DeferredItem<SwordItem> SANGUINE_BLADE = REGISTRY.register("sanguine_blade",
+            () -> new SanguineBladeItem(LegendsArmor.SANGUINE, new Item.Properties().rarity(Rarity.EPIC)
+                    .attributes(SwordItem.createAttributes(LegendsArmor.SANGUINE, 3, -2.4F))));
+    public static final DeferredItem<BannerPatternItem> VAMPIRE_BANNER_PATTERN = REGISTRY.register("vampire_banner_pattern",
+            () -> new BannerPatternItem(LegendsBannerPatterns.VAMPIRE_PATTERN_ITEM, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<DeferredSpawnEggItem> CAVE_VAMPIRE_SPAWN_EGG = REGISTRY.register("cave_vampire_spawn_egg",
+            () -> new DeferredSpawnEggItem(LegendsEntities.CAVE_VAMPIRE, 0x3B2A4A, 0xB02040, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> CASTLE_VAMPIRE_SPAWN_EGG = REGISTRY.register("castle_vampire_spawn_egg",
+            () -> new DeferredSpawnEggItem(LegendsEntities.CASTLE_VAMPIRE, 0x1A1420, 0xC02030, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> VAMPIRE_LORD_SPAWN_EGG = REGISTRY.register("vampire_lord_spawn_egg",
+            () -> new DeferredSpawnEggItem(LegendsEntities.VAMPIRE_LORD, 0x2A0E16, 0xD4AF37, new Item.Properties()));
 
     // --- Unicorn ---
     /** Dropped by adult unicorns; brews into the Potion of Purity and crafts the Unicorn banner pattern. */

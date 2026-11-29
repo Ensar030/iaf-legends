@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "iaf_legends:sanguine_blade"
+    },
+    "title": {
+      "translate": "advancements.iaf_legends.vampire.sanguine_blade.title"
+    },
+    "description": {
+      "translate": "advancements.iaf_legends.vampire.sanguine_blade.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "blade": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "iaf_legends:sanguine_blade"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "blade"
+    ]
+  ],
+  "parent": "iaf_legends:vampire/lord"
+}

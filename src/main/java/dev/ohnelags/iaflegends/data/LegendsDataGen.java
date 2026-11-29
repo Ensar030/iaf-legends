@@ -66,6 +66,29 @@ public final class LegendsDataGen {
             add("message.iaf_legends.kraken.lure_answered", "Something stirs in the deep...");
             add("message.iaf_legends.kraken.lure_silent", "The lure rings, and nothing answers");
             bannerColors(this::add, "kraken", "Kraken", ENGLISH_COLORS);
+            add(LegendsEntities.CAVE_VAMPIRE.get(), "Cave Vampire");
+            add(LegendsEntities.CASTLE_VAMPIRE.get(), "Castle Vampire");
+            add(LegendsEntities.VAMPIRE_LORD.get(), "Vampire Lord");
+            add(LegendsItems.VAMPIRE_FANG.get(), "Vampire Fang");
+            add(LegendsItems.VIAL_OF_BLOOD.get(), "Vial of Blood");
+            add(LegendsItems.VIAL_OF_BLOOD.get().getDescriptionId() + ".desc", "Drink it: bloodlust, and a share of your damage heals you");
+            add(LegendsItems.VAMPIRE_CLOAK.get(), "Vampire Cloak");
+            add(LegendsItems.VAMPIRE_CLOAK.get().getDescriptionId() + ".desc", "Vampires leave you alone. Sneak in the air to glide down slowly");
+            add(LegendsItems.SANGUINE_BLADE.get(), "Sanguine Blade");
+            add(LegendsItems.SANGUINE_BLADE.get().getDescriptionId() + ".desc", "Every hit gives a little blood back");
+            add(LegendsItems.VAMPIRE_BANNER_PATTERN.get(), "Banner Pattern");
+            add(LegendsItems.VAMPIRE_BANNER_PATTERN.get().getDescriptionId() + ".desc", "Vampire");
+            add(LegendsItems.CAVE_VAMPIRE_SPAWN_EGG.get(), "Cave Vampire Spawn Egg");
+            add(LegendsItems.CASTLE_VAMPIRE_SPAWN_EGG.get(), "Castle Vampire Spawn Egg");
+            add(LegendsItems.VAMPIRE_LORD_SPAWN_EGG.get(), "Vampire Lord Spawn Egg");
+            add(LegendsEffects.BLOODLUST.get(), "Bloodlust");
+            add(LegendsBlocks.GARLIC.get(), "Garlic");
+            bannerColors(this::add, "vampire", "Vampire", ENGLISH_COLORS);
+            advancement(this::add, "vampire.root", "Fangs in the Dark", "Obtain a Vampire Fang or garlic");
+            advancement(this::add, "vampire.bloodlust", "A Taste of Blood", "Obtain a Vial of Blood");
+            advancement(this::add, "vampire.cloak", "Dressed for the Night", "Obtain a Vampire Cloak");
+            advancement(this::add, "vampire.lord", "Sunrise at Last", "Slay the Vampire Lord");
+            advancement(this::add, "vampire.sanguine_blade", "Thirsty Steel", "Obtain the Sanguine Blade");
             advancement(this::add, "kraken.root", "Beware the Great Depths", "Obtain Abyssal Ink or an Abyssal Lure");
             advancement(this::add, "kraken.severed", "Calamari", "Sever a tentacle of the Kraken");
             advancement(this::add, "kraken.slain", "Release the Kraken", "Slay a Kraken");
@@ -223,6 +246,29 @@ public final class LegendsDataGen {
             add("message.iaf_legends.kraken.lure_answered", "Etwas regt sich in der Tiefe...");
             add("message.iaf_legends.kraken.lure_silent", "Der Lockruf hallt, doch nichts antwortet");
             bannerColors(this::add, "kraken", "Kraken", GERMAN_COLORS);
+            add(LegendsEntities.CAVE_VAMPIRE.get(), "Höhlenvampir");
+            add(LegendsEntities.CASTLE_VAMPIRE.get(), "Schlossvampir");
+            add(LegendsEntities.VAMPIRE_LORD.get(), "Vampirlord");
+            add(LegendsItems.VAMPIRE_FANG.get(), "Vampirzahn");
+            add(LegendsItems.VIAL_OF_BLOOD.get(), "Blutfläschchen");
+            add(LegendsItems.VIAL_OF_BLOOD.get().getDescriptionId() + ".desc", "Trinken: Blutrausch, und ein Teil deines Schadens heilt dich");
+            add(LegendsItems.VAMPIRE_CLOAK.get(), "Vampirumhang");
+            add(LegendsItems.VAMPIRE_CLOAK.get().getDescriptionId() + ".desc", "Vampire lassen dich in Ruhe. In der Luft schleichen: langsam hinabgleiten");
+            add(LegendsItems.SANGUINE_BLADE.get(), "Blutklinge");
+            add(LegendsItems.SANGUINE_BLADE.get().getDescriptionId() + ".desc", "Jeder Treffer gibt etwas Blut zurück");
+            add(LegendsItems.VAMPIRE_BANNER_PATTERN.get(), "Bannervorlage");
+            add(LegendsItems.VAMPIRE_BANNER_PATTERN.get().getDescriptionId() + ".desc", "Vampir");
+            add(LegendsItems.CAVE_VAMPIRE_SPAWN_EGG.get(), "Höhlenvampir-Spawn-Ei");
+            add(LegendsItems.CASTLE_VAMPIRE_SPAWN_EGG.get(), "Schlossvampir-Spawn-Ei");
+            add(LegendsItems.VAMPIRE_LORD_SPAWN_EGG.get(), "Vampirlord-Spawn-Ei");
+            add(LegendsEffects.BLOODLUST.get(), "Blutrausch");
+            add(LegendsBlocks.GARLIC.get(), "Knoblauch");
+            bannerColors(this::add, "vampire", "Vampir", GERMAN_COLORS);
+            advancement(this::add, "vampire.root", "Zähne in der Dunkelheit", "Erhalte einen Vampirzahn oder Knoblauch");
+            advancement(this::add, "vampire.bloodlust", "Geschmack von Blut", "Erhalte ein Blutfläschchen");
+            advancement(this::add, "vampire.cloak", "Für die Nacht gekleidet", "Erhalte einen Vampirumhang");
+            advancement(this::add, "vampire.lord", "Endlich Sonnenaufgang", "Erschlage den Vampirlord");
+            advancement(this::add, "vampire.sanguine_blade", "Durstiger Stahl", "Erhalte die Blutklinge");
             advancement(this::add, "kraken.root", "Hüte dich vor den großen Tiefen", "Erhalte Abgrundtinte oder einen Abgrundlockruf");
             advancement(this::add, "kraken.severed", "Calamari", "Trenne einen Tentakel des Krakens ab");
             advancement(this::add, "kraken.slain", "Lasst den Kraken frei", "Erschlage einen Kraken");
@@ -351,6 +397,15 @@ public final class LegendsDataGen {
                 basicItem(item);
             }
             spawnEggItem(LegendsItems.KRAKEN_SPAWN_EGG.get());
+            for (var item : new net.minecraft.world.item.Item[]{LegendsItems.VAMPIRE_FANG.get(), LegendsItems.VIAL_OF_BLOOD.get(),
+                    LegendsItems.VAMPIRE_CLOAK.get(), LegendsItems.VAMPIRE_BANNER_PATTERN.get()}) {
+                basicItem(item);
+            }
+            handheldItem(LegendsItems.SANGUINE_BLADE.get());
+            withExistingParent("garlic", mcLoc("item/generated")).texture("layer0", modLoc("block/garlic"));
+            spawnEggItem(LegendsItems.CAVE_VAMPIRE_SPAWN_EGG.get());
+            spawnEggItem(LegendsItems.CASTLE_VAMPIRE_SPAWN_EGG.get());
+            spawnEggItem(LegendsItems.VAMPIRE_LORD_SPAWN_EGG.get());
             spawnEggItem(LegendsItems.WEREWOLF_SPAWN_EGG.get());
             spawnEggItem(LegendsItems.DREAD_QUEEN_SPAWN_EGG.get());
             spawnEggItem(LegendsItems.BLACK_FROST_SPAWN_EGG.get());

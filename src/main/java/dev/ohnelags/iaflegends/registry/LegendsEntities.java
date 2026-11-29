@@ -10,6 +10,9 @@ import dev.ohnelags.iaflegends.dread.entity.FrostOrb;
 import dev.ohnelags.iaflegends.dread.entity.GlacialOrb;
 import dev.ohnelags.iaflegends.dread.entity.IceShard;
 import dev.ohnelags.iaflegends.kraken.entity.Kraken;
+import dev.ohnelags.iaflegends.vampire.entity.CastleVampire;
+import dev.ohnelags.iaflegends.vampire.entity.CaveVampire;
+import dev.ohnelags.iaflegends.vampire.entity.VampireLord;
 import dev.ohnelags.iaflegends.unicorn.entity.Unicorn;
 import dev.ohnelags.iaflegends.werewolf.entity.Werewolf;
 import net.minecraft.core.registries.Registries;
@@ -65,6 +68,20 @@ public final class LegendsEntities {
                     .sized(3.6F, 3.6F).eyeHeight(2.0F).clientTrackingRange(16).fireImmune().updateInterval(2)
                     .build(IafLegends.id("kraken").toString()));
 
+    /** A bat-winged blood drinker of the caves; flies in swarms. */
+    public static final DeferredHolder<EntityType<?>, EntityType<CaveVampire>> CAVE_VAMPIRE = REGISTRY.register("cave_vampire",
+            () -> EntityType.Builder.of(CaveVampire::new, MobCategory.MONSTER)
+                    .sized(0.8F, 1.1F).eyeHeight(0.8F).clientTrackingRange(10)
+                    .build(IafLegends.id("cave_vampire").toString()));
+    public static final DeferredHolder<EntityType<?>, EntityType<CastleVampire>> CASTLE_VAMPIRE = REGISTRY.register("castle_vampire",
+            () -> EntityType.Builder.of(CastleVampire::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F).eyeHeight(1.7F).clientTrackingRange(10)
+                    .build(IafLegends.id("castle_vampire").toString()));
+    public static final DeferredHolder<EntityType<?>, EntityType<VampireLord>> VAMPIRE_LORD = REGISTRY.register("vampire_lord",
+            () -> EntityType.Builder.of(VampireLord::new, MobCategory.MONSTER)
+                    .sized(0.75F, 2.45F).eyeHeight(2.15F).clientTrackingRange(12)
+                    .build(IafLegends.id("vampire_lord").toString()));
+
     public static final DeferredHolder<EntityType<?>, EntityType<Unicorn>> UNICORN = REGISTRY.register("unicorn",
             () -> EntityType.Builder.of(Unicorn::new, MobCategory.CREATURE)
                     .sized(1.3964844F, 1.6F).eyeHeight(1.52F).clientTrackingRange(10)
@@ -73,6 +90,8 @@ public final class LegendsEntities {
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
         event.register(WEREWOLF.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Werewolf::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(CAVE_VAMPIRE.get(), SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                CaveVampire::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(UNICORN.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Unicorn::checkUnicornSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
@@ -80,6 +99,9 @@ public final class LegendsEntities {
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(UNICORN.get(), Unicorn.createAttributes().build());
         event.put(KRAKEN.get(), Kraken.createAttributes().build());
+        event.put(CAVE_VAMPIRE.get(), CaveVampire.createAttributes().build());
+        event.put(CASTLE_VAMPIRE.get(), CastleVampire.createAttributes().build());
+        event.put(VAMPIRE_LORD.get(), VampireLord.createAttributes().build());
         event.put(WEREWOLF.get(), Werewolf.createAttributes().build());
         event.put(DREAD_QUEEN.get(), DreadQueenEntity.bakeAttributes()
                 .add(Attributes.MAX_HEALTH, DreadQueen.DEFAULT_HEALTH)

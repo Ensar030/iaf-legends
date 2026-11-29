@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "F F",
+    "BBB",
+    "BBB"
+  ],
+  "key": {
+    "F": {
+      "item": "iaf_legends:vampire_fang"
+    },
+    "B": {
+      "item": "minecraft:black_wool"
+    }
+  },
+  "result": {
+    "id": "iaf_legends:vampire_cloak",
+    "count": 1
+  }
+}

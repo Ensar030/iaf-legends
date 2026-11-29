@@ -55,9 +55,25 @@ public final class LegendsArmor {
             16, SoundEvents.ARMOR_EQUIP_LEATHER, () -> Ingredient.of(LegendsItems.WEREWOLF_PELT.get()),
             List.of(new ArmorMaterial.Layer(IafLegends.id("moonhide"))), 1.5F, 0.05F));
 
+    /** The Vampire Cloak: a chestplate of black silk and a little bat leather. */
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> VAMPIRE = MATERIALS.register("vampire", () -> new ArmorMaterial(
+            Util.make(new EnumMap<>(ArmorItem.Type.class), m -> {
+                m.put(ArmorItem.Type.HELMET, 0);
+                m.put(ArmorItem.Type.CHESTPLATE, 6);
+                m.put(ArmorItem.Type.LEGGINGS, 0);
+                m.put(ArmorItem.Type.BOOTS, 0);
+                m.put(ArmorItem.Type.BODY, 7);
+            }),
+            20, SoundEvents.ARMOR_EQUIP_LEATHER, () -> Ingredient.of(LegendsItems.VAMPIRE_FANG.get()),
+            List.of(new ArmorMaterial.Layer(IafLegends.id("vampire"))), 1.0F, 0.0F));
+
     /** Dreadsteel: forged from ice dragonsteel and the blood of Black Frost. */
     public static final Tier DREADSTEEL = new SimpleTier(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 4000, 10.0F, 9.0F, 18,
             () -> Ingredient.of(LegendsItems.DREADSTEEL_INGOT.get()));
+
+    /** The Sanguine Blade: iron-fast, netherite-hard, and it drinks. */
+    public static final Tier SANGUINE = new SimpleTier(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 1800, 8.0F, 4.0F, 20,
+            () -> Ingredient.of(LegendsItems.VAMPIRE_FANG.get()));
 
     private LegendsArmor() {
     }

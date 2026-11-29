@@ -69,6 +69,16 @@ public final class LegendsBlocks {
                     .offsetType(BlockBehaviour.OffsetType.XZ)
                     .pushReaction(PushReaction.DESTROY)));
 
+    /** Garlic, grown wild in meadows and forests. A vampire will not hunt anyone who carries it. */
+    public static final DeferredBlock<FlowerBlock> GARLIC = REGISTRY.register("garlic",
+            () -> new FlowerBlock(MobEffects.WEAKNESS, 6.0F, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollission()
+                    .instabreak()
+                    .sound(SoundType.GRASS)
+                    .offsetType(BlockBehaviour.OffsetType.XZ)
+                    .pushReaction(PushReaction.DESTROY)));
+
     private LegendsBlocks() {
     }
 }

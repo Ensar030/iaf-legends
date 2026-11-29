@@ -619,12 +619,86 @@ def kraken_lair() -> Template:
     return t
 
 
+def vampire_castle() -> Template:
+    """A gothic keep of the Vampire Lord: curtain wall, four towers, a throne hall in the middle. Stands on land."""
+    t = Template(35, 30, 35)
+    B, D = (S + "deepslate_bricks", None), (S + "blackstone_bricks", None)
+    t.fill(0, 0, 0, 34, 1, 34, S + "deepslate_bricks")
+    t.hollow(2, 2, 2, 32, 9, 32, *B)
+    t.fill(3, 2, 3, 31, 2, 31, S + "polished_blackstone")
+    for x in range(2, 33, 2):
+        for z in (2, 32):
+            t.set(x, 10, z, S + "deepslate_brick_wall", {"up": "true", "waterlogged": "false"})
+    for z in range(2, 33, 2):
+        for x in (2, 32):
+            t.set(x, 10, z, S + "deepslate_brick_wall", {"up": "true", "waterlogged": "false"})
+    t.fill(15, 2, 32, 19, 5, 32, S + "air")  # gate
+    t.fill(15, 6, 32, 19, 6, 32, S + "dark_oak_planks")
+    # corner towers
+    for tx, tz in ((0, 0), (30, 0), (0, 30), (30, 30)):
+        t.hollow(tx, 2, tz, tx + 4, 17, tz + 4, *D)
+        for k in range(3):
+            t.fill(tx + k, 18 + k, tz + k, tx + 4 - k, 18 + k, tz + 4 - k, S + "dark_oak_planks")
+        t.set(tx + 2, 21, tz + 2, S + "dark_oak_fence")
+        # doorway to the courtyard
+        door_x = tx + 4 if tx == 0 else tx
+        t.fill(door_x, 2, tz + 2, door_x, 3, tz + 2, S + "air")
+        t.fill(tx + 1, 8, tz + 1, tx + 3, 8, tz + 3, S + "dark_oak_planks")
+        t.set(tx + 2, 2, tz + 2, S + "red_carpet")
+    # the keep
+    t.hollow(9, 2, 9, 25, 15, 25, *D)
+    t.fill(10, 2, 10, 24, 2, 24, S + "polished_blackstone")
+    t.fill(9, 16, 9, 25, 16, 25, S + "deepslate_tiles")
+    for x in range(9, 26, 2):
+        for z in (9, 25):
+            t.set(x, 17, z, S + "blackstone_wall", {"up": "true", "waterlogged": "false"})
+    for z in range(9, 26, 2):
+        for x in (9, 25):
+            t.set(x, 17, z, S + "blackstone_wall", {"up": "true", "waterlogged": "false"})
+    t.fill(16, 2, 25, 18, 5, 25, S + "air")  # keep door
+    t.hollow(15, 16, 15, 19, 25, 19, *D)
+    for k in range(3):
+        t.fill(15 + k, 26 + k, 15 + k, 19 - k, 26 + k, 19 - k, S + "dark_oak_planks")
+    t.set(17, 29, 17, S + "dark_oak_fence")
+    # windows of red glass
+    for y in (7, 8, 9):
+        for x in (12, 16, 18, 22):
+            t.set(x, y, 9, S + "red_stained_glass_pane", {"north": "false", "south": "false", "east": "false", "west": "false", "waterlogged": "false"})
+        for z in (12, 22):
+            t.set(9, y, z, S + "red_stained_glass_pane", {"north": "false", "south": "false", "east": "false", "west": "false", "waterlogged": "false"})
+            t.set(25, y, z, S + "red_stained_glass_pane", {"north": "false", "south": "false", "east": "false", "west": "false", "waterlogged": "false"})
+    # throne hall
+    t.fill(16, 2, 12, 18, 2, 24, S + "red_carpet")
+    t.fill(15, 2, 10, 19, 2, 11, S + "polished_blackstone")
+    t.fill(15, 3, 10, 19, 3, 11, S + "polished_blackstone_slab", {"type": "bottom", "waterlogged": "false"})
+    t.set(17, 4, 10, S + "blackstone_stairs", {"facing": "south", "half": "bottom", "shape": "straight", "waterlogged": "false"})
+    t.fill(17, 4, 9, 17, 8, 9, S + "polished_blackstone")
+    for x in (12, 22):
+        for z in (13, 17, 21):
+            t.fill(x, 2, z, x, 14, z, S + "dark_oak_log", {"axis": "y"})
+            t.set(x + (1 if x == 12 else -1), 4, z, S + "red_candle", {"candles": "3", "lit": "true", "waterlogged": "false"})
+    for x, z in ((14, 12), (20, 12), (14, 22), (20, 22)):
+        t.set(x, 14, z, S + "soul_lantern", {"hanging": "true", "waterlogged": "false"})
+    t.chest(11, 2, 11, "iaf_legends:chest/vampire_castle", "east")
+    t.chest(23, 2, 11, "iaf_legends:chest/vampire_castle", "west")
+    t.chest(1, 2, 2, "iaf_legends:chest/vampire_castle", "east")
+    t.chest(33, 2, 32, "iaf_legends:chest/vampire_castle", "west")
+    # the court
+    t.entity(17.5, 3.5, 11.5, "iaf_legends:vampire_lord", 0.0)
+    for x, z in ((13.5, 18.5), (21.5, 18.5), (17.5, 16.5), (17.5, 22.5)):
+        t.entity(x, 2.0, z, "iaf_legends:castle_vampire", 0.0)
+    for x, z in ((14.5, 15.5), (20.5, 15.5)):
+        t.entity(x, 9.0, z, "iaf_legends:cave_vampire", 0.0)
+    return t
+
+
 def main(resources: Path):
     out = resources / "data" / "iaf_legends" / "structure"
     citadel().save(out / "dread_citadel.nbt")
     lich_spire().save(out / "lich_spire.nbt")
     frozen_crypt().save(out / "frozen_crypt.nbt")
     kraken_lair().save(out / "kraken_lair.nbt")
+    vampire_castle().save(out / "vampire_castle.nbt")
 
 
 if __name__ == "__main__":

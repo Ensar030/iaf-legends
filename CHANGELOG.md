@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.0 – Vampire
+Laut Wiki gibt es zwei Arten: eine in Höhlen und eine in Schlössern.
+- **Höhlenvampir:** fliegt in kleinen Schwärmen (2–3) durch dunkle Höhlen, Fledermausflügel, jeder Biss heilt ihn. Spawnt im ganzen Overworld unter der Oberfläche (unter Y 40, ohne Himmelssicht, im Dunkeln).
+- **Schlossvampir:** ein Edelmann zu Fuß. **Blinzelt** hinter sein Opfer, **bezaubert** (zieht das Opfer mit einem Blick zu sich) und heilt sich mit jedem Biss.
+- **Vampirlord (Mini-Boss, 300 HP):** saugt allen im Umkreis von 9 Blöcken Blut ab (Schaden für sie, Heilung für ihn), ruft Schwärme von Höhlenvampiren (höchstens 6) und blinzelt durch die Halle. Unter der Hälfte seiner Gesundheit alles doppelt so schnell. Ihn verbrennt die Sonne nicht.
+- **Sonne und Silber:** Höhlen- und Schlossvampire brennen bei Tag unter freiem Himmel (abschaltbar), Silberwaffen richten das 1,5-Fache an (`silverFactor`). **Knoblauch** im Inventar oder der **Vampirumhang** am Körper: Vampire jagen den Träger nicht, außer er greift sie zuerst an.
+- **Items:** Vampirzahn, Blutfläschchen (Trinken: Blutrausch, Stärke und 20 % des verursachten Schadens heilen dich, danach Hunger), Knoblauch (wächst wild in Ebenen, Wald und Wiesen), **Vampirumhang** (Brustplatte, schützt und lässt in der Luft beim Schleichen langsam gleiten), **Blutklinge** (Lord-Drop, jeder Treffer heilt 1 Herz), Bannervorlage (Papier + Zahn), drei Spawn-Eier. Drops: Lord 40 % Klinge, 40 % Umhang. 5 Erfolge (DE/EN).
+- **Vampirschloss:** gotische Burg mit Ringmauer, vier Türmen und einem Thronsaal; der Lord wartet auf dem Thron, dazu 4 Schlossvampire, 2 Höhlenvampire und 4 Truhen. Erscheint in Dunklen Wäldern und Windgepeitschten Bergen, frühestens alle 320 Blöcke.
+- **Modelle:** GeckoLib-Modelle für Höhlenvampir (Fledermausflügel) und Schlossvampir (Umhang), der Lord ist größer, blutrot und mit goldenen Augen. Aussehen **nicht im Spiel geprüft**.
+- Neue Config-Sektion `vampire` (Lord-HP, Lebensraub, Sonnenbrand, Silberfaktor).
+- Tests: 75 Gametests (10 neu, dreimal grün), der Smoke-Test erzeugt auf einem echten Server ein Schloss mit Hof, Kiste und festem Boden.
+
 ## 0.5.1 – Der Kraken greift Sable-Schiffe an
 - **Sable ist optional** (`[2.0,3.0)`): ohne Sable ändert sich nichts. Mit Sable erkennt der Kraken **Schiffe mit einem Spieler an Bord**: Ein solches Schiff in Wake-Reichweite weckt ihn, und seine Tentakel (bis zu 2 pro Schiff) packen die Hülle.
 - Gepackte Schiffe werden mit einem Impuls **nach unten gezogen** (`shipPull`, Standard 0,6 Blöcke/s pro Tick und Tentakel) und alle 1 Sekunde wird **ein Block aus der Hülle gerissen**. Der Kraken lässt los, wenn niemand mehr an Bord ist oder das Schiff außer Reichweite gerät. Unbesetzte Schiffe lässt er in Ruhe.
