@@ -74,6 +74,7 @@ public class VampireLord extends CastleVampire {
         }
         this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
         LivingEntity target = this.getTarget();
+        this.bossEvent.setVisible(target != null && target.isAlive());
         if (this.drainCooldown > 0) {
             this.drainCooldown--;
         }

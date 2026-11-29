@@ -73,7 +73,7 @@ public final class DreadEvents {
     public static void onChangeTarget(LivingChangeTargetEvent event) {
         if (event.getEntity() instanceof IDreadMob && !(event.getEntity() instanceof DreadQueen) && !(event.getEntity() instanceof BlackFrost)
                 && event.getNewAboutToBeSetTarget() instanceof LivingEntity target && wearsCrown(target)
-                && target.getLastHurtByMob() != event.getEntity()) {
+                && event.getEntity().getLastHurtByMob() != target) {
             event.setCanceled(true);
         }
     }

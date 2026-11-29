@@ -44,7 +44,7 @@ public final class VampireEvents {
     @SubscribeEvent
     public static void onChangeTarget(LivingChangeTargetEvent event) {
         if (isVampire(event.getEntity()) && event.getNewAboutToBeSetTarget() instanceof LivingEntity target
-                && VampireLogic.isProtected(target) && target.getLastHurtByMob() != event.getEntity()) {
+                && VampireLogic.isProtected(target) && event.getEntity().getLastHurtByMob() != target) {
             event.setCanceled(true);
         }
     }

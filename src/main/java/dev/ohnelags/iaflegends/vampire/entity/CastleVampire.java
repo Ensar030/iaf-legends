@@ -69,6 +69,10 @@ public class CastleVampire extends Monster implements GeoEntity {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(1, new FloatGoal(this));
+        if (this.burnsInSun()) {
+            this.goalSelector.addGoal(2, new net.minecraft.world.entity.ai.goal.RestrictSunGoal(this));
+            this.goalSelector.addGoal(2, new net.minecraft.world.entity.ai.goal.FleeSunGoal(this, 1.2));
+        }
         this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2, true));
         this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.8));
         this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0F));

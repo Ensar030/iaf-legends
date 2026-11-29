@@ -81,7 +81,8 @@ public final class VampireGameTests {
         LivingChangeTargetEvent allowed = new LivingChangeTargetEvent(vampire, plain, LivingChangeTargetEvent.LivingTargetType.MOB_TARGET);
         VampireEvents.onChangeTarget(allowed);
         helper.assertTrue(!allowed.isCanceled(), "but it does turn on everyone else");
-        garlic.setLastHurtByMob(vampire);
+        vampire.hurt(helper.getLevel().damageSources().playerAttack(garlic), 1.0F);
+        helper.assertTrue(vampire.getLastHurtByMob() == garlic, "the garlic carrier hit the vampire");
         LivingChangeTargetEvent revenge = new LivingChangeTargetEvent(vampire, garlic, LivingChangeTargetEvent.LivingTargetType.MOB_TARGET);
         VampireEvents.onChangeTarget(revenge);
         helper.assertTrue(!revenge.isCanceled(), "unless the carrier attacked it first");
