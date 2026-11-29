@@ -169,6 +169,11 @@ public final class AeonItemGameTests {
         helper.assertTrue(dragon.getDragonStage() == 1, "a baby");
         helper.assertTrue(AeonEvents.hatchNear(level, egg) == 0, "no second egg");
         dragon.discard();
+        BlockPos orphan = egg.offset(10, 0, 0);
+        level.setBlockAndUpdate(orphan, LegendsBlocks.AEON_EGG.get().defaultBlockState());
+        AeonTamed wild = AeonEggBlock.hatch(level, orphan);
+        helper.assertTrue(wild != null && !wild.isTame() && wild.getOwnerUUID() == null, "an egg nobody set down hatches a wild dragon, never an ownerless pet");
+        wild.discard();
         helper.succeed();
     }
 

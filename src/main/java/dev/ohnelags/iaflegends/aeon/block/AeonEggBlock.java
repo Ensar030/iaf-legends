@@ -67,6 +67,10 @@ public class AeonEggBlock extends BaseEntityBlock {
     /** The egg cracks: a baby Aeon Dragon belonging to the egg's owner (or to nobody, if the egg came from the portal). */
     public static @Nullable AeonTamed hatch(ServerLevel level, BlockPos pos) {
         UUID owner = level.getBlockEntity(pos) instanceof Entity egg ? egg.owner() : null;
+        if (owner == null) {
+            Player nearest = level.getNearestPlayer(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 48.0, false);
+            owner = nearest != null ? nearest.getUUID() : null; // an egg from the portal belongs to whoever is there when it cracks
+        }
         AeonTamed dragon = LegendsEntities.AEON_TAMED.get().create(level);
         if (dragon == null) {
             return null;

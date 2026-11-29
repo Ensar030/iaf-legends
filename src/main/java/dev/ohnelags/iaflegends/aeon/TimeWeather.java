@@ -47,6 +47,7 @@ public final class TimeWeather {
         }
         ServerLevel level = player.serverLevel();
         if (level.dimensionType().hasFixedTime()) {
+            player.displayClientMessage(Component.translatable("message.iaf_legends.eternity.no_sky"), true);
             return Result.NO_SKY;
         }
         int delta = timeDelta(level.getDayTime(), Math.floorMod(targetTime, DAY));

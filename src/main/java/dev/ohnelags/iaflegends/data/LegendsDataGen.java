@@ -111,6 +111,7 @@ public final class LegendsDataGen {
             add(LegendsBlocks.AEON_EGG.get(), "Aeon Egg");
             add("message.iaf_legends.eternity.no_xp", "You need %s experience levels");
             add("message.iaf_legends.eternity.rewind", "Time turns back...");
+            add("message.iaf_legends.eternity.no_sky", "There is no time of day here");
             add("message.iaf_legends.leap.camera", "Dimension leap: press the key again where the dragon should appear");
             add("message.iaf_legends.leap.cooldown", "The dragon needs %s more seconds to leap again");
             add("message.iaf_legends.leap.no_room", "There is no room for the dragon there");
@@ -340,6 +341,7 @@ public final class LegendsDataGen {
             add(LegendsBlocks.AEON_EGG.get(), "Äon-Ei");
             add("message.iaf_legends.eternity.no_xp", "Du brauchst %s Erfahrungslevel");
             add("message.iaf_legends.eternity.rewind", "Die Zeit dreht sich zurück...");
+            add("message.iaf_legends.eternity.no_sky", "Hier gibt es keine Tageszeit");
             add("message.iaf_legends.leap.camera", "Dimensionssprung: Drücke die Taste erneut, wo der Drache erscheinen soll");
             add("message.iaf_legends.leap.cooldown", "Der Drache braucht noch %s Sekunden bis zum nächsten Sprung");
             add("message.iaf_legends.leap.no_room", "Dort ist kein Platz für den Drachen");

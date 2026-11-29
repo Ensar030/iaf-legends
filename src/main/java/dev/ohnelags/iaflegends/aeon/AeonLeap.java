@@ -34,12 +34,16 @@ public final class AeonLeap {
     public static final String FROZEN_KEY = "iaf_legends_leap_frozen";
     private static final float CAMERA_SPEED = 0.35F;
 
-    private record Session(UUID dragon, Vec3 dragonPos, Vec3 playerPos, long started, float flyingSpeed) {
+    private record Session(UUID dragon, Vec3 dragonPos, Vec3 playerPos, long started, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension) {
     }
 
     private static final Map<UUID, Session> SESSIONS = new HashMap<>();
 
     private AeonLeap() {
+    }
+
+    public static void clearAll() {
+        SESSIONS.clear();
     }
 
     public static boolean hasSession(ServerPlayer player) {
@@ -85,13 +89,12 @@ public final class AeonLeap {
             player.startRiding(dragon, true);
             return false;
         }
-        SESSIONS.put(player.getUUID(), new Session(dragon.getUUID(), dragon.position(), player.position(), now, player.getAbilities().getFlyingSpeed()));
+        SESSIONS.put(player.getUUID(), new Session(dragon.getUUID(), dragon.position(), player.position(), now, level.dimension()));
         dragon.setNoAi(true);
         dragon.setNoGravity(true);
         dragon.getPersistentData().putBoolean(FROZEN_KEY, true);
         player.getAbilities().flying = true;
-        player.getAbilities().setFlyingSpeed(CAMERA_SPEED);
-        player.onUpdateAbilities();
+        ModeGuard.setCameraSpeed(player, CAMERA_SPEED);
         level.playSound(null, player.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.5F, 0.6F);
         player.displayClientMessage(Component.translatable("message.iaf_legends.leap.camera"), true);
         return true;
@@ -118,8 +121,6 @@ public final class AeonLeap {
         SESSIONS.remove(player.getUUID());
         unfreeze(dragon);
         ModeGuard.leave(player);
-        player.getAbilities().setFlyingSpeed(session.flyingSpeed());
-        player.onUpdateAbilities();
         dragon.teleportTo(spot.x, spot.y, spot.z);
         move(player, new Vec3(spot.x, spot.y + dragon.getBbHeight(), spot.z));
         player.startRiding(dragon, true);
@@ -141,8 +142,10 @@ public final class AeonLeap {
     private static void restore(ServerPlayer player, Session session, @Nullable AeonTamed dragon, boolean penalty) {
         SESSIONS.remove(player.getUUID());
         ModeGuard.leave(player);
-        player.getAbilities().setFlyingSpeed(session.flyingSpeed());
-        player.onUpdateAbilities();
+        ServerLevel home = player.getServer().getLevel(session.dimension());
+        if (home != null && player.serverLevel() != home) {
+            player.teleportTo(home, session.playerPos().x, session.playerPos().y, session.playerPos().z, player.getYRot(), player.getXRot());
+        }
         if (dragon != null) {
             unfreeze(dragon);
             move(player, new Vec3(session.dragonPos().x, session.dragonPos().y + dragon.getBbHeight(), session.dragonPos().z));
@@ -169,7 +172,8 @@ public final class AeonLeap {
     }
 
     private static @Nullable AeonTamed dragon(ServerLevel level, Session session) {
-        return level.getEntity(session.dragon()) instanceof AeonTamed d && d.isAlive() ? d : null;
+        ServerLevel home = level.getServer().getLevel(session.dimension());
+        return home != null && home.getEntity(session.dragon()) instanceof AeonTamed d && d.isAlive() ? d : null;
     }
 
     /** A spot at or above {@code target} where the dragon's body fits: up to 64 blocks higher. */
@@ -194,7 +198,9 @@ public final class AeonLeap {
             return;
         }
         AeonTamed dragon = dragon(player.serverLevel(), session);
-        if (dragon == null || player.serverLevel().getGameTime() - session.started() > LegendsConfig.AEON_LEAP_MAX_TICKS.get()) {
+        // the spectator menu can jump to a player in another dimension: that ends the leap, back where it began
+        if (dragon == null || player.serverLevel().dimension() != session.dimension()
+                || player.serverLevel().getGameTime() - session.started() > LegendsConfig.AEON_LEAP_MAX_TICKS.get()) {
             cancel(player);
         } else {
             dragon.setDeltaMovement(Vec3.ZERO);
@@ -213,8 +219,8 @@ public final class AeonLeap {
 
     @SubscribeEvent
     public static void onDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) {
-            SESSIONS.remove(player.getUUID());
+        if (event.getEntity() instanceof ServerPlayer player && SESSIONS.containsKey(player.getUUID())) {
+            cancel(player);
         }
     }
 }

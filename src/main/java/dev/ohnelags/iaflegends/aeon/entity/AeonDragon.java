@@ -60,7 +60,9 @@ public class AeonDragon extends Mob implements GeoEntity {
     public static final int LASER_FIRE_TICKS = 40;
     public static final double LASER_WIDTH = 2.5;
     public static final double LASER_RANGE = 130.0;
-    public static final float LASER_TURN = 2.2F;
+    public static final float LASER_TURN = 1.4F;
+    /** The beam aims at where the target was this many ticks ago: whoever keeps moving is not hit. */
+    public static final int LASER_LAG = 14;
     public static final int BLINK_COOLDOWN = 80;
 
     private static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(AeonDragon.class, EntityDataSerializers.INT);
@@ -84,6 +86,7 @@ public class AeonDragon extends Mob implements GeoEntity {
     private int blinkCooldown = 40;
     private int singularityCooldown;
     private Vec3 aim = new Vec3(0.0, -0.3, 1.0).normalize();
+    private final java.util.ArrayDeque<Vec3> trail = new java.util.ArrayDeque<>();
     private @Nullable Singularity singularity;
     private @Nullable java.util.function.Supplier<List<ServerPlayer>> playerSource;
 
@@ -220,6 +223,7 @@ public class AeonDragon extends Mob implements GeoEntity {
         if (!this.level().isClientSide && !this.isNoAi()) {
             this.serverTick();
         }
+        this.setDeltaMovement(Vec3.ZERO); // it flies by setting its position
         super.aiStep();
         this.yBodyRot = this.getYRot();
         this.yHeadRot = this.getYRot();
@@ -228,6 +232,10 @@ public class AeonDragon extends Mob implements GeoEntity {
 
     private void serverTick() {
         ServerLevel level = (ServerLevel) this.level();
+        if (!LegendsConfig.get(LegendsConfig.AEON_ENABLED)) {
+            this.discard();
+            return;
+        }
         EnderDragon shadow = this.shadow();
         if (shadow == null) {
             if (++this.shadowMissing > 200) {
@@ -236,6 +244,11 @@ public class AeonDragon extends Mob implements GeoEntity {
             return;
         }
         this.shadowMissing = 0;
+        if (shadow.getPersistentData().hasUUID(dev.ohnelags.iaflegends.aeon.AeonBinding.AEON_KEY)
+                && !shadow.getPersistentData().getUUID(dev.ohnelags.iaflegends.aeon.AeonBinding.AEON_KEY).equals(this.getUUID())) {
+            this.discard(); // the shadow belongs to another Aeon Dragon: this one is a duplicate
+            return;
+        }
         boolean dying = shadow.getPhaseManager().getCurrentPhase().getPhase() == EnderDragonPhase.DYING || shadow.getHealth() <= 0.0F;
         if (dying) {
             this.setState(State.DYING);
@@ -349,7 +362,7 @@ public class AeonDragon extends Mob implements GeoEntity {
 
     /** Jumps to {@code goal} in a flash of violet. */
     public void blink(Vec3 goal) {
-        this.blinkCooldown = BLINK_COOLDOWN;
+        this.blinkCooldown = this.shadowCrystals() ? BLINK_COOLDOWN : BLINK_COOLDOWN / 2;
         if (this.level() instanceof ServerLevel level) {
             Vec3 body = this.bodyCentre();
             level.sendParticles(ParticleTypes.REVERSE_PORTAL, body.x, body.y, body.z, 200, 10.0, 4.0, 10.0, 0.4);
@@ -369,6 +382,7 @@ public class AeonDragon extends Mob implements GeoEntity {
         this.setState(State.LASER_CHARGE);
         this.laserTicks = 0;
         this.aim = target.getEyePosition().subtract(this.mouth()).normalize();
+        this.trail.clear();
         this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 12.0F, 0.4F);
     }
 
@@ -378,7 +392,10 @@ public class AeonDragon extends Mob implements GeoEntity {
         this.setPos(this.position().add(this.velocity));
         Vec3 mouth = this.mouth();
         if (target != null) {
-            Vec3 wanted = target.position().add(0.0, target.getBbHeight() / 2.0, 0.0).subtract(mouth).normalize();
+            Vec3 now = target.position().add(0.0, target.getBbHeight() / 2.0, 0.0);
+            this.trail.addLast(now);
+            Vec3 seen = this.trail.size() > LASER_LAG ? this.trail.removeFirst() : this.trail.peekFirst();
+            Vec3 wanted = (this.state() == State.LASER_CHARGE ? now : seen).subtract(mouth).normalize();
             this.aim = this.state() == State.LASER_CHARGE ? wanted : turnVector(this.aim, wanted, LASER_TURN);
             this.turnTowards(AeonBrain.yawTowards(this.position(), target.position()), 4.0F);
         }
@@ -427,7 +444,7 @@ public class AeonDragon extends Mob implements GeoEntity {
         HitResult hit = level.clip(new ClipContext(mouth, far, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
         Vec3 end = hit.getType() == HitResult.Type.MISS ? far : hit.getLocation();
         if (this.laserTicks % 5 == 0) {
-            DamageSource source = this.damageSources().indirectMagic(this, this);
+            DamageSource source = this.damageSources().mobAttack(this); // armour counts
             AABB box = new AABB(mouth, end).inflate(LASER_WIDTH);
             for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, box, e -> e.isAlive() && e != this && !(e instanceof EnderDragon)
                     && !(e instanceof Player p && (p.isSpectator() || p.getAbilities().invulnerable)))) {
@@ -450,6 +467,11 @@ public class AeonDragon extends Mob implements GeoEntity {
         return p.distanceTo(a.add(ab.scale(t)));
     }
 
+    /** The beam burns everything the vanilla dragon spares except what holds the End together: end stone is the one exception. */
+    public static boolean burns(BlockState state) {
+        return !state.isAir() && (!state.is(BlockTags.DRAGON_IMMUNE) || state.is(net.minecraft.world.level.block.Blocks.END_STONE));
+    }
+
     /** Burns a crater into the ground where the beam lands. */
     private void burn(ServerLevel level, Vec3 at) {
         BlockPos centre = BlockPos.containing(at);
@@ -459,7 +481,7 @@ public class AeonDragon extends Mob implements GeoEntity {
                 continue;
             }
             BlockState state = level.getBlockState(pos);
-            if (!state.isAir() && !state.is(BlockTags.DRAGON_IMMUNE) && state.getDestroySpeed(level, pos) >= 0.0F) {
+            if (burns(state) && state.getDestroySpeed(level, pos) >= 0.0F) {
                 level.removeBlock(pos, false);
                 removed++;
             }
@@ -528,7 +550,7 @@ public class AeonDragon extends Mob implements GeoEntity {
             this.setState(State.IDLE);
             int min = LegendsConfig.AEON_SINGULARITY_MIN.get();
             int max = Math.max(min, LegendsConfig.AEON_SINGULARITY_MAX.get());
-            this.singularityCooldown = min + this.random.nextInt(max - min + 1);
+            this.singularityCooldown = (min + this.random.nextInt(max - min + 1)) * (this.shadowCrystals() ? 10 : 6) / 10;
         }
     }
 
@@ -565,6 +587,19 @@ public class AeonDragon extends Mob implements GeoEntity {
         }
         EnderDragon shadow = this.shadow();
         return shadow != null && !this.level().isClientSide && shadow.hurt(shadow.head, source, amount);
+    }
+
+    /** The shadow's wings knock back everything near them, this dragon included: it moves only where it wants to. */
+    @Override
+    public void push(double x, double y, double z) {
+    }
+
+    @Override
+    public void push(@NotNull net.minecraft.world.entity.Entity entity) {
+    }
+
+    @Override
+    public void knockback(double strength, double x, double z) {
     }
 
     @Override

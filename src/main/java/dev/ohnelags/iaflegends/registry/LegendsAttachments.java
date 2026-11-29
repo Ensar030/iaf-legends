@@ -27,6 +27,10 @@ public final class LegendsAttachments {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> SAVED_MODE =
             REGISTRY.register("saved_mode", () -> AttachmentType.builder(() -> -1).serialize(com.mojang.serialization.Codec.INT).build());
 
+    /** The flying speed a player had before a free camera sped it up (-1: none). Saved with the game mode. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Float>> SAVED_FLY_SPEED =
+            REGISTRY.register("saved_fly_speed", () -> AttachmentType.builder(() -> -1.0F).serialize(com.mojang.serialization.Codec.FLOAT).build());
+
     private LegendsAttachments() {
     }
 }

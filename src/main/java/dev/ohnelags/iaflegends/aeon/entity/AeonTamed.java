@@ -80,8 +80,8 @@ public class AeonTamed extends IceDragonEntity {
     /** Called when the egg cracks: a baby, tamed, and owned by whoever set the egg down. */
     public void hatched(@Nullable UUID owner) {
         this.setAgeInDays(0);
-        this.setTame(true, true);
         if (owner != null) {
+            this.setTame(true, true);
             this.setOwnerUUID(owner);
         }
         this.refreshDirtyAttributes();

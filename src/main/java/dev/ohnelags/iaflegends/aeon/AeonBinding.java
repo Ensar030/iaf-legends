@@ -39,6 +39,15 @@ public final class AeonBinding {
     private AeonBinding() {
     }
 
+    /** Forget what waits for a tick: the server stops, or another world loads. */
+    @SubscribeEvent
+    public static void onServerStopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
+        PENDING.clear();
+        TimeRewind.clearAll();
+        AeonLeap.clearAll();
+        ModeGuard.clearAll();
+    }
+
     public static boolean isBound(EnderDragon shadow) {
         return shadow.getPersistentData().hasUUID(AEON_KEY);
     }
@@ -52,7 +61,11 @@ public final class AeonBinding {
 
     /** One tick of the binding. Public so that tests can drive it by hand. */
     public static void tick(ServerLevel level, EnderDragon shadow) {
-        if (!LegendsConfig.get(LegendsConfig.AEON_ENABLED) || shadow.getDragonFight() == null) {
+        if (shadow.getDragonFight() == null) {
+            return;
+        }
+        if (!LegendsConfig.get(LegendsConfig.AEON_ENABLED)) {
+            release(shadow);
             return;
         }
         prepare(shadow);
@@ -72,6 +85,20 @@ public final class AeonBinding {
         var fight = shadow.getDragonFight();
         if (fight != null && fight.getCrystalsAlive() > 0 && shadow.tickCount % 20 == 0 && shadow.getHealth() < shadow.getMaxHealth()) {
             shadow.heal((float) LegendsConfig.get(LegendsConfig.AEON_CRYSTAL_HEAL));
+        }
+    }
+
+    /** The Aeon content was switched off: a dragon that was made a shadow shows and sounds again. */
+    private static void release(EnderDragon shadow) {
+        CompoundTag data = shadow.getPersistentData();
+        if (data.getBoolean(INIT_KEY)) {
+            data.remove(INIT_KEY);
+            data.remove(AEON_KEY);
+            shadow.setInvisible(false);
+            shadow.setSilent(false);
+            shadow.setCustomName(null);
+            shadow.getAttribute(Attributes.MAX_HEALTH).setBaseValue(200.0);
+            shadow.setHealth(Math.min(shadow.getHealth(), 200.0F));
         }
     }
 

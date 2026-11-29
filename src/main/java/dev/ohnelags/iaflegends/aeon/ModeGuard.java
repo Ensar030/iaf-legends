@@ -25,6 +25,19 @@ public final class ModeGuard {
     private ModeGuard() {
     }
 
+    public static void clearAll() {
+        ACTIVE.clear();
+    }
+
+    /** Lets the spectator fly this fast until {@link #leave} (the old speed comes back with the old mode). */
+    public static void setCameraSpeed(ServerPlayer player, float speed) {
+        if (player.getData(LegendsAttachments.SAVED_FLY_SPEED) < 0.0F) {
+            player.setData(LegendsAttachments.SAVED_FLY_SPEED, player.getAbilities().getFlyingSpeed());
+        }
+        player.getAbilities().setFlyingSpeed(speed);
+        player.onUpdateAbilities();
+    }
+
     public static boolean isActive(ServerPlayer player) {
         return ACTIVE.contains(player.getUUID());
     }
@@ -48,6 +61,12 @@ public final class ModeGuard {
             player.setData(LegendsAttachments.SAVED_MODE, NONE);
             player.setGameMode(GameType.byId(saved));
             player.fallDistance = 0.0F;
+        }
+        float speed = player.getData(LegendsAttachments.SAVED_FLY_SPEED);
+        if (speed >= 0.0F) {
+            player.setData(LegendsAttachments.SAVED_FLY_SPEED, -1.0F);
+            player.getAbilities().setFlyingSpeed(speed);
+            player.onUpdateAbilities();
         }
     }
 

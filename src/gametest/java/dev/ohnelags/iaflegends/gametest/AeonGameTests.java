@@ -162,12 +162,20 @@ public final class AeonGameTests {
     }
 
     // --- the binding in the real End ---
+    // Tests run side by side, so every End test gets a stretch of the End of its own: 64 blocks east of the one before.
 
-    private static EnderDragon shadow(ServerLevel end) {
+    private static final java.util.concurrent.atomic.AtomicInteger SLOTS = new java.util.concurrent.atomic.AtomicInteger();
+
+    /** A test in the End. {@code origin} is the middle of the stretch of the End that belongs to it. */
+    private interface EndTest {
+        void run(ServerLevel end, AeonDragon aeon, Vec3 origin);
+    }
+
+    private static EnderDragon shadow(ServerLevel end, Vec3 origin) {
         EnderDragon dragon = EntityType.ENDER_DRAGON.create(end);
         dragon.setDragonFight(end.getDragonFight());
-        dragon.setFightOrigin(BlockPos.ZERO);
-        dragon.moveTo(0.0, 128.0, 0.0, 0.0F, 0.0F);
+        dragon.setFightOrigin(BlockPos.containing(origin));
+        dragon.moveTo(origin.x, 128.0, origin.z, 0.0F, 0.0F);
         end.addFreshEntity(dragon);
         return dragon;
     }
@@ -182,15 +190,55 @@ public final class AeonGameTests {
         }
     }
 
-    @GameTest(template = "arena", timeoutTicks = 200)
+    private static Vec3 stretch() {
+        return new Vec3(8.0 + SLOTS.getAndIncrement() * 64.0, 64.0, 8.0);
+    }
+
+    private static void forceAround(ServerLevel end, Vec3 origin, boolean force) {
+        int cx = (int) Math.floor(origin.x) >> 4;
+        for (int dx = 0; dx <= 1; dx++) {
+            for (int dz = -4; dz <= 7; dz++) {
+                end.setChunkForced(cx + dx, dz, force);
+            }
+        }
+    }
+
+    /** A bound shadow and Aeon Dragon in the End, hanging at {@code at} (relative to the stretch). Runs once the chunks have loaded. */
+    private static void inTheEnd(GameTestHelper helper, Vec3 at, EndTest test) {
+        ServerLevel end = helper.getLevel().getServer().getLevel(Level.END);
+        Vec3 origin = stretch();
+        forceAround(end, origin, true);
+        EnderDragon shadow = shadow(end, origin);
+        helper.runAfterDelay(160, () -> {
+            try {
+                shadow.tickCount = 40;
+                AeonBinding.tick(end, shadow);
+                AeonDragon aeon = (AeonDragon) end.getEntity(shadow.getPersistentData().getUUID(AeonBinding.AEON_KEY));
+                helper.assertTrue(aeon != null, "bound");
+                aeon.setPos(origin.add(at.x, at.y - 64.0, at.z));
+                aeon.setCooldowns(100000, 100000, 100000);
+                test.run(end, aeon, new Vec3(origin.x, 0.0, origin.z));
+                helper.succeed();
+            } finally {
+                forceAround(end, origin, false);
+                shadow.discard();
+                if (shadow.getPersistentData().hasUUID(AeonBinding.AEON_KEY) && end.getEntity(shadow.getPersistentData().getUUID(AeonBinding.AEON_KEY)) != null) {
+                    end.getEntity(shadow.getPersistentData().getUUID(AeonBinding.AEON_KEY)).discard();
+                }
+            }
+        });
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 400)
     public static void theAeonDragonTakesOverTheFightOfTheEnderDragon(GameTestHelper helper) {
         ServerLevel end = helper.getLevel().getServer().getLevel(Level.END);
         helper.assertTrue(end != null && end.getDragonFight() != null, "the End has a dragon fight");
-        end.setChunkForced(0, 0, true);
-        EnderDragon shadow = shadow(end);
-        helper.runAfterDelay(80, () -> {
+        Vec3 origin = stretch();
+        forceAround(end, origin, true);
+        EnderDragon shadow = shadow(end, origin);
+        helper.runAfterDelay(160, () -> {
             try {
-                helper.assertTrue(end.hasChunk(0, 0), "the chunk of the fight is loaded");
+                helper.assertTrue(end.hasChunk((int) Math.floor(origin.x) >> 4, 0), "the chunk of the fight is loaded");
                 shadow.tickCount = 40;
                 AeonBinding.tick(end, shadow);
                 helper.assertTrue(AeonBinding.isBound(shadow), "the shadow is bound to an Aeon Dragon");
@@ -220,48 +268,23 @@ public final class AeonGameTests {
                 helper.assertTrue(aeon.isRemoved(), "when the fight's dragon is killed, the Aeon Dragon is gone");
                 helper.succeed();
             } finally {
-                end.setChunkForced(0, 0, false);
+                forceAround(end, origin, false);
                 shadow.discard();
             }
         });
     }
 
-    /** A bound shadow and Aeon Dragon in the End, hanging at {@code at}. Runs the test after the chunk has loaded. */
-    private static void inTheEnd(GameTestHelper helper, Vec3 at, java.util.function.BiConsumer<ServerLevel, AeonDragon> test) {
-        ServerLevel end = helper.getLevel().getServer().getLevel(Level.END);
-        end.setChunkForced(0, 0, true);
-        EnderDragon shadow = shadow(end);
-        helper.runAfterDelay(80, () -> {
-            try {
-                shadow.tickCount = 40;
-                AeonBinding.tick(end, shadow);
-                AeonDragon aeon = (AeonDragon) end.getEntity(shadow.getPersistentData().getUUID(AeonBinding.AEON_KEY));
-                helper.assertTrue(aeon != null, "bound");
-                aeon.setPos(at);
-                aeon.setCooldowns(100000, 100000, 100000);
-                test.accept(end, aeon);
-                helper.succeed();
-            } finally {
-                end.setChunkForced(0, 0, false);
-                shadow.discard();
-                if (shadow.getPersistentData().hasUUID(AeonBinding.AEON_KEY) && end.getEntity(shadow.getPersistentData().getUUID(AeonBinding.AEON_KEY)) != null) {
-                    end.getEntity(shadow.getPersistentData().getUUID(AeonBinding.AEON_KEY)).discard();
-                }
-            }
-        });
-    }
-
-    @GameTest(template = "arena", timeoutTicks = 200)
+    @GameTest(template = "arena", timeoutTicks = 400)
     public static void theLaserChargesFiresAndHurtsWhatStandsInIt(GameTestHelper helper) {
-        inTheEnd(helper, new Vec3(0, 100, 0), (end, aeon) -> {
+        inTheEnd(helper, new Vec3(0, 100, 0), (end, aeon, origin) -> {
             net.minecraft.world.entity.monster.Zombie zombie = new net.minecraft.world.entity.monster.Zombie(end);
-            zombie.moveTo(0.0, 100.0, 60.0);
+            zombie.moveTo(origin.x, 100.0, origin.z + 60.0);
             zombie.setNoAi(true);
             zombie.setNoGravity(true);
             end.addFreshEntity(zombie);
             ServerPlayer player = FakePlayerFactory.get(end, new GameProfile(UUID.randomUUID(), "laser_target"));
             player.setGameMode(GameType.SURVIVAL);
-            player.moveTo(0.0, 100.0, 60.0);
+            player.moveTo(origin.x, 100.0, origin.z + 60.0);
             aeon.overridePlayers(() -> List.of(player));
             aeon.setYRot(0.0F);
             aeon.startLaser(zombie);
@@ -269,46 +292,50 @@ public final class AeonGameTests {
             float health = zombie.getHealth();
             boolean fired = false;
             for (int t = 0; t < AeonDragon.LASER_CHARGE_TICKS + AeonDragon.LASER_FIRE_TICKS + 5; t++) {
+                aeon.tickCount++;
                 aeon.tick();
                 fired |= aeon.state() == AeonDragon.State.LASER_FIRE;
             }
             helper.assertTrue(fired, "then fires");
-            helper.assertTrue(zombie.getHealth() < health, "and the beam hurts what lies in it: " + zombie.getHealth());
+            helper.assertTrue(zombie.getHealth() < health, "and the beam hurts what lies in it: " + zombie.getHealth() + " state=" + aeon.state() + " aeon=" + aeon.position() + " mouth=" + aeon.mouth() + " beamEnd=" + aeon.beamEnd() + " zombie=" + zombie.position() + " zombieInLevel=" + (end.getEntity(zombie.getUUID()) != null) + " shadow=" + aeon.shadow());
             helper.assertTrue(aeon.state() == AeonDragon.State.IDLE && aeon.laserCooldown() > 0, "afterwards it rests");
             zombie.discard();
         });
     }
 
-    @GameTest(template = "arena", timeoutTicks = 200)
+    @GameTest(template = "arena", timeoutTicks = 400)
     public static void theDragonHoversAwayFromThePlayerAndBlinks(GameTestHelper helper) {
-        inTheEnd(helper, new Vec3(0, 100, 0), (end, aeon) -> {
+        inTheEnd(helper, new Vec3(0, 100, 0), (end, aeon, origin) -> {
             ServerPlayer player = FakePlayerFactory.get(end, new GameProfile(UUID.randomUUID(), "hover_target"));
             player.setGameMode(GameType.SURVIVAL);
-            player.moveTo(10.0, 70.0, 0.0);
+            player.moveTo(origin.x + 10.0, 70.0, origin.z);
             aeon.overridePlayers(() -> List.of(player));
             for (int t = 0; t < 400; t++) {
+                aeon.tickCount++;
                 aeon.tick();
             }
             double flat = Math.hypot(aeon.getX() - player.getX(), aeon.getZ() - player.getZ());
             helper.assertTrue(flat > 40.0, "it moves away until it keeps its distance: " + flat);
             helper.assertTrue(aeon.getY() >= AeonBrain.MIN_HEIGHT - 1.0, "and stays high: " + aeon.getY());
             int blinks = aeon.blinks();
-            aeon.blink(new Vec3(40, 110, 40));
-            helper.assertTrue(aeon.blinks() == blinks + 1 && aeon.position().distanceTo(new Vec3(40, 110, 40)) < 1.0, "a blink jumps and is counted");
+            Vec3 goal = new Vec3(origin.x + 40, 110, origin.z + 40);
+            aeon.blink(goal);
+            helper.assertTrue(aeon.blinks() == blinks + 1 && aeon.position().distanceTo(goal) < 1.0, "a blink jumps and is counted");
         });
     }
 
     @GameTest(template = "arena", timeoutTicks = 400)
     public static void theSingularityDrawsUpWhoIsInSightAndEnds(GameTestHelper helper) {
-        inTheEnd(helper, new Vec3(0, 120, 0), (end, aeon) -> {
+        inTheEnd(helper, new Vec3(0, 120, 0), (end, aeon, origin) -> {
             ServerPlayer player = FakePlayerFactory.get(end, new GameProfile(UUID.randomUUID(), "singularity_target"));
             player.setGameMode(GameType.SURVIVAL);
-            player.moveTo(5.0, 90.0, 5.0);
+            player.moveTo(origin.x + 5.0, 90.0, origin.z + 5.0);
             aeon.overridePlayers(() -> List.of(player));
-            aeon.startSingularity(new Vec3(0, 64, 0));
+            aeon.startSingularity(new Vec3(origin.x, 64, origin.z));
             helper.assertTrue(aeon.state() == AeonDragon.State.SINGULARITY, "it starts");
             boolean pulledUp = false;
             for (int t = 0; t < 1000 && aeon.singularity() != null; t++) {
+                aeon.tickCount++;
                 aeon.tick();
                 if (aeon.singularity() != null && aeon.singularity().hasCaught(player.getUUID()) && player.getDeltaMovement().y > 0.1) {
                     pulledUp = true;
@@ -317,6 +344,115 @@ public final class AeonGameTests {
             }
             helper.assertTrue(pulledUp, "a player in the open is drawn up");
             helper.assertTrue(aeon.singularity() == null && aeon.state() == AeonDragon.State.IDLE, "and the attack ends");
+        });
+    }
+
+    /** Fires one laser at a zombie that walks sideways with the player (or stands still). Returns how many hits it took. */
+    private static int laserHits(ServerLevel end, AeonDragon aeon, Vec3 origin, double sidewaysPerTick) {
+        net.minecraft.world.entity.monster.Zombie zombie = new net.minecraft.world.entity.monster.Zombie(end);
+        zombie.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000.0);
+        zombie.setHealth(1000.0F);
+        zombie.setNoAi(true);
+        zombie.setNoGravity(true);
+        zombie.moveTo(origin.x, 100.0, origin.z + 91.0);
+        end.addFreshEntity(zombie);
+        ServerPlayer player = FakePlayerFactory.get(end, new GameProfile(UUID.randomUUID(), "laser_runner"));
+        player.setGameMode(GameType.SURVIVAL);
+        aeon.overridePlayers(() -> List.of(player));
+        aeon.setYRot(0.0F);
+        aeon.setPos(origin.x, 100, origin.z);
+        player.moveTo(origin.x, 100.0, origin.z + 91.0);
+        aeon.startLaser(player);
+        float damage = 0.0F;
+        for (int t = 0; t < AeonDragon.LASER_CHARGE_TICKS + AeonDragon.LASER_FIRE_TICKS; t++) {
+            double x = origin.x + sidewaysPerTick * t;
+            player.moveTo(x, 100.0, origin.z + 91.0);
+            zombie.moveTo(x, 100.0, origin.z + 91.0);
+            zombie.invulnerableTime = 0;
+            float before = zombie.getHealth();
+            aeon.tickCount++;
+            aeon.tick();
+            damage += before - zombie.getHealth();
+        }
+        zombie.discard();
+        return Math.round(damage / LegendsConfig.AEON_LASER_DAMAGE.get().floatValue());
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 400)
+    public static void aRunningPlayerOutrunsTheLaserButAStandingOneDoesNot(GameTestHelper helper) {
+        inTheEnd(helper, new Vec3(0, 100, 0), (end, aeon, origin) -> {
+            int standing = laserHits(end, aeon, origin, 0.0);
+            aeon.setCooldowns(0, 100000, 100000);
+            int running = laserHits(end, aeon, origin, 0.28);
+            helper.assertTrue(standing >= 3, "a player who stands still is burnt again and again: " + standing);
+            helper.assertTrue(running <= 1, "a sprinter takes at most one hit: " + running);
+        });
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 400)
+    public static void theLaserBurnsEndStoneButNotObsidian(GameTestHelper helper) {
+        inTheEnd(helper, new Vec3(0, 100, -60), (end, aeon, origin) -> {
+            int x0 = (int) origin.x;
+            for (int x = x0 - 2; x <= x0 + 2; x++) {
+                for (int y = 98; y <= 102; y++) {
+                    end.setBlock(new BlockPos(x, y, 8), net.minecraft.world.level.block.Blocks.END_STONE.defaultBlockState(), 2);
+                    end.setBlock(new BlockPos(x, y, 9), net.minecraft.world.level.block.Blocks.OBSIDIAN.defaultBlockState(), 2);
+                }
+            }
+            ServerPlayer player = FakePlayerFactory.get(end, new GameProfile(UUID.randomUUID(), "crater_target"));
+            player.setGameMode(GameType.SURVIVAL);
+            player.moveTo(origin.x, 100.0, 12.0);
+            aeon.overridePlayers(() -> List.of(player));
+            aeon.setYRot(0.0F);
+            aeon.startLaser(player);
+            for (int t = 0; t < AeonDragon.LASER_CHARGE_TICKS + AeonDragon.LASER_FIRE_TICKS; t++) {
+                aeon.tickCount++;
+                aeon.tick();
+            }
+            helper.assertTrue(end.getBlockState(new BlockPos(x0, 100, 8)).isAir(), "end stone burns away where the beam lands");
+            helper.assertTrue(end.getBlockState(new BlockPos(x0, 100, 9)).is(net.minecraft.world.level.block.Blocks.OBSIDIAN), "obsidian does not");
+            helper.assertTrue(AeonDragon.burns(net.minecraft.world.level.block.Blocks.END_STONE.defaultBlockState())
+                    && !AeonDragon.burns(net.minecraft.world.level.block.Blocks.BEDROCK.defaultBlockState())
+                    && !AeonDragon.burns(net.minecraft.world.level.block.Blocks.END_PORTAL_FRAME.defaultBlockState()), "the portal and bedrock are safe");
+        });
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 400)
+    public static void aSecondAeonForTheSameShadowGivesWay(GameTestHelper helper) {
+        inTheEnd(helper, new Vec3(0, 100, 0), (end, aeon, origin) -> {
+            AeonDragon duplicate = dev.ohnelags.iaflegends.registry.LegendsEntities.AEON_DRAGON.get().create(end);
+            duplicate.moveTo(origin.x, 100.0, origin.z);
+            duplicate.bind(aeon.shadow());
+            end.addFreshEntity(duplicate);
+            duplicate.tick();
+            helper.assertTrue(duplicate.isRemoved() && !aeon.isRemoved(), "the one the shadow is bound to stays, the other goes");
+        });
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 400)
+    public static void switchedOffTheShadowIsAVanillaDragonAgain(GameTestHelper helper) {
+        ServerLevel end = helper.getLevel().getServer().getLevel(Level.END);
+        Vec3 origin = stretch();
+        forceAround(end, origin, true);
+        EnderDragon shadow = shadow(end, origin);
+        helper.runAfterDelay(160, () -> {
+            try {
+                shadow.tickCount = 40;
+                AeonBinding.tick(end, shadow);
+                helper.assertTrue(shadow.isInvisible() && shadow.isSilent(), "taken over");
+                LegendsConfig.AEON_ENABLED.set(false);
+                try {
+                    AeonBinding.tick(end, shadow);
+                } finally {
+                    LegendsConfig.AEON_ENABLED.set(true);
+                }
+                helper.assertTrue(!shadow.isInvisible() && !shadow.isSilent() && shadow.getMaxHealth() <= 200.0F, "with the Aeon content off it shows, sounds and has its own health again");
+                helper.assertTrue(!AeonBinding.isBound(shadow), "and is no longer bound");
+                helper.succeed();
+            } finally {
+                forceAround(end, origin, false);
+                shadow.discard();
+            }
         });
     }
 }

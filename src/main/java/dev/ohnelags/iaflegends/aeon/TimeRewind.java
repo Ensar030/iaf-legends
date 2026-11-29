@@ -139,8 +139,17 @@ public final class TimeRewind {
         return true;
     }
 
+    public static void clearAll() {
+        HISTORY.clear();
+        FLIGHTS.clear();
+    }
+
     private static void fly(ServerPlayer player) {
         Flight flight = FLIGHTS.get(player.getUUID());
+        if (!player.level().dimension().equals(flight.target().dimension())) {
+            land(player, flight.target()); // the spectator menu took them elsewhere: the flight ends where it was headed
+            return;
+        }
         int age = flight.age() + 1;
         double t = age / (double) flight.total();
         double eased = t * t * (3.0 - 2.0 * t);
@@ -164,7 +173,8 @@ public final class TimeRewind {
     private static void land(ServerPlayer player, Snapshot target) {
         FLIGHTS.remove(player.getUUID());
         ModeGuard.leave(player);
-        player.teleportTo(player.serverLevel(), target.pos().x, target.pos().y, target.pos().z, target.yaw(), target.pitch());
+        ServerLevel home = player.getServer().getLevel(target.dimension());
+        player.teleportTo(home != null ? home : player.serverLevel(), target.pos().x, target.pos().y, target.pos().z, target.yaw(), target.pitch());
         if (player.position().distanceToSqr(target.pos()) > 0.01) {
             player.setPos(target.pos());
         }
