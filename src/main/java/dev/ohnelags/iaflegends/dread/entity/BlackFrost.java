@@ -53,6 +53,8 @@ public class BlackFrost extends IceDragonEntity implements IDreadMob {
     private UUID queenId;
     private int tameShots;
     private long lastTameShot = Long.MIN_VALUE;
+    @Nullable
+    private UUID tamerId;
 
     public BlackFrost(EntityType<? extends IceDragonEntity> type, Level level) {
         super(type, level);
@@ -122,9 +124,10 @@ public class BlackFrost extends IceDragonEntity implements IDreadMob {
             return false;
         }
         long now = this.level().getGameTime();
-        if (now - this.lastTameShot > TAME_WINDOW) {
-            this.tameShots = 0;
+        if (now - this.lastTameShot > TAME_WINDOW || !shooter.getUUID().equals(this.tamerId)) {
+            this.tameShots = 0; // the shots must come from one player
         }
+        this.tamerId = shooter.getUUID();
         this.lastTameShot = now;
         this.tameShots++;
         int needed = LegendsConfig.BLACK_FROST_TAME_SHOTS.get();
