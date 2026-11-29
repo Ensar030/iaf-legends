@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.3 – Äon-Drache: viel kleiner, Höhengrenze, Laser aus dem Maul, Flügelschlag
+- **Größe:** Darstellungsgröße 15 statt 48, etwa so groß wie der Vanilla-Enderdrache. Hitboxen und Effekte (Laser, Schildkugel) wurden passend verkleinert.
+- **Höhengrenze:** Er fliegt nur noch zwischen Y 80 und 108 (vorher 100 bis 150) und wird nach oben und unten begrenzt, auch wenn ein Spieler weit höher fliegt.
+- **Laser:** Der Strahl beginnt am Maul des Modells. Die Hitbox-Geometrie war nicht auf die Größe des Modells abgestimmt, jetzt rechnet sie in Modellpixeln.
+- **Animation:** Der Flügelschlag des Blitzdrachen läuft jetzt (das Modell las vorher einen Zyklus, den nur echte Drachen weiterzählen).
+- Tests: 113 Gametests dreimal grün, Smoke-Test grün. **Ungesehen:** Position des Strahlursprungs, Höhe des Modells und Flügelschlag im echten Client.
+
 ## 0.8.2 – Äon-Drache: Blitzdrachen-Modell, kleiner, in Bewegung
 Nach dem ersten Blick im Spiel (Screenshot):
 - **Modell:** Der Äon-Drache nutzt jetzt das **Modell des Ice-and-Fire-Blitzdrachen** mit eigener schwarz-violetter Haut und leuchtenden magentafarbenen Augen (statt des eckigen Eigenbaus). Der zahme Äon-Drache hat dasselbe Modell und dieselbe Haut (vorher: Eisdrache). Die Haut wird von `tools/aeon_tamed_texture.py` auf dem Layout des Blitzdrachen gemalt.

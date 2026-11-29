@@ -37,10 +37,10 @@ import org.jetbrains.annotations.NotNull;
  * singularity and the shimmer of time around the dragon while an End Crystal stands.
  */
 public class AeonRenderer extends EntityRenderer<AeonDragon> {
-    /** How big the dragon is drawn, as the render size of an Ice and Fire dragon (stage 5 is 30, Black Frost 42.5). */
-    public static final float RENDER_SIZE = 48.0F;
+    /** How big the dragon is drawn, as the render size of an Ice and Fire dragon (stage 5 is 30, Black Frost 42.5); the size is tied to the hitbox geometry, which is measured in pixels of this model. */
+    public static final float RENDER_SIZE = (float) (48.0 * AeonGeometry.SCALE);
     /** The model hangs its body this far above its feet; the Aeon Dragon's position is the lower edge of its body hitbox. */
-    private static final double MODEL_DROP = 2.2;
+    private static final double MODEL_DROP = AeonGeometry.bodyOffset() - 9.0 * AeonGeometry.SCALE;
     private static final ResourceLocation BEAM = ResourceLocation.withDefaultNamespace("textures/entity/beacon_beam.png");
     private static final int FULL_BRIGHT = 15728880;
 
@@ -97,7 +97,7 @@ public class AeonRenderer extends EntityRenderer<AeonDragon> {
         if (this.proxy == null || this.proxy.level() != dragon.level()) {
             this.proxy = new Proxy(dragon.level());
         }
-        this.pose(dragon);
+        this.pose(dragon, partialTick);
         poseStack.pushPose();
         poseStack.translate(0.0, -MODEL_DROP, 0.0);
         this.painter.render(this.proxy, entityYaw, partialTick, poseStack, bufferSource, packedLight);
@@ -106,7 +106,7 @@ public class AeonRenderer extends EntityRenderer<AeonDragon> {
     }
 
     /** Puts the proxy where and how the Aeon Dragon is, in the pose of a flying (or, while it attacks, hovering) dragon. */
-    private void pose(AeonDragon dragon) {
+    private void pose(AeonDragon dragon, float partialTick) {
         Proxy p = this.proxy;
         p.setPos(dragon.getX(), dragon.getY(), dragon.getZ());
         p.xo = p.xOld = dragon.xo;
@@ -128,6 +128,8 @@ public class AeonRenderer extends EntityRenderer<AeonDragon> {
         p.hoverProgress = hovering ? 20.0F : 0.0F;
         p.prevAnimationProgresses[2] = p.hoverProgress;
         p.prevAnimationProgresses[3] = p.flyProgress;
+        // the wing beat: the model reads its flap from a cycle the real dragons advance on their own every tick
+        p.flightCycle = (int) ((dragon.tickCount + partialTick) * 2.0F) % 58;
         p.setBreathingFire(dragon.state() == AeonDragon.State.LASER_FIRE);
     }
 
@@ -142,12 +144,12 @@ public class AeonRenderer extends EntityRenderer<AeonDragon> {
         PoseStack.Pose pose = poseStack.last();
         Vec3 mouth = AeonGeometry.mouth(body, yaw, time).subtract(origin);
         switch (dragon.state()) {
-            case LASER_CHARGE -> sphere(pose, consumer, mouth, 1.2 + wobble * 0.3, 220, 80, 255, 150);
+            case LASER_CHARGE -> sphere(pose, consumer, mouth, 0.9 + wobble * 0.2, 220, 80, 255, 150);
             case LASER_FIRE -> {
                 Vec3 end = dragon.beamEnd().subtract(origin);
-                tube(pose, consumer, mouth, end, 0.9 + wobble * 0.1, 200, 60, 255, 120);
-                tube(pose, consumer, mouth, end, 0.35, 255, 220, 255, 230);
-                sphere(pose, consumer, end, 2.2 + wobble * 0.5, 220, 100, 255, 140);
+                tube(pose, consumer, mouth, end, 0.6 + wobble * 0.08, 200, 60, 255, 120);
+                tube(pose, consumer, mouth, end, 0.25, 255, 220, 255, 230);
+                sphere(pose, consumer, end, 1.6 + wobble * 0.4, 220, 100, 255, 140);
             }
             case SINGULARITY -> {
                 Vec3 core = dragon.core().subtract(origin);
@@ -158,7 +160,7 @@ public class AeonRenderer extends EntityRenderer<AeonDragon> {
             }
         }
         if (dragon.isShielded()) {
-            sphere(pose, consumer, body.subtract(origin), 17.0 + wobble * 0.4, 150, 90, 255, 35);
+            sphere(pose, consumer, body.subtract(origin), 11.0 + wobble * 0.3, 150, 90, 255, 35);
         }
     }
 

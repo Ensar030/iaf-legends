@@ -12,8 +12,8 @@ public final class AeonBrain {
     public static final double KEEP_AWAY = 55.0;
     /** The dragon never strays further than this from the middle of the island. */
     public static final double LEASH = 90.0;
-    public static final double MIN_HEIGHT = 100.0;
-    public static final double MAX_HEIGHT = 150.0;
+    public static final double MIN_HEIGHT = 80.0;
+    public static final double MAX_HEIGHT = 108.0;
     public static final double BLINK_DISTANCE = 45.0;
     /** How far ahead (radians) of its current bearing the dragon aims while it circles. */
     public static final double ORBIT_LEAD = 0.12;
@@ -38,7 +38,7 @@ public final class AeonBrain {
             x = centre.x + (x - centre.x) / fromCentre * LEASH;
             z = centre.z + (z - centre.z) / fromCentre * LEASH;
         }
-        double y = Mth.clamp(target.y + 38.0, MIN_HEIGHT, MAX_HEIGHT);
+        double y = Mth.clamp(target.y + 26.0, MIN_HEIGHT, MAX_HEIGHT);
         return new Vec3(x, y, z);
     }
 
@@ -53,7 +53,7 @@ public final class AeonBrain {
     /** Where the dragon drifts when nobody is in the End: slow rounds over the island. */
     public static Vec3 patrol(Vec3 centre, long time) {
         double angle = time * 0.006;
-        return new Vec3(centre.x + Math.cos(angle) * 45.0, 120.0 + Math.sin(time * 0.011) * 8.0, centre.z + Math.sin(angle) * 45.0);
+        return new Vec3(centre.x + Math.cos(angle) * 45.0, 92.0 + Math.sin(time * 0.011) * 6.0, centre.z + Math.sin(angle) * 45.0);
     }
 
     /** True if the entity moves through the air: elytra or a flying mount. */

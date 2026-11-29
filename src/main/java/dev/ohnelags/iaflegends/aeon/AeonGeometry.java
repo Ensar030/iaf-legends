@@ -17,10 +17,10 @@ public final class AeonGeometry {
     public static final int WING_RIGHT = 7;
     public static final int PARTS = 8;
 
-    /** The size of the whole dragon compared with the first draft (it was far too big). */
-    public static final double SCALE = 0.42;
+    /** Blocks per model pixel of the lightning dragon at the size it is drawn in (render size 48 * SCALE = 15, about the size of the vanilla Ender Dragon). The part offsets below are in model pixels. */
+    public static final double SCALE = 0.3125;
     /** Edge length of the cubic hitbox of each part. */
-    public static final float[] SIZES = scaled(9.0F, 11.0F, 18.0F, 11.0F, 9.0F, 7.0F, 14.0F, 14.0F);
+    public static final float[] SIZES = scaled(9.0F, 11.0F, 18.0F, 11.0F, 9.0F, 7.0F, 18.0F, 18.0F);
 
     private AeonGeometry() {
     }
@@ -54,8 +54,8 @@ public final class AeonGeometry {
             case TAIL_1 -> body.subtract(fwd.scale(16.0 * SCALE)).add(side.scale(sway * 1.5 * SCALE)).add(0.0, -SCALE, 0.0);
             case TAIL_2 -> body.subtract(fwd.scale(26.0 * SCALE)).add(side.scale(sway * 3.0 * SCALE)).add(0.0, -3.0 * SCALE, 0.0);
             case TAIL_3 -> body.subtract(fwd.scale(35.0 * SCALE)).add(side.scale(sway * 5.0 * SCALE)).add(0.0, -5.0 * SCALE, 0.0);
-            case WING_LEFT -> body.add(side.scale(-22.0 * SCALE)).add(0.0, (4.0 + Math.sin(time * 0.07) * 1.5) * SCALE, 0.0);
-            case WING_RIGHT -> body.add(side.scale(22.0 * SCALE)).add(0.0, (4.0 + Math.sin(time * 0.07 + 1.3) * 1.5) * SCALE, 0.0);
+            case WING_LEFT -> body.add(side.scale(-24.0 * SCALE)).add(0.0, (4.0 + Math.sin(time * 0.07) * 1.5) * SCALE, 0.0);
+            case WING_RIGHT -> body.add(side.scale(24.0 * SCALE)).add(0.0, (4.0 + Math.sin(time * 0.07 + 1.3) * 1.5) * SCALE, 0.0);
             default -> body;
         };
     }

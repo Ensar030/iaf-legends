@@ -336,7 +336,9 @@ public class AeonDragon extends Mob {
                 ? AeonBrain.orbit(AeonBrain.hoverPoint(this.position(), target.position(), centre), target.position())
                 : AeonBrain.patrol(centre, time);
         this.velocity = AeonBrain.steer(this.position(), goal, this.velocity, 1.1);
-        this.setPos(this.position().add(this.velocity));
+        Vec3 next = this.position().add(this.velocity);
+        // like the Ender Dragon, it keeps below a ceiling and above a floor
+        this.setPos(next.x, net.minecraft.util.Mth.clamp(next.y, AeonBrain.MIN_HEIGHT - 4.0, AeonBrain.MAX_HEIGHT + 4.0), next.z);
         if (target != null) {
             Vec3 to = target.position().subtract(this.position());
             this.turnTowards(AeonBrain.yawTowards(this.position(), target.position()), 3.0F);
@@ -488,7 +490,7 @@ public class AeonDragon extends Mob {
     /** Where the dragon hangs while the singularity runs: high over the portal in the middle of the island. */
     private Vec3 anchor(EnderDragon shadow) {
         BlockPos origin = shadow.getFightOrigin();
-        return new Vec3(origin.getX() + 0.5, 120.0, origin.getZ() + 0.5);
+        return new Vec3(origin.getX() + 0.5, 100.0, origin.getZ() + 0.5);
     }
 
     public Vec3 core() {

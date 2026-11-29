@@ -52,6 +52,8 @@ public final class AeonGameTests {
         helper.assertTrue(Math.abs(flat - AeonBrain.KEEP_AWAY) < 1.0 || Math.hypot(point.x, point.z) <= AeonBrain.LEASH + 0.01,
                 "it hovers a long way from the player: " + flat);
         helper.assertTrue(point.y >= AeonBrain.MIN_HEIGHT && point.y <= AeonBrain.MAX_HEIGHT, "and high: " + point.y);
+        helper.assertTrue(AeonBrain.hoverPoint(new Vec3(0, 90, 0), new Vec3(30, 250, 0), centre).y <= AeonBrain.MAX_HEIGHT, "it keeps below its ceiling even when the player flies far above");
+        helper.assertTrue(AeonBrain.patrol(centre, 0).y <= AeonBrain.MAX_HEIGHT && AeonBrain.patrol(centre, 600).y >= AeonBrain.MIN_HEIGHT, "its rounds stay inside the band");
         Vec3 far = AeonBrain.hoverPoint(new Vec3(500, 120, 0), new Vec3(520, 70, 0), centre);
         helper.assertTrue(Math.hypot(far.x, far.z) <= AeonBrain.LEASH + 0.01, "it never strays from the island");
         helper.assertTrue(AeonBrain.hoverPoint(new Vec3(5, 120, 5), new Vec3(5, 70, 5), centre) != null, "even straight above the player");
