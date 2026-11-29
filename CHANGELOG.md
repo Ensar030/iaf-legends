@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.2 – Äon-Drache: Blitzdrachen-Modell, kleiner, in Bewegung
+Nach dem ersten Blick im Spiel (Screenshot):
+- **Modell:** Der Äon-Drache nutzt jetzt das **Modell des Ice-and-Fire-Blitzdrachen** mit eigener schwarz-violetter Haut und leuchtenden magentafarbenen Augen (statt des eckigen Eigenbaus). Der zahme Äon-Drache hat dasselbe Modell und dieselbe Haut (vorher: Eisdrache). Die Haut wird von `tools/aeon_tamed_texture.py` auf dem Layout des Blitzdrachen gemalt.
+- **Größe:** Der Boss ist etwa 2,3-mal kleiner (Darstellungsgröße 48, zum Vergleich: Black Frost 42,5, Stufe 5 ist 30). Hitboxen, Laser, Kugel und Aura wurden mitverkleinert.
+- **Bewegung:** Er umkreist seinen Gegner in großem Abstand (vorher hing er still, sobald er seinen Abstand hatte) und zieht Runden über der Insel, wenn niemand da ist. Auch **Kreativspieler** gelten als Ziel (der Laser verletzt sie nicht).
+- Die Schwingenfragmente und Ringe des Eigenbaus sind entfallen (GeckoLib-Modell, Animation und Textur des Bosses entfernt).
+- Tests: 113 Gametests (2 neu: Patrouille und Kreisen), dreimal grün. **Weiterhin ungesehen:** Pose und Höhe des Blitzdrachen-Modells am Boss (der Boss steht im Flug- oder, beim Angriff, im Schwebe-Pose), Strahlursprung am Maul.
+
 ## 0.8.1 – Absturz im Ende behoben
 - Der Client stürzte ab, sobald der Äon-Drache gezeichnet wurde („Missing elements in vertex: Normal“): Die Effekt-Flächen (Aura, Strahl, Kugel) lieferten nicht alle Vertex-Elemente. Behoben. Den Absturz fand erst ein echter Client; das Aussehen der Effekte ist weiterhin ungesehen.
 

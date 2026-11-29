@@ -1,4 +1,4 @@
-"""Paints the skin of the tamed Aeon Dragon on the UV layout of the Ice and Fire ice dragon.
+"""Paints the skin of the tamed Aeon Dragon on the UV layout of the Ice and Fire lightning dragon.
 
 Only the layout (where every box of the model lies in the texture) and the position of the eye pixels are read from the
 Ice and Fire jar; every pixel written here is painted by this script.
@@ -117,7 +117,7 @@ def faces(u, v, w, h, d):
 
 def main(jar: Path, out: Path):
     z = zipfile.ZipFile(jar)
-    tbl = zipfile.ZipFile(__import__("io").BytesIO(z.read("assets/iceandfire/models/tabula/icedragon/icedragon_ground.tbl")))
+    tbl = zipfile.ZipFile(__import__("io").BytesIO(z.read("assets/iceandfire/models/tabula/lightningdragon/lightningdragon_ground.tbl")))
     model = json.loads(tbl.read("model.json"))
     tw, th = model["textureWidth"] * SCALE, model["textureHeight"] * SCALE
     rng = random.Random(42)
@@ -147,7 +147,7 @@ def main(jar: Path, out: Path):
                         cy += rng.choice((-1, 0, 1, 1))
     write_png(out / "aeon_tamed.png", tex)
     # the eyes: wherever Ice and Fire puts its own eye pixels, magenta
-    _, _, eyes = read_png(z.read("assets/iceandfire/textures/entity/icedragon/blue_1_eyes.png"))
+    _, _, eyes = read_png(z.read("assets/iceandfire/textures/entity/lightningdragon/black_1_eyes.png"))
     glow = [[(0, 0, 0, 0)] * len(eyes[0]) for _ in eyes]
     for y, row in enumerate(eyes):
         for x, p in enumerate(row):

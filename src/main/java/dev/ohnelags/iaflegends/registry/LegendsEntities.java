@@ -92,7 +92,7 @@ public final class LegendsEntities {
     /** The body and attacks of the End boss. Health, boss bar and death belong to a vanilla Ender Dragon bound to it. */
     public static final DeferredHolder<EntityType<?>, EntityType<AeonDragon>> AEON_DRAGON = REGISTRY.register("aeon_dragon",
             () -> EntityType.Builder.of(AeonDragon::new, MobCategory.MONSTER)
-                    .sized(18.0F, 18.0F).clientTrackingRange(32).updateInterval(2).fireImmune()
+                    .sized(8.0F, 8.0F).clientTrackingRange(32).updateInterval(2).fireImmune()
                     .build(IafLegends.id("aeon_dragon").toString()));
 
     /** The dragon that hatches from the Aeon Egg. An Ice and Fire dragon that grows on to stage 6. */
@@ -139,7 +139,7 @@ public final class LegendsEntities {
         event.put(UNICORN.get(), Unicorn.createAttributes().build());
         event.put(KRAKEN.get(), Kraken.createAttributes().build());
         event.put(AEON_DRAGON.get(), AeonDragon.createAttributes().build());
-        event.put(AEON_TAMED.get(), IceDragonEntity.bakeAttributes().build());
+        event.put(AEON_TAMED.get(), com.iafenvoy.iceandfire.entity.LightningDragonEntity.bakeAttributes().build());
         event.put(FOREST_GOBLIN.get(), Goblin.createAttributes().build());
         event.put(CAVE_GOBLIN.get(), Goblin.createAttributes().build());
         event.put(GOBLIN_CHIEF.get(), GoblinLeader.createLeaderAttributes().build());

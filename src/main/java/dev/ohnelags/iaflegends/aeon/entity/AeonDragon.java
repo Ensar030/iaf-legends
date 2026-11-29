@@ -34,14 +34,6 @@ import net.neoforged.neoforge.entity.PartEntity;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
-import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimatableManager;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.PlayState;
-import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -53,12 +45,12 @@ import java.util.UUID;
  * It never lands: it hangs high over the island, keeps its distance, jumps away from fliers, fires a violet laser and
  * now and then draws everyone in sight of it up into the sky with a gravitational singularity.
  */
-public class AeonDragon extends Mob implements GeoEntity {
+public class AeonDragon extends Mob {
     public enum State {IDLE, LASER_CHARGE, LASER_FIRE, SINGULARITY, DYING}
 
     public static final int LASER_CHARGE_TICKS = 30;
     public static final int LASER_FIRE_TICKS = 40;
-    public static final double LASER_WIDTH = 2.5;
+    public static final double LASER_WIDTH = 2.0;
     public static final double LASER_RANGE = 130.0;
     public static final float LASER_TURN = 1.4F;
     /** The beam aims at where the target was this many ticks ago: whoever keeps moving is not hit. */
@@ -70,12 +62,7 @@ public class AeonDragon extends Mob implements GeoEntity {
     private static final EntityDataAccessor<Vector3f> BEAM_END = SynchedEntityData.defineId(AeonDragon.class, EntityDataSerializers.VECTOR3);
     private static final EntityDataAccessor<Integer> BLINKED = SynchedEntityData.defineId(AeonDragon.class, EntityDataSerializers.INT);
 
-    private static final RawAnimation HOVER = RawAnimation.begin().thenLoop("animation.aeon.hover");
-    private static final RawAnimation CHARGE = RawAnimation.begin().thenLoop("animation.aeon.charge");
-    private static final RawAnimation FIRE = RawAnimation.begin().thenLoop("animation.aeon.fire");
-    private static final RawAnimation SINGULARITY = RawAnimation.begin().thenLoop("animation.aeon.singularity");
 
-    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private final AeonPart[] parts = new AeonPart[AeonGeometry.PARTS];
 
     private @Nullable UUID shadowId;
@@ -136,7 +123,7 @@ public class AeonDragon extends Mob implements GeoEntity {
 
     @Override
     public @NotNull AABB getBoundingBoxForCulling() {
-        return this.getBoundingBox().inflate(60.0, 20.0, 60.0);
+        return this.getBoundingBox().inflate(40.0, 15.0, 40.0);
     }
 
     /** The centre of the body part. The entity's own position is its lower edge. */
@@ -301,8 +288,7 @@ public class AeonDragon extends Mob implements GeoEntity {
     private List<ServerPlayer> fightPlayers(ServerLevel level, Vec3 centre) {
         List<ServerPlayer> result = new ArrayList<>();
         for (ServerPlayer player : this.playerSource != null ? this.playerSource.get() : level.players()) {
-            if (player.isAlive() && !player.isSpectator() && !player.getAbilities().invulnerable
-                    && player.position().distanceTo(centre) < 220.0) {
+            if (player.isAlive() && !player.isSpectator() && player.position().distanceTo(centre) < 220.0) {
                 result.add(player);
             }
         }
@@ -345,7 +331,10 @@ public class AeonDragon extends Mob implements GeoEntity {
     }
 
     private void fly(@Nullable ServerPlayer target, Vec3 centre) {
-        Vec3 goal = target != null ? AeonBrain.hoverPoint(this.position(), target.position(), centre) : new Vec3(centre.x, 120.0, centre.z);
+        long time = this.tickCount;
+        Vec3 goal = target != null
+                ? AeonBrain.orbit(AeonBrain.hoverPoint(this.position(), target.position(), centre), target.position())
+                : AeonBrain.patrol(centre, time);
         this.velocity = AeonBrain.steer(this.position(), goal, this.velocity, 1.1);
         this.setPos(this.position().add(this.velocity));
         if (target != null) {
@@ -503,11 +492,11 @@ public class AeonDragon extends Mob implements GeoEntity {
     }
 
     public Vec3 core() {
-        return this.bodyCentre().add(0.0, -20.0, 0.0);
+        return this.bodyCentre().add(0.0, -9.0, 0.0);
     }
 
     public Vec3 holdPoint() {
-        return this.mouth().add(AeonGeometry.forward(this.getYRot()).scale(6.0)).add(0.0, -3.0, 0.0);
+        return this.mouth().add(AeonGeometry.forward(this.getYRot()).scale(3.0)).add(0.0, -1.5, 0.0);
     }
 
     private void tickSingularity(ServerLevel level, EnderDragon shadow, List<ServerPlayer> players) {
@@ -642,26 +631,5 @@ public class AeonDragon extends Mob implements GeoEntity {
         super.readAdditionalSaveData(tag);
         this.shadowId = tag.hasUUID("Shadow") ? tag.getUUID("Shadow") : null;
         this.singularityCooldown = tag.contains("SingularityCooldown") ? tag.getInt("SingularityCooldown") : 1200;
-    }
-
-    // --- animation ---
-
-    @Override
-    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "main", 8, this::animate));
-    }
-
-    private PlayState animate(AnimationState<AeonDragon> state) {
-        return state.setAndContinue(switch (this.state()) {
-            case LASER_CHARGE -> CHARGE;
-            case LASER_FIRE -> FIRE;
-            case SINGULARITY -> SINGULARITY;
-            default -> HOVER;
-        });
-    }
-
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return this.cache;
     }
 }

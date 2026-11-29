@@ -66,9 +66,9 @@ public final class AeonGameTests {
         Vec3 body = new Vec3(0, 100, 0);
         Vec3 head = AeonGeometry.partCentre(AeonGeometry.HEAD, body, 0.0F, 0);
         Vec3 tail = AeonGeometry.partCentre(AeonGeometry.TAIL_3, body, 0.0F, 0);
-        helper.assertTrue(head.z > body.z + 20 && tail.z < body.z - 20, "the head leads, the tail trails (yaw 0 faces south)");
+        helper.assertTrue(head.z > body.z + 8 && tail.z < body.z - 8, "the head leads, the tail trails (yaw 0 faces south)");
         Vec3 turned = AeonGeometry.partCentre(AeonGeometry.HEAD, body, 90.0F, 0);
-        helper.assertTrue(turned.x < body.x - 20, "yaw 90 faces west");
+        helper.assertTrue(turned.x < body.x - 8, "yaw 90 faces west");
         helper.assertTrue(AeonGeometry.partCentre(AeonGeometry.WING_LEFT, body, 0.0F, 7).equals(AeonGeometry.partCentre(AeonGeometry.WING_LEFT, body, 0.0F, 7)),
                 "the same inputs give the same part");
         helper.succeed();
@@ -321,6 +321,49 @@ public final class AeonGameTests {
             Vec3 goal = new Vec3(origin.x + 40, 110, origin.z + 40);
             aeon.blink(goal);
             helper.assertTrue(aeon.blinks() == blinks + 1 && aeon.position().distanceTo(goal) < 1.0, "a blink jumps and is counted");
+        });
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 400)
+    public static void theDragonKeepsMovingWhenNobodyIsNear(GameTestHelper helper) {
+        inTheEnd(helper, new Vec3(0, 120, 0), (end, aeon, origin) -> {
+            aeon.overridePlayers(List::of);
+            Vec3 start = aeon.position();
+            double farthest = 0.0;
+            Vec3 last = start;
+            double travelled = 0.0;
+            for (int t = 0; t < 600; t++) {
+                aeon.tickCount++;
+                aeon.tick();
+                travelled += aeon.position().distanceTo(last);
+                last = aeon.position();
+                farthest = Math.max(farthest, aeon.position().distanceTo(start));
+            }
+            helper.assertTrue(travelled > 100.0, "it patrols instead of hanging still: " + travelled);
+            helper.assertTrue(Math.hypot(aeon.getX() - origin.x, aeon.getZ() - origin.z) < AeonBrain.LEASH, "and stays over the island");
+        });
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 400)
+    public static void theDragonCirclesItsPreyAtADistance(GameTestHelper helper) {
+        inTheEnd(helper, new Vec3(0, 120, 0), (end, aeon, origin) -> {
+            ServerPlayer player = FakePlayerFactory.get(end, new GameProfile(UUID.randomUUID(), "circled"));
+            player.setGameMode(GameType.CREATIVE); // creative players are watched too
+            player.moveTo(origin.x, 70.0, origin.z);
+            aeon.overridePlayers(() -> List.of(player));
+            double bearingBefore = 0.0;
+            double turned = 0.0;
+            for (int t = 0; t < 900; t++) {
+                aeon.tickCount++;
+                aeon.tick();
+                double bearing = Math.atan2(aeon.getZ() - player.getZ(), aeon.getX() - player.getX());
+                if (t > 300) {
+                    turned += Math.abs(Math.atan2(Math.sin(bearing - bearingBefore), Math.cos(bearing - bearingBefore)));
+                }
+                bearingBefore = bearing;
+            }
+            helper.assertTrue(turned > 1.0, "it flies around the player, not just away from them: " + turned);
+            helper.assertTrue(Math.hypot(aeon.getX() - player.getX(), aeon.getZ() - player.getZ()) > 30.0, "at a distance");
         });
     }
 

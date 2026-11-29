@@ -17,10 +17,20 @@ public final class AeonGeometry {
     public static final int WING_RIGHT = 7;
     public static final int PARTS = 8;
 
+    /** The size of the whole dragon compared with the first draft (it was far too big). */
+    public static final double SCALE = 0.42;
     /** Edge length of the cubic hitbox of each part. */
-    public static final float[] SIZES = {9.0F, 11.0F, 18.0F, 11.0F, 9.0F, 7.0F, 14.0F, 14.0F};
+    public static final float[] SIZES = scaled(9.0F, 11.0F, 18.0F, 11.0F, 9.0F, 7.0F, 14.0F, 14.0F);
 
     private AeonGeometry() {
+    }
+
+    private static float[] scaled(float... sizes) {
+        float[] out = new float[sizes.length];
+        for (int i = 0; i < sizes.length; i++) {
+            out[i] = (float) (sizes[i] * SCALE);
+        }
+        return out;
     }
 
     public static Vec3 forward(float yawDegrees) {
@@ -39,20 +49,20 @@ public final class AeonGeometry {
         Vec3 side = right(yawDegrees);
         double sway = Math.sin(time * 0.05);
         return switch (slot) {
-            case HEAD -> body.add(fwd.scale(31.0)).add(0.0, 4.0 + sway, 0.0);
-            case NECK -> body.add(fwd.scale(19.0)).add(0.0, 2.0, 0.0);
-            case TAIL_1 -> body.subtract(fwd.scale(16.0)).add(side.scale(sway * 1.5)).add(0.0, -1.0, 0.0);
-            case TAIL_2 -> body.subtract(fwd.scale(26.0)).add(side.scale(sway * 3.0)).add(0.0, -3.0, 0.0);
-            case TAIL_3 -> body.subtract(fwd.scale(35.0)).add(side.scale(sway * 5.0)).add(0.0, -5.0, 0.0);
-            case WING_LEFT -> body.add(side.scale(-22.0)).add(0.0, 4.0 + Math.sin(time * 0.07) * 1.5, 0.0);
-            case WING_RIGHT -> body.add(side.scale(22.0)).add(0.0, 4.0 + Math.sin(time * 0.07 + 1.3) * 1.5, 0.0);
+            case HEAD -> body.add(fwd.scale(31.0 * SCALE)).add(0.0, (4.0 + sway) * SCALE, 0.0);
+            case NECK -> body.add(fwd.scale(19.0 * SCALE)).add(0.0, 2.0 * SCALE, 0.0);
+            case TAIL_1 -> body.subtract(fwd.scale(16.0 * SCALE)).add(side.scale(sway * 1.5 * SCALE)).add(0.0, -SCALE, 0.0);
+            case TAIL_2 -> body.subtract(fwd.scale(26.0 * SCALE)).add(side.scale(sway * 3.0 * SCALE)).add(0.0, -3.0 * SCALE, 0.0);
+            case TAIL_3 -> body.subtract(fwd.scale(35.0 * SCALE)).add(side.scale(sway * 5.0 * SCALE)).add(0.0, -5.0 * SCALE, 0.0);
+            case WING_LEFT -> body.add(side.scale(-22.0 * SCALE)).add(0.0, (4.0 + Math.sin(time * 0.07) * 1.5) * SCALE, 0.0);
+            case WING_RIGHT -> body.add(side.scale(22.0 * SCALE)).add(0.0, (4.0 + Math.sin(time * 0.07 + 1.3) * 1.5) * SCALE, 0.0);
             default -> body;
         };
     }
 
     /** Where the laser leaves the head. */
     public static Vec3 mouth(Vec3 body, float yawDegrees, long time) {
-        return partCentre(HEAD, body, yawDegrees, time).add(forward(yawDegrees).scale(5.0)).add(0.0, -1.0, 0.0);
+        return partCentre(HEAD, body, yawDegrees, time).add(forward(yawDegrees).scale(5.0 * SCALE)).add(0.0, -SCALE, 0.0);
     }
 
     /** Half the height of the body part: the entity's position lies this far below the body centre. */

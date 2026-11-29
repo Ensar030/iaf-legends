@@ -1,6 +1,6 @@
 package dev.ohnelags.iaflegends.aeon.entity;
 
-import com.iafenvoy.iceandfire.entity.IceDragonEntity;
+import com.iafenvoy.iceandfire.entity.LightningDragonEntity;
 import com.iafenvoy.iceandfire.registry.IafItems;
 import dev.ohnelags.iaflegends.config.LegendsConfig;
 import net.minecraft.core.particles.ParticleTypes;
@@ -27,11 +27,11 @@ import org.jetbrains.annotations.Nullable;
 import java.util.UUID;
 
 /**
- * The tamed Aeon Dragon. Built on the Ice and Fire ice dragon (flight, riding, commands, feeding) like Black Frost, but
+ * The tamed Aeon Dragon. Built on the Ice and Fire lightning dragon (flight, riding, commands, feeding) like Black Frost, but
  * it does not stop growing at stage 5: from day {@code stageSixAge} on it is a stage 6 dragon, bigger than any other.
  * Its breath is a thin violet beam, and its rider can use the dimension leap (see AeonLeap).
  */
-public class AeonTamed extends IceDragonEntity {
+public class AeonTamed extends LightningDragonEntity {
     /** Render size of a full-grown stage 6 dragon (stage 5 ends at 30, the Aeon Dragon itself is stage 7 at 57.5). */
     public static final float STAGE_SIX_SIZE = 42.5F;
     public static final double BEAM_RANGE = 70.0;
@@ -39,7 +39,7 @@ public class AeonTamed extends IceDragonEntity {
 
     private int beamTicks;
 
-    public AeonTamed(EntityType<? extends IceDragonEntity> type, Level level) {
+    public AeonTamed(EntityType<? extends LightningDragonEntity> type, Level level) {
         super(type, level);
     }
 
