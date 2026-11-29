@@ -42,5 +42,13 @@ versionRange = "[${geckolib_version},)"
 ordering = "AFTER"
 side = "BOTH"
 
+[[dependencies."${mod_id}"]]
+modId = "sable"
+type = "optional"
+reason = "The Kraken wraps and sinks Sable ships."
+versionRange = "[2.0,3.0)"
+ordering = "AFTER"
+side = "BOTH"
+
 [[mixins]]
 config = "iaf_legends.mixins.json"

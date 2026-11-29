@@ -77,6 +77,9 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
     public static final float BITE_DAMAGE = 14.0F;
     public static final float CRUSH_DAMAGE = 3.0F;
     private static final int PARTS = TentacleGeometry.TENTACLES + 1;
+    /** Marker in {@code heldId}: the tentacle holds nothing / holds a Sable ship. */
+    private static final int NONE = -1;
+    private static final int SHIP = -2;
 
     private static final EntityDataAccessor<Boolean> SLEEPING = SynchedEntityData.defineId(Kraken.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<CompoundTag> TENTACLES = SynchedEntityData.defineId(Kraken.class, EntityDataSerializers.COMPOUND_TAG);
@@ -97,6 +100,9 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
     private final long[] reachStart = new long[TentacleGeometry.TENTACLES];
     private final float[] tentacleHealth = new float[TentacleGeometry.TENTACLES];
     private final long[] regrowAt = new long[TentacleGeometry.TENTACLES];
+    /** Per tentacle holding a ship: the ship and the point of its hull that the tentacle grips (synced for drawing). */
+    private final java.util.UUID[] shipId = new java.util.UUID[TentacleGeometry.TENTACLES];
+    private final double[] shipPos = new double[TentacleGeometry.TENTACLES * 3];
     private int severedMask;
 
     private @Nullable BlockPos home;
@@ -188,7 +194,10 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
         for (int i = 0; i < TentacleGeometry.TENTACLES; i++) {
             Vec3 target = null;
             float reach = 0.0F;
-            if (this.heldId[i] >= 0) {
+            if (this.heldId[i] == SHIP) {
+                target = new Vec3(this.shipPos[i * 3], this.shipPos[i * 3 + 1], this.shipPos[i * 3 + 2]);
+                reach = Mth.clamp((time - this.reachStart[i]) / 10.0F, 0.0F, 1.0F);
+            } else if (this.heldId[i] >= 0) {
                 Entity held = this.level().getEntity(this.heldId[i]);
                 if (held != null) {
                     target = held.position().add(0.0, held.getBbHeight() / 2.0, 0.0);
@@ -220,7 +229,7 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
     public int heldTentacles() {
         int count = 0;
         for (int id : this.heldId) {
-            if (id >= 0) {
+            if (id != NONE) {
                 count++;
             }
         }
@@ -382,6 +391,11 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
                 }
             }
         }
+        if (this.level() instanceof ServerLevel server
+                && dev.ohnelags.iaflegends.kraken.compat.ShipHooks.shipWakes(server, this.centre(), radius)) {
+            this.wakeUp(null);
+            return;
+        }
         for (Player player : this.level().getEntitiesOfClass(Player.class, box)) {
             if (this.isEligible(player) && player.isInWater() && this.horizontalDistance(player) <= radius * 0.5) {
                 this.wakeUp(player);
@@ -452,6 +466,7 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
                 candidates.add(living);
             }
         }
+        free -= this.grabShips(centre, reach, free, now);
         candidates.removeIf(e -> e.position().distanceTo(centre) > reach);
         candidates.sort(Comparator.comparingDouble(e -> e.distanceToSqr(centre)));
         for (Entity candidate : candidates) {
@@ -465,6 +480,25 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
             this.grab(tentacle, candidate, now);
             free--;
         }
+    }
+
+    /** Sets tentacles on occupied Sable ships (two per ship). Returns how many tentacles it used. */
+    private int grabShips(Vec3 centre, double reach, int free, long now) {
+        int used = 0;
+        if (free <= 0 || !(this.level() instanceof ServerLevel level)) {
+            return 0;
+        }
+        for (var ship : dev.ohnelags.iaflegends.kraken.compat.ShipHooks.occupiedShipsNear(level, centre, reach)) {
+            while (free - used > 0 && this.tentaclesOnShip(ship.id()) < 2) {
+                int tentacle = this.freeTentacleNear(ship.point());
+                if (tentacle < 0) {
+                    return used;
+                }
+                this.grabShip(tentacle, ship.id(), ship.point(), now);
+                used++;
+            }
+        }
+        return used;
     }
 
     private boolean isHeld(Entity entity) {
@@ -500,16 +534,43 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
         this.syncTentacles();
     }
 
+    /** Wraps a tentacle around a Sable ship, gripping its hull at {@code point}. */
+    public void grabShip(int tentacle, java.util.UUID ship, Vec3 point, long now) {
+        this.heldId[tentacle] = SHIP;
+        this.shipId[tentacle] = ship;
+        this.setShipPoint(tentacle, point);
+        this.reachStart[tentacle] = now;
+        this.syncTentacles();
+    }
+
+    private void setShipPoint(int tentacle, Vec3 point) {
+        this.shipPos[tentacle * 3] = point.x;
+        this.shipPos[tentacle * 3 + 1] = point.y;
+        this.shipPos[tentacle * 3 + 2] = point.z;
+    }
+
+    public int tentaclesOnShip(java.util.UUID ship) {
+        int count = 0;
+        for (int i = 0; i < TentacleGeometry.TENTACLES; i++) {
+            if (this.heldId[i] == SHIP && ship.equals(this.shipId[i])) {
+                count++;
+            }
+        }
+        return count;
+    }
+
     public void release(int tentacle) {
-        if (this.heldId[tentacle] >= 0) {
-            this.heldId[tentacle] = -1;
+        if (this.heldId[tentacle] != NONE) {
+            this.heldId[tentacle] = NONE;
+            this.shipId[tentacle] = null;
             this.syncTentacles();
         }
     }
 
     private void releaseAll() {
         for (int i = 0; i < TentacleGeometry.TENTACLES; i++) {
-            this.heldId[i] = -1;
+            this.heldId[i] = NONE;
+            this.shipId[i] = null;
         }
         this.syncTentacles();
     }
@@ -518,7 +579,11 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
         Vec3 beak = this.beakPart().centre();
         Vec3 centre = this.centre();
         for (int i = 0; i < TentacleGeometry.TENTACLES; i++) {
-            if (this.heldId[i] < 0) {
+            if (this.heldId[i] == NONE) {
+                continue;
+            }
+            if (this.heldId[i] == SHIP) {
+                this.updateShipGrab(i, now, centre);
                 continue;
             }
             Entity held = this.level().getEntity(this.heldId[i]);
@@ -548,6 +613,27 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
                     victim.hurt(this.damageSources().mobAttack(this), CRUSH_DAMAGE);
                 }
             }
+        }
+    }
+
+    private void updateShipGrab(int tentacle, long now, Vec3 centre) {
+        ServerLevel level = (ServerLevel) this.level();
+        var target = dev.ohnelags.iaflegends.kraken.compat.ShipHooks.track(level, this.shipId[tentacle], centre, TentacleGeometry.MAX_REACH + 3.0);
+        if (target == null) {
+            this.release(tentacle);
+            return;
+        }
+        long heldFor = now - this.reachStart[tentacle];
+        if (heldFor % 5 == 0) {
+            this.setShipPoint(tentacle, target.point());
+            this.syncTentacles();
+        }
+        if (heldFor < 10) {
+            return;
+        }
+        dev.ohnelags.iaflegends.kraken.compat.ShipHooks.pull(level, target.id(), centre);
+        if (heldFor % 20 == 0 && dev.ohnelags.iaflegends.kraken.compat.ShipHooks.tearHull(level, target.id(), target.point())) {
+            level.playSound(null, target.point().x, target.point().y, target.point().z, SoundEvents.WOOD_BREAK, SoundSource.HOSTILE, 3.0F, 0.5F);
         }
     }
 
@@ -738,6 +824,11 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
         tag.putIntArray("held", this.heldId.clone());
         tag.putLongArray("start", this.reachStart.clone());
         tag.putInt("severed", this.severedMask);
+        ListTag ships = new ListTag();
+        for (double value : this.shipPos) {
+            ships.add(net.minecraft.nbt.DoubleTag.valueOf(value));
+        }
+        tag.put("ship", ships);
         this.entityData.set(TENTACLES, tag);
     }
 
@@ -753,6 +844,10 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
                 this.reachStart[i] = i < start.length ? start[i] : 0L;
             }
             this.severedMask = tag.getInt("severed");
+            ListTag ships = tag.getList("ship", Tag.TAG_DOUBLE);
+            for (int i = 0; i < this.shipPos.length && i < ships.size(); i++) {
+                this.shipPos[i] = ships.getDouble(i);
+            }
         }
     }
 

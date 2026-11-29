@@ -345,4 +345,15 @@ public final class KrakenGameTests {
         helper.assertTrue(kraken.isAlive() && !kraken.isSleeping(), "and the Kraken stays awake");
         helper.succeed();
     }
+
+    /** Needs Sable in run/mods: without it the Kraken simply has no ships to attack, and this test passes trivially. */
+    @GameTest(template = "arena", timeoutTicks = 60)
+    public static void theKrakenTearsAtShipHulls(GameTestHelper helper) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("sable")) {
+            helper.succeed();
+            return;
+        }
+        flood(helper);
+        ShipRig.run(helper);
+    }
 }

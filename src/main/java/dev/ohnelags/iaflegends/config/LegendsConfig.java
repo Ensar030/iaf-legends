@@ -32,6 +32,8 @@ public final class LegendsConfig {
     public static final ModConfigSpec.DoubleValue KRAKEN_WAKE_RADIUS;
     public static final ModConfigSpec.DoubleValue KRAKEN_LURE_RANGE;
     public static final ModConfigSpec.BooleanValue KRAKEN_DESTROYS_BOATS;
+    public static final ModConfigSpec.BooleanValue KRAKEN_ATTACKS_SHIPS;
+    public static final ModConfigSpec.DoubleValue KRAKEN_SHIP_PULL;
     public static final ModConfigSpec.BooleanValue IFRIT_ENABLED;
     public static final ModConfigSpec.BooleanValue AUTOMATON_ENABLED;
     public static final ModConfigSpec.BooleanValue UNICORN_ENABLED;
@@ -79,6 +81,10 @@ public final class LegendsConfig {
                 .defineInRange("wakeRadius", 24.0, 4.0, 128.0);
         KRAKEN_LURE_RANGE = b.comment("Range of the Abyssal Lure in blocks.").defineInRange("lureRange", 64.0, 8.0, 256.0);
         KRAKEN_DESTROYS_BOATS = b.comment("The Kraken wraps boats in its tentacles and crushes them.").define("destroysBoats", true);
+        KRAKEN_ATTACKS_SHIPS = b.comment("Needs Sable. The Kraken wraps ships that carry a player, drags them down and tears blocks out of their hull.")
+                .define("attacksShips", true);
+        KRAKEN_SHIP_PULL = b.comment("How hard one tentacle drags a ship down, as a velocity change per tick in blocks per second.")
+                .defineInRange("shipPull", 0.6, 0.0, 20.0);
         b.pop();
         IFRIT_ENABLED = toggle(b, "ifrit", "The Ifrit and its sanctum in the Nether");
         AUTOMATON_ENABLED = toggle(b, "automaton", "Automatons, the Automaton Creator and the Clockwork Foundry");

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1 – Der Kraken greift Sable-Schiffe an
+- **Sable ist optional** (`[2.0,3.0)`): ohne Sable ändert sich nichts. Mit Sable erkennt der Kraken **Schiffe mit einem Spieler an Bord**: Ein solches Schiff in Wake-Reichweite weckt ihn, und seine Tentakel (bis zu 2 pro Schiff) packen die Hülle.
+- Gepackte Schiffe werden mit einem Impuls **nach unten gezogen** (`shipPull`, Standard 0,6 Blöcke/s pro Tick und Tentakel) und alle 1 Sekunde wird **ein Block aus der Hülle gerissen**. Der Kraken lässt los, wenn niemand mehr an Bord ist oder das Schiff außer Reichweite gerät. Unbesetzte Schiffe lässt er in Ruhe.
+- Neue Config: `kraken.attacksShips`, `kraken.shipPull`.
+- Tests: 65 Gametests (der neue baut ein echtes Schiff, reißt einen Hüllenblock heraus und zieht), der Smoke-Test ohne Sable besteht. **Nicht im Spiel geprüft:** wie stark `shipPull` ein echtes Schiff gegen Auftrieb nach unten zieht, und die Besatzungs-Erkennung mit echten Spielern (Gametests kennen nur FakePlayers). Der Wert ist ungetunt.
+
 ## 0.5.0 – Der Kraken
 Reihenfolge geändert: Der Kraken kommt vor Vampiren, Goblins, Ifrit und Automatons.
 - **Kraken (Mini-Boss):** schläft in einer Höhle am Grund von Kalten und Gefrorenen Tiefseen und wacht erst auf, wenn man ihn weckt:

@@ -10,6 +10,7 @@ An addon for **Ice and Fire Community Edition 2.2+** (NeoForge 1.21.1) that adds
 - NeoForge 21.1.x, Minecraft 1.21.1
 - Ice and Fire Community Edition 2.2+ (with uranus and jupiter)
 - GeckoLib 4.9+
+- Optional: Sable 2.x (the Kraken then also attacks ships)
 
 ## Config
 `config/iaf_legends-common.toml`: one section per category, each with `enabled`. Dread section: queen/dragon health, awaken range, portal shard chances, lich staff chance. Kraken section: health, wake radius, lure range, boat destruction.
@@ -28,7 +29,7 @@ Addon für **Ice and Fire Community Edition 2.2+** (NeoForge 1.21.1). Es bringt 
 **Testen:** `gradlew runGameTestServer` startet die Gametests gegen die Jars in `run/mods`, `gradlew runSmokeServer` den Smoke-Test auf einem echten Server mit den echten Dreadlands (Jars in `run-smoke/mods`), `gradlew runClient` den Dev-Client (Jars in `run-client/mods`).
 
 ## Building / Bauen
-The jars of Ice and Fire CE 2.2, uranus and jupiter are not part of this repository. Copy them from the modpack into `libs/` (compile) and `run/mods/` (gametests), then run `gradlew build`.
+The jars of Ice and Fire CE 2.2, uranus and jupiter are not part of this repository. Copy them (and, for the optional ship attacks, the Sable jars) from the modpack into `libs/` (compile) and `run/mods/` (gametests), then run `gradlew build`.
 
 Die Jars von Ice and Fire CE 2.2, uranus und jupiter liegen nicht im Repo: aus dem Modpack nach `libs/` (Kompilieren) und `run/mods/` (Gametests) kopieren, dann `gradlew build`.
 

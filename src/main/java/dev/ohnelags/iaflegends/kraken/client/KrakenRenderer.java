@@ -58,7 +58,7 @@ public class KrakenRenderer extends GeoEntityRenderer<Kraken> {
                     Mth.lerp(partialTick, part.zo, part.getZ())).add(0.0, part.getBbHeight() / 2.0, 0.0);
             Vec3 anchor = TentacleGeometry.anchor(i, centre, yaw);
             boolean severed = kraken.isSevered(i);
-            boolean reaching = kraken.heldBy(i) >= 0;
+            boolean reaching = kraken.heldBy(i) != -1;
             tube(poseStack, consumer, light, anchor.subtract(origin), tip.subtract(origin), i, time, severed, reaching);
         }
     }
