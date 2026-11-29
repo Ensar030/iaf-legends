@@ -23,6 +23,10 @@ public final class LegendsAttachments {
                     .copyOnDeath()
                     .build());
 
+    /** The game mode a player had before the ghost flight or the free camera put them into spectator mode (-1: none). Saved, so a crash cannot strand them. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> SAVED_MODE =
+            REGISTRY.register("saved_mode", () -> AttachmentType.builder(() -> -1).serialize(com.mojang.serialization.Codec.INT).build());
+
     private LegendsAttachments() {
     }
 }

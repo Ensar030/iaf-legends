@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "iaf_legends:aeon_egg"
+    },
+    "title": {
+      "translate": "advancements.iaf_legends.aeon.egg.title"
+    },
+    "description": {
+      "translate": "advancements.iaf_legends.aeon.egg.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "iaf_legends:aeon_egg"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "item"
+    ]
+  ],
+  "parent": "iaf_legends:aeon/root"
+}

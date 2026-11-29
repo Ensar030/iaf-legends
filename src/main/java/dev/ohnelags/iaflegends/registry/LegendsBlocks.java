@@ -1,6 +1,7 @@
 package dev.ohnelags.iaflegends.registry;
 
 import dev.ohnelags.iaflegends.IafLegends;
+import dev.ohnelags.iaflegends.aeon.block.AeonEggBlock;
 import dev.ohnelags.iaflegends.dread.block.DreadAltarBlock;
 import dev.ohnelags.iaflegends.dread.block.FrostPillarBlock;
 import dev.ohnelags.iaflegends.dread.portal.DreadPortalBlock;
@@ -68,6 +69,15 @@ public final class LegendsBlocks {
                     .sound(SoundType.GRASS)
                     .offsetType(BlockBehaviour.OffsetType.XZ)
                     .pushReaction(PushReaction.DESTROY)));
+
+    /** The egg of the Aeon Dragon. Hatches when lightning strikes close by. */
+    public static final DeferredBlock<AeonEggBlock> AEON_EGG = REGISTRY.register("aeon_egg",
+            () -> new AeonEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLACK)
+                    .strength(3.0F, 9.0F)
+                    .sound(SoundType.AMETHYST)
+                    .lightLevel(state -> 4)
+                    .noOcclusion()));
 
     /** Garlic, grown wild in meadows and forests. A vampire will not hunt anyone who carries it. */
     public static final DeferredBlock<FlowerBlock> GARLIC = REGISTRY.register("garlic",

@@ -10,6 +10,7 @@ import dev.ohnelags.iaflegends.dread.entity.FrostOrb;
 import dev.ohnelags.iaflegends.dread.entity.GlacialOrb;
 import dev.ohnelags.iaflegends.dread.entity.IceShard;
 import dev.ohnelags.iaflegends.aeon.entity.AeonDragon;
+import dev.ohnelags.iaflegends.aeon.entity.AeonTamed;
 import dev.ohnelags.iaflegends.goblin.entity.Goblin;
 import dev.ohnelags.iaflegends.goblin.entity.GoblinBomb;
 import dev.ohnelags.iaflegends.goblin.entity.GoblinLeader;
@@ -94,6 +95,12 @@ public final class LegendsEntities {
                     .sized(18.0F, 18.0F).clientTrackingRange(32).updateInterval(2).fireImmune()
                     .build(IafLegends.id("aeon_dragon").toString()));
 
+    /** The dragon that hatches from the Aeon Egg. An Ice and Fire dragon that grows on to stage 6. */
+    public static final DeferredHolder<EntityType<?>, EntityType<AeonTamed>> AEON_TAMED = REGISTRY.register("aeon_dragon_tamed",
+            () -> EntityType.Builder.of(AeonTamed::new, MobCategory.CREATURE)
+                    .sized(0.78F, 1.2F).clientTrackingRange(16).fireImmune()
+                    .build(IafLegends.id("aeon_dragon_tamed").toString()));
+
     /** A bat-winged blood drinker of the caves; flies in swarms. */
     public static final DeferredHolder<EntityType<?>, EntityType<CaveVampire>> CAVE_VAMPIRE = REGISTRY.register("cave_vampire",
             () -> EntityType.Builder.of(CaveVampire::new, MobCategory.MONSTER)
@@ -132,6 +139,7 @@ public final class LegendsEntities {
         event.put(UNICORN.get(), Unicorn.createAttributes().build());
         event.put(KRAKEN.get(), Kraken.createAttributes().build());
         event.put(AEON_DRAGON.get(), AeonDragon.createAttributes().build());
+        event.put(AEON_TAMED.get(), IceDragonEntity.bakeAttributes().build());
         event.put(FOREST_GOBLIN.get(), Goblin.createAttributes().build());
         event.put(CAVE_GOBLIN.get(), Goblin.createAttributes().build());
         event.put(GOBLIN_CHIEF.get(), GoblinLeader.createLeaderAttributes().build());
@@ -150,6 +158,7 @@ public final class LegendsEntities {
     public static void modifyAttributes(EntityAttributeModificationEvent event) {
         // Ice and Fire adds this attribute to its own dragons only, but the dragon code reads it for every dragon.
         event.add(BLACK_FROST.get(), IafAttributes.DRAGON_FORGE_SPEED, 0.025);
+        event.add(AEON_TAMED.get(), IafAttributes.DRAGON_FORGE_SPEED, 0.025);
     }
 
     private LegendsEntities() {

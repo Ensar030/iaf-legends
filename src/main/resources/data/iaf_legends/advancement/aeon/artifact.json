@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "iaf_legends:end_of_eternity"
+    },
+    "title": {
+      "translate": "advancements.iaf_legends.aeon.artifact.title"
+    },
+    "description": {
+      "translate": "advancements.iaf_legends.aeon.artifact.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "iaf_legends:end_of_eternity"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "item"
+    ]
+  ],
+  "parent": "iaf_legends:aeon/root"
+}

@@ -1,6 +1,7 @@
 package dev.ohnelags.iaflegends.registry;
 
 import dev.ohnelags.iaflegends.IafLegends;
+import dev.ohnelags.iaflegends.aeon.item.EndOfEternityItem;
 import dev.ohnelags.iaflegends.common.DescribedArmorItem;
 import dev.ohnelags.iaflegends.common.DescribedItem;
 import dev.ohnelags.iaflegends.dread.item.DreadsteelSwordItem;
@@ -29,6 +30,14 @@ public final class LegendsItems {
             () -> new DescribedItem(new Item.Properties().rarity(Rarity.RARE).fireResistant()));
     public static final DeferredItem<BlockItem> DREAD_PORTAL_KEYSTONE = REGISTRY.registerSimpleBlockItem(LegendsBlocks.DREAD_PORTAL_KEYSTONE,
             new Item.Properties().rarity(Rarity.EPIC));
+
+    // --- Aeon ---
+    /** The loot of the Aeon Dragon: turns time and weather, and rewinds death. */
+    public static final DeferredItem<Item> END_OF_ETERNITY = REGISTRY.register("end_of_eternity",
+            () -> new EndOfEternityItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
+
+    public static final DeferredItem<BlockItem> AEON_EGG = REGISTRY.registerSimpleBlockItem(LegendsBlocks.AEON_EGG,
+            new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
 
     // --- Goblins ---
     public static final DeferredItem<SwordItem> GOBLIN_DAGGER = REGISTRY.register("goblin_dagger",

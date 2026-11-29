@@ -26,6 +26,9 @@ public final class LegendsClient {
         event.registerEntityRenderer(LegendsEntities.CAVE_VAMPIRE.get(), dev.ohnelags.iaflegends.vampire.client.VampireRenderers.Cave::new);
         event.registerEntityRenderer(LegendsEntities.CASTLE_VAMPIRE.get(), dev.ohnelags.iaflegends.vampire.client.VampireRenderers.Castle::new);
         event.registerEntityRenderer(LegendsEntities.VAMPIRE_LORD.get(), dev.ohnelags.iaflegends.vampire.client.VampireRenderers.Lord::new);
+        event.registerEntityRenderer(LegendsEntities.AEON_DRAGON.get(), dev.ohnelags.iaflegends.aeon.client.AeonRenderer::new);
+        event.registerEntityRenderer(net.minecraft.world.entity.EntityType.ENDER_DRAGON, dev.ohnelags.iaflegends.aeon.client.ShadowDragonRenderer::new);
+        event.registerEntityRenderer(LegendsEntities.AEON_TAMED.get(), dev.ohnelags.iaflegends.aeon.client.AeonTamedRenderer::new);
         event.registerEntityRenderer(LegendsEntities.KRAKEN.get(), dev.ohnelags.iaflegends.kraken.client.KrakenRenderer::new);
         event.registerEntityRenderer(LegendsEntities.WEREWOLF.get(), WerewolfRenderer::new);
         event.registerEntityRenderer(LegendsEntities.FROST_ORB.get(), ctx -> new com.iafenvoy.iceandfire.render.entity.DragonChargeEntityRenderer(ctx, false));

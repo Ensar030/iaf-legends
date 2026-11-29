@@ -25,11 +25,13 @@ public final class LycanNetwork {
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playToServer(ToggleForm.TYPE, ToggleForm.CODEC, (payload, context) ->
+        var registrar = event.registrar("1");
+        registrar.playToServer(ToggleForm.TYPE, ToggleForm.CODEC, (payload, context) ->
                 context.enqueueWork(() -> {
                     if (context.player() instanceof ServerPlayer player) {
                         LycanEvents.toggleForm(player);
                     }
                 }));
+        dev.ohnelags.iaflegends.aeon.AeonNetwork.register(registrar);
     }
 }
