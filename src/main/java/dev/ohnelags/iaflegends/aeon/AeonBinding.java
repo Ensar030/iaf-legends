@@ -34,6 +34,7 @@ public final class AeonBinding {
     /** Key in the persistent data of the shadow: the UUID of its Aeon Dragon. */
     public static final String AEON_KEY = "iaf_legends_aeon";
     private static final String INIT_KEY = "iaf_legends_aeon_init";
+    private static final String LOOT_KEY = "iaf_legends_aeon_loot";
 
     private AeonBinding() {
     }
@@ -128,16 +129,54 @@ public final class AeonBinding {
     public static void onLeave(EntityLeaveLevelEvent event) {
         Entity entity = event.getEntity();
         if (entity instanceof EnderDragon shadow && shadow.level() instanceof ServerLevel level && !level.isClientSide
-                && isBound(shadow) && shadow.getRemovalReason() == Entity.RemovalReason.KILLED) {
+                && isBound(shadow) && shadow.getRemovalReason() == Entity.RemovalReason.KILLED && !shadow.getPersistentData().getBoolean(LOOT_KEY)) {
+            shadow.getPersistentData().putBoolean(LOOT_KEY, true); // once per dragon, however often the event comes
             if (level.getEntity(shadow.getPersistentData().getUUID(AEON_KEY)) instanceof AeonDragon aeon) {
                 aeon.discard();
             }
-            AeonLoot.onKilled(level, podium(level, shadow));
+            // the portal may only be built right after the dragon is removed (the kill command): look at the fountain a moment later
+            PENDING.add(new Pending(level, shadow.getFightOrigin(), 0));
+        }
+    }
+
+    private record Pending(ServerLevel level, BlockPos origin, int age) {
+    }
+
+    private static final java.util.List<Pending> PENDING = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /** The loot is placed two ticks after the kill, when the portal and the vanilla egg are surely there. */
+    @SubscribeEvent
+    public static void onLevelTick(net.neoforged.neoforge.event.tick.LevelTickEvent.Post event) {
+        if (event.getLevel() instanceof ServerLevel level) {
+            for (Pending pending : PENDING) {
+                if (pending.level() == level) {
+                    PENDING.remove(pending);
+                    if (pending.age() >= 1) {
+                        AeonLoot.onKilled(level, podium(level, pending.origin()));
+                    } else {
+                        PENDING.add(new Pending(level, pending.origin(), pending.age() + 1));
+                    }
+                }
+            }
+        }
+    }
+
+    /** Places any waiting loot of this level now (tests, and a server that is shutting down). */
+    public static void flushPending(ServerLevel level) {
+        for (Pending pending : PENDING) {
+            if (pending.level() == level) {
+                PENDING.remove(pending);
+                AeonLoot.onKilled(level, podium(level, pending.origin()));
+            }
         }
     }
 
     /** The top of the exit portal's fountain, where vanilla puts the dragon egg. */
     public static BlockPos podium(ServerLevel level, EnderDragon shadow) {
-        return level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, EndPodiumFeature.getLocation(shadow.getFightOrigin()));
+        return podium(level, shadow.getFightOrigin());
+    }
+
+    public static BlockPos podium(ServerLevel level, BlockPos fightOrigin) {
+        return level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, EndPodiumFeature.getLocation(fightOrigin));
     }
 }

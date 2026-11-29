@@ -85,6 +85,7 @@ public final class SmokeTest {
             checkKrakenLair(server, structures);
             checkVampires(server, structures);
             checkGoblins(server, structures);
+            checkAeon(server);
             IafLegends.LOGGER.info("SMOKETEST PASSED");
         } catch (Throwable t) {
             IafLegends.LOGGER.error("SMOKETEST FAILED", t);
@@ -241,6 +242,42 @@ public final class SmokeTest {
         static boolean isCave(int tribe) {
             return dev.ohnelags.iaflegends.goblin.GoblinTribe.byId(tribe).cave;
         }
+    }
+
+    /**
+     * The real End: its fight's dragon is taken over by an Aeon Dragon that follows it, and when the dragon falls the
+     * Aeon is gone, the egg lies on the portal that the fight has built, and the End of Eternity next to it.
+     * Nobody is in the End, so its chunks do not tick: the entities are driven by hand, as in the gametests.
+     */
+    private static void checkAeon(MinecraftServer server) throws ReflectiveOperationException {
+        ServerLevel end = server.getLevel(net.minecraft.world.level.Level.END);
+        check(end != null && end.getDragonFight() != null, "the End has no dragon fight");
+        for (int cx = -4; cx <= 4; cx++) {
+            for (int cz = -4; cz <= 4; cz++) {
+                end.getChunk(cx, cz);
+            }
+        }
+        var create = net.minecraft.world.level.dimension.end.EndDragonFight.class.getDeclaredMethod("createNewDragon");
+        create.setAccessible(true);
+        var shadow = (net.minecraft.world.entity.boss.enderdragon.EnderDragon) create.invoke(end.getDragonFight());
+        check(shadow != null && shadow.getUUID().equals(end.getDragonFight().getDragonUUID()), "the fight did not create its dragon");
+        shadow.tickCount = 39;
+        for (int t = 0; t < 120; t++) {
+            shadow.tickCount++; // the level counts the ticks, not Entity.tick
+            shadow.tick();
+            dev.ohnelags.iaflegends.aeon.AeonBinding.tick(end, shadow);
+        }
+        check(dev.ohnelags.iaflegends.aeon.AeonBinding.isBound(shadow), "the dragon of the fight has no Aeon Dragon");
+        check(shadow.isInvisible() && shadow.isSilent() && shadow.getMaxHealth() > 900.0F, "the shadow shows, sounds, or is not the Aeon's");
+        IafLegends.LOGGER.info("SMOKETEST aeon: shadow health {}", shadow.getMaxHealth());
+        shadow.kill(); // the kill command path: the dragon is removed first, the portal built right after
+        dev.ohnelags.iaflegends.aeon.AeonBinding.onLeave(new net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent(shadow, end));
+        dev.ohnelags.iaflegends.aeon.AeonBinding.flushPending(end);
+        BlockPos podium = dev.ohnelags.iaflegends.aeon.AeonBinding.podium(end, shadow);
+        check(end.getBlockState(podium.below()).is(dev.ohnelags.iaflegends.registry.LegendsBlocks.AEON_EGG.get()), "no Aeon Egg on the portal below " + podium + ": " + end.getBlockState(podium.below()));
+        var items = end.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(podium).inflate(6, 8, 6),
+                i -> i.getItem().is(dev.ohnelags.iaflegends.registry.LegendsItems.END_OF_ETERNITY.get()));
+        check(items.size() == 1, "the End of Eternity is not on the portal: " + items.size());
     }
 
     private static void check(boolean ok, String message) {

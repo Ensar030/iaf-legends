@@ -59,7 +59,9 @@ public final class AeonLoot {
         if (!pays) {
             return;
         }
-        level.setBlockAndUpdate(podium, LegendsBlocks.AEON_EGG.get().defaultBlockState());
+        // the vanilla dragon egg lies where the fight has just put it (once per world); ours takes its place
+        BlockPos spot = level.getBlockState(podium.below()).is(net.minecraft.world.level.block.Blocks.DRAGON_EGG) ? podium.below() : podium;
+        level.setBlockAndUpdate(spot, LegendsBlocks.AEON_EGG.get().defaultBlockState());
         ItemEntity artifact = new ItemEntity(level, podium.getX() + 0.5, podium.getY() + 3.0, podium.getZ() + 0.5,
                 new ItemStack(LegendsItems.END_OF_ETERNITY.get()));
         artifact.setUnlimitedLifetime();
