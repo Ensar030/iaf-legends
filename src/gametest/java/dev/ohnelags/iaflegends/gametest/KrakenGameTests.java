@@ -311,4 +311,38 @@ public final class KrakenGameTests {
         helper.assertTrue(fromSeaLoot, "a lure can be crafted from vanilla sea loot alone");
         helper.succeed();
     }
+
+    @GameTest(template = "arena", timeoutTicks = 20)
+    public static void aBlastDoesNotEmptyEveryTentaclePool(GameTestHelper helper) {
+        flood(helper);
+        Kraken kraken = kraken(helper, false);
+        kraken.updateParts();
+        float before = kraken.getHealth();
+        Vec3 at = kraken.centre();
+        helper.getLevel().explode(null, at.x, at.y, at.z, 4.0F, net.minecraft.world.level.Level.ExplosionInteraction.NONE);
+        for (int i = 0; i < 8; i++) {
+            helper.assertTrue(!kraken.isSevered(i), "tentacle " + i + " survived the blast");
+        }
+        helper.assertTrue(kraken.getHealth() < before, "but the body took it");
+        helper.succeed();
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 40)
+    public static void theRealTickLoopHuntsAndGrabs(GameTestHelper helper) {
+        flood(helper);
+        Kraken kraken = LegendsEntities.KRAKEN.get().create(helper.getLevel());
+        kraken.moveTo(helper.absoluteVec(Vec3.atBottomCenterOf(CENTRE)));
+        helper.getLevel().addFreshEntity(kraken);
+        Zombie victim = zombie(helper, new BlockPos(29, 10, 20));
+        kraken.setTarget(victim);
+        Vec3 start = kraken.position();
+        for (int t = 0; t < 80; t++) {
+            victim.baseTick();
+            kraken.tick();
+        }
+        helper.assertTrue(kraken.position().distanceTo(start) > 0.5 || kraken.heldTentacles() > 0, "the hunting Kraken moves or grabs");
+        helper.assertTrue(kraken.heldTentacles() >= 1 || !victim.isAlive() || victim.getHealth() < victim.getMaxHealth(), "the zombie is caught");
+        helper.assertTrue(kraken.isAlive() && !kraken.isSleeping(), "and the Kraken stays awake");
+        helper.succeed();
+    }
 }

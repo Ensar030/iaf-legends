@@ -12,7 +12,7 @@ An addon for **Ice and Fire Community Edition 2.2+** (NeoForge 1.21.1) that adds
 - GeckoLib 4.9+
 
 ## Config
-`config/iaf_legends-common.toml`: one section per category, each with `enabled`. Dread section: queen/dragon health, awaken range, portal shard chances, lich staff chance.
+`config/iaf_legends-common.toml`: one section per category, each with `enabled`. Dread section: queen/dragon health, awaken range, portal shard chances, lich staff chance. Kraken section: health, wake radius, lure range, boat destruction.
 
 ## License
 LGPL-3.0-only (see `LICENSE` and `LICENSE-GPL`), the same as Ice and Fire. Ice and Fire by Alexthe666, Community Edition by IAFEnvoy and contributors. This addon references Ice and Fire assets at runtime and does not redistribute them.

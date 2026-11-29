@@ -72,7 +72,7 @@ public final class LegendsConfig {
         VAMPIRE_ENABLED = toggle(b, "vampire", "Vampires and the Vampire Castle");
         GOBLIN_ENABLED = toggle(b, "goblin", "Goblin tribes, camps and warrens");
         b.comment("The Kraken").push("kraken");
-        KRAKEN_ENABLED = b.comment("Enable the Kraken, its lair and its items.").define("enabled", true);
+        KRAKEN_ENABLED = b.comment("Enable the Kraken. When off, sleeping Krakens never wake (the Abyssal Lure does nothing).").define("enabled", true);
         KRAKEN_HEALTH = b.comment("Max health of the Kraken. Each tentacle also has its own health pool of 40.")
                 .defineInRange("health", 400.0, 1.0, 100000.0);
         KRAKEN_WAKE_RADIUS = b.comment("Horizontal distance in blocks at which a boat with a player, or a swimmer, wakes a sleeping Kraken.")

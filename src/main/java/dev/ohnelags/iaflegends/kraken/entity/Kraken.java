@@ -259,7 +259,7 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
 
     /** Wakes the Kraken. Returns false if it was already awake. */
     public boolean wakeUp(@Nullable LivingEntity cause) {
-        if (!this.isSleeping()) {
+        if (!this.isSleeping() || !LegendsConfig.get(LegendsConfig.KRAKEN_ENABLED)) {
             return false;
         }
         if (this.home == null) {
@@ -655,6 +655,11 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
         Entity attacker = source.getEntity();
         if (attacker == this || attacker instanceof KrakenPart) {
             return false;
+        }
+        if (source.is(DamageTypeTags.IS_EXPLOSION)) {
+            // a blast reaches every part at once: it hurts the body (once, thanks to its invulnerability frames),
+            // but must not empty all eight tentacle pools together
+            return this.hurt(source, amount);
         }
         if (part.isBeak()) {
             return this.hurt(source, amount * 1.5F);
