@@ -115,7 +115,9 @@ public class AeonRenderer extends GeoEntityRenderer<AeonDragon> {
     }
 
     private static void vertex(PoseStack.Pose pose, VertexConsumer consumer, Vec3 p, int r, int g, int b, int a) {
-        consumer.addVertex(pose, (float) p.x, (float) p.y, (float) p.z).setColor(r, g, b, a).setUv(0.0F, 0.0F).setLight(FULL_BRIGHT);
+        // every element the format may want: a vertex that misses one crashes the game
+        consumer.addVertex(pose, (float) p.x, (float) p.y, (float) p.z).setColor(r, g, b, a).setUv(0.0F, 0.0F)
+                .setOverlay(net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY).setLight(FULL_BRIGHT).setNormal(pose, 0.0F, 1.0F, 0.0F);
     }
 
     static final class Model extends GeoModel<AeonDragon> {

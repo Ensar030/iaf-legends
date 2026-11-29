@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.1 – Absturz im Ende behoben
+- Der Client stürzte ab, sobald der Äon-Drache gezeichnet wurde („Missing elements in vertex: Normal“): Die Effekt-Flächen (Aura, Strahl, Kugel) lieferten nicht alle Vertex-Elemente. Behoben. Den Absturz fand erst ein echter Client; das Aussehen der Effekte ist weiterhin ungesehen.
+
 ## 0.8.0 – Der Äon-Drache
 Der Enderdrache wird durch den **Äon-Drachen** ersetzt (Config `aeon.enabled`).
 - **Der Boss:** ein titanischer Drache aus lichtschluckendem Sternenstoff mit violetten Rissen, vier magentafarbenen Augen und Schwingen aus schwebenden Obsidian-Fragmenten. Um Hals und Schweif kreisen zerbrochene Endsteinringe. Er **landet nie**, hält Abstand (rund 55 Blöcke) und **springt per Teleport weg**, wenn sich ein Spieler mit Elytren oder einem fliegenden Reittier nähert.
