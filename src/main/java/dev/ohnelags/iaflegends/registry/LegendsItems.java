@@ -39,6 +39,20 @@ public final class LegendsItems {
     public static final DeferredItem<BlockItem> AEON_EGG = REGISTRY.registerSimpleBlockItem(LegendsBlocks.AEON_EGG,
             new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
 
+    // --- Ifrit ---
+    public static final DeferredItem<BlockItem> IFRIT_ALTAR = REGISTRY.registerSimpleBlockItem(LegendsBlocks.IFRIT_ALTAR,
+            new Item.Properties().rarity(Rarity.EPIC).fireResistant());
+    /** Lit on the altar of the sanctum, it calls the Ifrit. */
+    public static final DeferredItem<Item> PRIMORDIAL_EMBER = REGISTRY.register("primordial_ember",
+            () -> new DescribedItem(new Item.Properties().rarity(Rarity.RARE).fireResistant()));
+    /** The loot of the Ifrit: fire immunity, swimming in lava and Pyrokinesis. */
+    public static final DeferredItem<Item> PRIMORDIAL_RING = REGISTRY.register("primordial_ring",
+            () -> new dev.ohnelags.iaflegends.ifrit.item.PrimordialRingItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
+    public static final DeferredItem<Item> IFRIT_ASH = REGISTRY.register("ifrit_ash",
+            () -> new DescribedItem(new Item.Properties().rarity(Rarity.UNCOMMON).fireResistant()));
+    public static final DeferredItem<DeferredSpawnEggItem> IFRIT_SPAWN_EGG = REGISTRY.register("ifrit_spawn_egg",
+            () -> new DeferredSpawnEggItem(LegendsEntities.IFRIT, 0x2A1008, 0xFF6A10, new Item.Properties()));
+
     // --- Goblins ---
     public static final DeferredItem<SwordItem> GOBLIN_DAGGER = REGISTRY.register("goblin_dagger",
             () -> new GoblinDaggerItem(LegendsArmor.GOBLIN, new Item.Properties()

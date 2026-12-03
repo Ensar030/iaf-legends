@@ -58,6 +58,10 @@ public final class LegendsConfig {
     public static final ModConfigSpec.DoubleValue AEON_EGG_RADIUS;
     public static final ModConfigSpec.IntValue AEON_ADULT_AGE;
     public static final ModConfigSpec.BooleanValue IFRIT_ENABLED;
+    public static final ModConfigSpec.DoubleValue IFRIT_HEALTH;
+    public static final ModConfigSpec.BooleanValue IFRIT_GRIEFING;
+    public static final ModConfigSpec.IntValue IFRIT_PYRO_COOLDOWN;
+    public static final ModConfigSpec.DoubleValue IFRIT_PYRO_RANGE;
     public static final ModConfigSpec.BooleanValue AUTOMATON_ENABLED;
     public static final ModConfigSpec.BooleanValue UNICORN_ENABLED;
 
@@ -145,7 +149,14 @@ public final class LegendsConfig {
         AEON_ADULT_AGE = b.comment("Age in days at which the tamed Aeon Dragon reaches stage 6 (Ice and Fire dragons stop at stage 5, age 125).")
                 .defineInRange("stageSixAge", 150, 126, 1000);
         b.pop();
-        IFRIT_ENABLED = toggle(b, "ifrit", "The Ifrit and its sanctum in the Nether");
+        b.comment("The Ifrit, its sanctum in the Nether and the Primordial Ring").push("ifrit");
+        IFRIT_ENABLED = b.comment("The altar of the sanctum can call the Ifrit. When off, it does nothing.").define("enabled", true);
+        IFRIT_HEALTH = b.comment("Max health of the Ifrit.").defineInRange("health", 600.0, 1.0, 1024.0);
+        IFRIT_GRIEFING = b.comment("The lava eruptions of the Ifrit and the flames of the Primordial Ring set blocks on fire. Its fireballs follow the mobGriefing game rule.")
+                .define("griefing", true);
+        IFRIT_PYRO_COOLDOWN = b.comment("Cooldown in ticks of the Pyrokinesis of the Primordial Ring.").defineInRange("pyrokinesisCooldownTicks", 40, 0, 100000);
+        IFRIT_PYRO_RANGE = b.comment("Reach in blocks of the Pyrokinesis.").defineInRange("pyrokinesisRange", 24.0, 4.0, 128.0);
+        b.pop();
         AUTOMATON_ENABLED = toggle(b, "automaton", "Automatons, the Automaton Creator and the Clockwork Foundry");
         UNICORN_ENABLED = toggle(b, "unicorn", "Unicorns");
 

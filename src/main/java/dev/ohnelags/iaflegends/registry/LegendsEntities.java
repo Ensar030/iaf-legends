@@ -14,6 +14,7 @@ import dev.ohnelags.iaflegends.aeon.entity.AeonTamed;
 import dev.ohnelags.iaflegends.goblin.entity.Goblin;
 import dev.ohnelags.iaflegends.goblin.entity.GoblinBomb;
 import dev.ohnelags.iaflegends.goblin.entity.GoblinLeader;
+import dev.ohnelags.iaflegends.ifrit.entity.Ifrit;
 import dev.ohnelags.iaflegends.kraken.entity.Kraken;
 import dev.ohnelags.iaflegends.vampire.entity.CastleVampire;
 import dev.ohnelags.iaflegends.vampire.entity.CaveVampire;
@@ -101,6 +102,17 @@ public final class LegendsEntities {
                     .sized(0.78F, 1.2F).clientTrackingRange(16).fireImmune()
                     .build(IafLegends.id("aeon_dragon_tamed").toString()));
 
+    /** The fiendish lord of the Nether. Hovers; see Ifrit. */
+    public static final DeferredHolder<EntityType<?>, EntityType<Ifrit>> IFRIT = REGISTRY.register("ifrit",
+            () -> EntityType.Builder.<Ifrit>of((type, level) -> new Ifrit(type, level, false), MobCategory.MONSTER)
+                    .sized(1.6F, 3.8F).eyeHeight(3.2F).clientTrackingRange(16).fireImmune().updateInterval(2)
+                    .build(IafLegends.id("ifrit").toString()));
+    /** A fire clone of the Ifrit: weak, short-lived, leaves nothing behind. */
+    public static final DeferredHolder<EntityType<?>, EntityType<Ifrit>> IFRIT_CLONE = REGISTRY.register("ifrit_clone",
+            () -> EntityType.Builder.<Ifrit>of((type, level) -> new Ifrit(type, level, true), MobCategory.MONSTER)
+                    .sized(0.9F, 2.1F).eyeHeight(1.8F).clientTrackingRange(12).fireImmune().updateInterval(2)
+                    .build(IafLegends.id("ifrit_clone").toString()));
+
     /** A bat-winged blood drinker of the caves; flies in swarms. */
     public static final DeferredHolder<EntityType<?>, EntityType<CaveVampire>> CAVE_VAMPIRE = REGISTRY.register("cave_vampire",
             () -> EntityType.Builder.of(CaveVampire::new, MobCategory.MONSTER)
@@ -139,6 +151,8 @@ public final class LegendsEntities {
         event.put(UNICORN.get(), Unicorn.createAttributes().build());
         event.put(KRAKEN.get(), Kraken.createAttributes().build());
         event.put(AEON_DRAGON.get(), AeonDragon.createAttributes().build());
+        event.put(IFRIT.get(), Ifrit.createAttributes().build());
+        event.put(IFRIT_CLONE.get(), Ifrit.createAttributes().build());
         event.put(AEON_TAMED.get(), com.iafenvoy.iceandfire.entity.LightningDragonEntity.bakeAttributes().build());
         event.put(FOREST_GOBLIN.get(), Goblin.createAttributes().build());
         event.put(CAVE_GOBLIN.get(), Goblin.createAttributes().build());

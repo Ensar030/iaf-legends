@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.0 – Der Ifrit
+Das Wiki sagt nur: Herr des Feuers und Boss des Nethers, droppt möglicherweise einen "Primordialring", Pyrokinese-Quelle. Daraus ist geworden:
+- **Heiligtum des Ifrit:** eine Basaltinsel mit Lavagraben, vier Brücken, acht Feuersäulen und dem Altar in der Mitte, in Nether-Wüsten und Basaltdeltas (Struktur `ifrit_sanctum`, zwei Truhen mit Beute). Die Insel steht auf eigenen Beinen und hat offene Luft darüber.
+- **Ritual:** Eine **Urglut** auf den Altar legen ruft den Ifrit (nur im Nether, nicht im friedlichen Modus, nie zwei gleichzeitig; die Urglut bleibt bei einer Ablehnung erhalten). Das Ritual braucht den Ring nicht, weil der Ring die Beute ist: die erste Urglut kommt aus den Truhen des Heiligtums oder aus 4 Lohenruten und einer Ghast-Träne. Weitere Urglut gibt es aus **Ifrit-Asche** und zwei Lohenruten.
+- **Der Ifrit (Boss, GeckoLib):** schwebt auf Abstand über seinem Gegner. Angriffe: drei Feuerbälle im Fächer, **Lava-Ausbrüche** unter und um den Gegner (1,5 Sekunden Warnung durch Flammen), ein **Flammenwirbel**, der alle in der Nähe verbrennt und wegschleudert. Unter der Hälfte der Lebenspunkte kämpft er doppelt so schnell und spaltet bis zu drei **Feuerklone** ab (klein, schwach, kurzlebig, ohne Beute, sie verschwinden mit ihm). Kälte und Wasser schaden ihm doppelt. Die Fireballs folgen der Spielregel mobGriefing, die Ausbrüche der Config `ifrit.griefing`.
+- **Beute:** Primordialring bei jedem Kill, Ifrit-Asche, Lohenruten, manchmal Netherit-Schrott.
+- **Primordialring:** in der Hand (Haupt- oder Nebenhand) feuer- und lavaimmun und deutlich schneller in Lava. **Taste G (Pyrokinese):** ein Flammenstrahl brennt und schiebt, was im Weg ist (auch Feuer, die er trifft, wandern mit) und entzündet, wo er landet; **beim Schleichen** löscht die Taste alle Feuer und Brennenden um den Zielpunkt. Abklingzeit und Reichweite in der Config.
+- Config-Abschnitt `ifrit` (Ein/Aus, Lebenspunkte, Griefing, Abklingzeit, Reichweite), Fortschritte, Rezepte, EN/DE-Texte.
+- Tests: 122 Gametests (9 neu: Hover-Logik, Altar nur im Nether, Altar im Friedensmodus, Heiligtums-Vorlage platzieren, Ausbruch erst nach der Warnung, zweite Phase und Klone, Beute, Ring, Pyrokinese). Der Smoke-Test findet und prüft das Heiligtum im echten Nether (Seed 7). **Ungesehen:** Modell, Leuchten, Animationen und Kampfgefühl im Client, Lavaschwimmen mit echten Spielern, die Sicht in Lava (Nebel bleibt wie Vanilla).
+
 ## 0.8.4 – Äon-Drache: Flügelschlag ruckelt nicht mehr
 - Der in 0.8.3 von Hand gesetzte Flug-Zyklus ließ die Flügel hin und her springen. Echte Ice-and-Fire-Drachen zählen diesen Wert gar nicht, die Flügel schlagen aus der Spielzeit. Der Boss tut jetzt dasselbe.
 

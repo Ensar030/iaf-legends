@@ -69,6 +69,25 @@ public final class LegendsDataGen {
             add(LegendsEntities.CAVE_VAMPIRE.get(), "Cave Vampire");
             add(LegendsEntities.CASTLE_VAMPIRE.get(), "Castle Vampire");
             add(LegendsEntities.VAMPIRE_LORD.get(), "Vampire Lord");
+            add(LegendsEntities.IFRIT.get(), "Ifrit");
+            add(LegendsEntities.IFRIT_CLONE.get(), "Fire Clone");
+            add(LegendsBlocks.IFRIT_ALTAR.get(), "Altar of the Ifrit");
+            add(LegendsItems.PRIMORDIAL_EMBER.get(), "Primordial Ember");
+            add("item.iaf_legends.primordial_ember.desc", "Laid on the altar of an Ifrit sanctum in the Nether, it calls the lord of flame.");
+            add(LegendsItems.PRIMORDIAL_RING.get(), "Primordial Ring");
+            add("item.iaf_legends.primordial_ring.desc", "In hand: immune to fire and lava, fast in lava. Key G commands flames; sneaking puts them out.");
+            add(LegendsItems.IFRIT_ASH.get(), "Ifrit Ash");
+            add("item.iaf_legends.ifrit_ash.desc", "Ash of the lord of flame. With two blaze rods it makes a new Primordial Ember.");
+            add(LegendsItems.IFRIT_SPAWN_EGG.get(), "Ifrit Spawn Egg");
+            add("key.iaf_legends.pyrokinesis", "Pyrokinesis (Primordial Ring)");
+            add("message.iaf_legends.ifrit.disabled", "The altar is cold. The Ifrit is disabled in the config.");
+            add("message.iaf_legends.ifrit.wrong_dimension", "The flames answer only in the Nether.");
+            add("message.iaf_legends.ifrit.peaceful", "The ember will not light in peaceful mode.");
+            add("message.iaf_legends.ifrit.already", "The Ifrit is already awake.");
+            add("message.iaf_legends.ifrit.no_room", "There is no room over the altar for the Ifrit to rise.");
+            advancement(this::add, "ifrit.root", "Ashes and Embers", "Get a Primordial Ember or the ash of an Ifrit.");
+            advancement(this::add, "ifrit.ifrit", "Lord of Flame", "Defeat the Ifrit.");
+            advancement(this::add, "ifrit.ring", "Ring of the First Fire", "Take the Primordial Ring from the Ifrit.");
             add(LegendsItems.VAMPIRE_FANG.get(), "Vampire Fang");
             add(LegendsItems.VIAL_OF_BLOOD.get(), "Vial of Blood");
             add(LegendsItems.VIAL_OF_BLOOD.get().getDescriptionId() + ".desc", "Drink it: bloodlust, and a share of your damage heals you");
@@ -299,6 +318,25 @@ public final class LegendsDataGen {
             add(LegendsEntities.CAVE_VAMPIRE.get(), "Höhlenvampir");
             add(LegendsEntities.CASTLE_VAMPIRE.get(), "Schlossvampir");
             add(LegendsEntities.VAMPIRE_LORD.get(), "Vampirlord");
+            add(LegendsEntities.IFRIT.get(), "Ifrit");
+            add(LegendsEntities.IFRIT_CLONE.get(), "Feuerklon");
+            add(LegendsBlocks.IFRIT_ALTAR.get(), "Altar des Ifrit");
+            add(LegendsItems.PRIMORDIAL_EMBER.get(), "Urglut");
+            add("item.iaf_legends.primordial_ember.desc", "Auf den Altar eines Ifrit-Heiligtums im Nether gelegt ruft sie den Herrn der Flammen.");
+            add(LegendsItems.PRIMORDIAL_RING.get(), "Primordialring");
+            add("item.iaf_legends.primordial_ring.desc", "In der Hand: immun gegen Feuer und Lava, schnell in Lava. Taste G befiehlt den Flammen, Schleichen löscht sie.");
+            add(LegendsItems.IFRIT_ASH.get(), "Ifrit-Asche");
+            add("item.iaf_legends.ifrit_ash.desc", "Asche des Herrn der Flammen. Mit zwei Lohenruten wird daraus eine neue Urglut.");
+            add(LegendsItems.IFRIT_SPAWN_EGG.get(), "Ifrit-Spawn-Ei");
+            add("key.iaf_legends.pyrokinesis", "Pyrokinese (Primordialring)");
+            add("message.iaf_legends.ifrit.disabled", "Der Altar ist kalt. Der Ifrit ist in der Config abgeschaltet.");
+            add("message.iaf_legends.ifrit.wrong_dimension", "Die Flammen antworten nur im Nether.");
+            add("message.iaf_legends.ifrit.peaceful", "Die Urglut zündet im friedlichen Modus nicht.");
+            add("message.iaf_legends.ifrit.already", "Der Ifrit ist schon wach.");
+            add("message.iaf_legends.ifrit.no_room", "Über dem Altar ist kein Platz, damit der Ifrit aufsteigen kann.");
+            advancement(this::add, "ifrit.root", "Asche und Glut", "Besorge dir eine Urglut oder die Asche eines Ifrit.");
+            advancement(this::add, "ifrit.ifrit", "Herr der Flammen", "Besiege den Ifrit.");
+            advancement(this::add, "ifrit.ring", "Ring des ersten Feuers", "Nimm dem Ifrit den Primordialring ab.");
             add(LegendsItems.VAMPIRE_FANG.get(), "Vampirzahn");
             add(LegendsItems.VIAL_OF_BLOOD.get(), "Blutfläschchen");
             add(LegendsItems.VIAL_OF_BLOOD.get().getDescriptionId() + ".desc", "Trinken: Blutrausch, und ein Teil deines Schadens heilt dich");
@@ -496,6 +534,11 @@ public final class LegendsDataGen {
                 basicItem(item);
             }
             spawnEggItem(LegendsItems.KRAKEN_SPAWN_EGG.get());
+            basicItem(LegendsItems.PRIMORDIAL_EMBER.get());
+            basicItem(LegendsItems.PRIMORDIAL_RING.get());
+            basicItem(LegendsItems.IFRIT_ASH.get());
+            spawnEggItem(LegendsItems.IFRIT_SPAWN_EGG.get());
+            withExistingParent("ifrit_altar", modLoc("block/ifrit_altar"));
             for (var item : new net.minecraft.world.item.Item[]{LegendsItems.VAMPIRE_FANG.get(), LegendsItems.VIAL_OF_BLOOD.get(),
                     LegendsItems.VAMPIRE_CLOAK.get(), LegendsItems.VAMPIRE_BANNER_PATTERN.get()}) {
                 basicItem(item);

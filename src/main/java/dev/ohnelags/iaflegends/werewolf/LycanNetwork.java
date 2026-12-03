@@ -33,5 +33,6 @@ public final class LycanNetwork {
                     }
                 }));
         dev.ohnelags.iaflegends.aeon.AeonNetwork.register(registrar);
+        dev.ohnelags.iaflegends.ifrit.IfritNetwork.register(registrar);
     }
 }

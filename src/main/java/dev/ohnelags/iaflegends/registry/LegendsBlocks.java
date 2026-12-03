@@ -79,6 +79,15 @@ public final class LegendsBlocks {
                     .lightLevel(state -> 4)
                     .noOcclusion()));
 
+    /** The altar of the Ifrit's sanctum. A Primordial Ember laid on it calls the Ifrit. */
+    public static final DeferredBlock<dev.ohnelags.iaflegends.ifrit.block.IfritAltarBlock> IFRIT_ALTAR = REGISTRY.register("ifrit_altar",
+            () -> new dev.ohnelags.iaflegends.ifrit.block.IfritAltarBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLACK)
+                    .strength(50.0F, 1200.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.NETHERITE_BLOCK)
+                    .lightLevel(state -> 10)));
+
     /** Garlic, grown wild in meadows and forests. A vampire will not hunt anyone who carries it. */
     public static final DeferredBlock<FlowerBlock> GARLIC = REGISTRY.register("garlic",
             () -> new FlowerBlock(MobEffects.WEAKNESS, 6.0F, BlockBehaviour.Properties.of()

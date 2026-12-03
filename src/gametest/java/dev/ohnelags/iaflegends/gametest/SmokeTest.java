@@ -85,6 +85,7 @@ public final class SmokeTest {
             checkKrakenLair(server, structures);
             checkVampires(server, structures);
             checkGoblins(server, structures);
+            checkIfrit(server, structures);
             checkAeon(server);
             IafLegends.LOGGER.info("SMOKETEST PASSED");
         } catch (Throwable t) {
@@ -107,6 +108,44 @@ public final class SmokeTest {
             check(werewolves == forest, name + ": werewolf spawns " + werewolves);
             check(wolfsbane == forest, name + ": wolfsbane " + wolfsbane);
         }
+    }
+
+    /** The Ifrit's sanctum generates in the real Nether: the altar stands on an island with legs, in a moat of lava, under open air. */
+    private static void checkIfrit(MinecraftServer server, net.minecraft.core.Registry<net.minecraft.world.level.levelgen.structure.Structure> structures) {
+        ServerLevel nether = server.getLevel(net.minecraft.world.level.Level.NETHER);
+        check(nether != null, "no Nether");
+        var holder = structures.getHolderOrThrow(net.minecraft.resources.ResourceKey.create(
+                net.minecraft.core.registries.Registries.STRUCTURE, IafLegends.id("ifrit_sanctum")));
+        var found = nether.getChunkSource().getGenerator().findNearestMapStructure(nether,
+                net.minecraft.core.HolderSet.direct(holder), new BlockPos(0, 64, 0), 100, false);
+        check(found != null, "no Ifrit sanctum within 100 chunks of the Nether origin");
+        BlockPos c = found.getFirst();
+        IafLegends.LOGGER.info("SMOKETEST ifrit sanctum at {}", c);
+        for (int cx = -3; cx <= 3; cx++) {
+            for (int cz = -3; cz <= 3; cz++) {
+                nether.getChunk((c.getX() >> 4) + cx, (c.getZ() >> 4) + cz);
+            }
+        }
+        BlockPos altar = null;
+        for (BlockPos pos : BlockPos.betweenClosed(c.offset(-24, -c.getY() + 20, -24), c.offset(24, -c.getY() + 110, 24))) {
+            if (nether.getBlockState(pos).is(dev.ohnelags.iaflegends.registry.LegendsBlocks.IFRIT_ALTAR.get())) {
+                altar = pos.immutable();
+                break;
+            }
+        }
+        check(altar != null, "the sanctum generated without its altar");
+        int lava = 0;
+        for (int dx = -12; dx <= 12; dx++) {
+            for (int dz = -12; dz <= 12; dz++) {
+                if (nether.getBlockState(altar.offset(dx, -1, dz)).is(net.minecraft.world.level.block.Blocks.LAVA)) {
+                    lava++;
+                }
+            }
+        }
+        IafLegends.LOGGER.info("SMOKETEST ifrit altar at {}, lava in the moat: {}", altar, lava);
+        check(lava > 30, "no moat of lava around the altar: " + lava);
+        check(nether.getBlockState(altar.above(3)).isAir() && nether.getBlockState(altar.above(8)).isAir(), "the arena over the altar is not open");
+        check(!nether.getBlockState(altar.below(5)).isAir(), "the island floats without legs");
     }
 
     /** The Kraken's lair generates on a real deep-sea floor: the sea stays water around it, and the Kraken sleeps in it. */
