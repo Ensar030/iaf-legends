@@ -35,7 +35,8 @@ public class PrimordialRingItem extends DescribedItem {
 
     @Override
     public void inventoryTick(@NotNull ItemStack stack, @NotNull Level level, @NotNull Entity entity, int slot, boolean selected) {
-        if (!(entity instanceof Player player) || !(selected || slot == 40)) {
+        // Inventory.tick numbers the offhand 0, like the first hotbar slot: only the stack itself tells where the ring is
+        if (!(entity instanceof Player player) || (player.getMainHandItem() != stack && player.getOffhandItem() != stack)) {
             return;
         }
         if (!level.isClientSide && player.tickCount % 20 == 0) {

@@ -236,10 +236,16 @@ public final class IfritGameTests {
         ServerPlayer p = player(helper, AT);
         ItemStack ring = new ItemStack(LegendsItems.PRIMORDIAL_RING.get());
         p.setItemInHand(InteractionHand.OFF_HAND, ring);
-        ring.inventoryTick(helper.getLevel(), p, 40, false);
+        p.getInventory().selected = 4;
+        p.getInventory().tick(); // the way the game ticks the inventory of a player
         helper.assertTrue(p.hasEffect(MobEffects.FIRE_RESISTANCE), "in the offhand it protects from fire");
         ServerPlayer bare = player(helper, AT);
+        bare.getInventory().tick();
         helper.assertTrue(!bare.hasEffect(MobEffects.FIRE_RESISTANCE), "without it there is no protection");
+        ServerPlayer packed = player(helper, AT);
+        packed.getInventory().setItem(20, new ItemStack(LegendsItems.PRIMORDIAL_RING.get()));
+        packed.getInventory().tick();
+        helper.assertTrue(!packed.hasEffect(MobEffects.FIRE_RESISTANCE), "a ring deep in the bag does nothing");
         helper.setBlock(AT.above(), Blocks.LAVA);
         helper.setBlock(AT, Blocks.LAVA);
         p.moveTo(helper.absoluteVec(Vec3.atBottomCenterOf(AT)));
