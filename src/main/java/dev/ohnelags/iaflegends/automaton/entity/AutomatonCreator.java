@@ -86,6 +86,7 @@ public class AutomatonCreator extends Monster implements GeoEntity {
         this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(LegendsConfig.get(LegendsConfig.AUTOMATON_CREATOR_HEALTH));
         this.setHealth(this.getMaxHealth());
         this.setPersistenceRequired();
+        this.bossEvent.setVisible(false); // no bar while he sleeps
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -125,10 +126,19 @@ public class AutomatonCreator extends Monster implements GeoEntity {
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 5, false, false, e -> true));
+        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Automaton.class, 5, false, false, e -> ((Automaton) e).isOwned()));
+    }
+
+    @Override
+    public boolean canAttack(@NotNull LivingEntity target) {
+        return !Automaton.sameSide(this, target) && super.canAttack(target);
     }
 
     @Override
     public boolean hurt(@NotNull DamageSource source, float amount) {
+        if (source.getEntity() != null && source.getEntity() != this && Automaton.sameSide(this, source.getEntity())) {
+            return false; // a stray arrow of one of his machines
+        }
         if (this.dormant && amount > 0.0F) {
             this.wake();
         }
@@ -168,8 +178,8 @@ public class AutomatonCreator extends Monster implements GeoEntity {
         if (this.tickCount % 3 == 0 && this.level() instanceof ServerLevel server) {
             server.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, this.getX() - 0.6, this.getY() + 4.6, this.getZ() - 0.6, 1, 0.1, 0.0, 0.1, 0.01);
         }
-        this.gatlingCooldown = Math.max(0, this.gatlingCooldown - (this.isOverdriven() ? 2 : 1));
-        this.stompCooldown = Math.max(0, this.stompCooldown - (this.isOverdriven() ? 2 : 1));
+        this.gatlingCooldown = Math.max(0, this.gatlingCooldown - 1);
+        this.stompCooldown = Math.max(0, this.stompCooldown - 1);
         this.chargeCooldown = Math.max(0, this.chargeCooldown - 1);
         this.summonCooldown = Math.max(0, this.summonCooldown - 1);
         this.attackGap = Math.max(0, this.attackGap - 1);

@@ -66,6 +66,7 @@ public class Automaton extends Monster implements GeoEntity, RangedAttackMob {
     private final Kind kind;
     @Nullable
     private UUID master;
+    private int makerMisses;
     @Nullable
     private UUID owner;
 
@@ -134,7 +135,30 @@ public class Automaton extends Monster implements GeoEntity, RangedAttackMob {
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this, Automaton.class).setAlertOthers(Automaton.class));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, e -> !this.isOwned()));
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Mob.class, 5, true, false,
-                e -> this.isOwned() && e instanceof Enemy && !(e instanceof Automaton) && !(e instanceof AutomatonCreator)));
+                e -> this.isOwned() && e instanceof Enemy));
+    }
+
+    private static final UUID WILD = new UUID(0L, 0L);
+
+    /** The side an entity fights on: a player, or the machines he owns, or the Creator and every machine nobody owns. */
+    private static UUID side(net.minecraft.world.entity.Entity entity) {
+        if (entity instanceof Automaton machine) {
+            return machine.owner != null ? machine.owner : WILD;
+        }
+        return entity instanceof AutomatonCreator ? WILD : entity.getUUID();
+    }
+
+    /** True for allies: the Creator and his machines, or a player and his own machines. Allies never hurt or target each other. */
+    public static boolean sameSide(net.minecraft.world.entity.Entity a, net.minecraft.world.entity.Entity b) {
+        return side(a).equals(side(b));
+    }
+
+    @Override
+    public boolean hurt(@NotNull net.minecraft.world.damagesource.DamageSource source, float amount) {
+        if (source.getEntity() != null && source.getEntity() != this && sameSide(this, source.getEntity())) {
+            return false; // a stray arrow of an ally
+        }
+        return super.hurt(source, amount);
     }
 
     /** An owned machine runs after its owner when he is out of reach. */
@@ -174,10 +198,7 @@ public class Automaton extends Monster implements GeoEntity, RangedAttackMob {
 
     @Override
     public boolean canAttack(@NotNull LivingEntity target) {
-        if (this.owner != null && this.owner.equals(target.getUUID())) {
-            return false; // never against the owner
-        }
-        return !(target instanceof Automaton other && this.owner != null && this.owner.equals(other.owner)) && super.canAttack(target);
+        return !sameSide(this, target) && super.canAttack(target); // never against the owner, his machines or the Creator's side
     }
 
     @Override
@@ -188,7 +209,9 @@ public class Automaton extends Monster implements GeoEntity, RangedAttackMob {
         }
         if (this.master != null && this.tickCount % 20 == 0 && this.level() instanceof ServerLevel server) {
             Entity maker = server.getEntity(this.master);
-            if (maker == null || !maker.isAlive()) {
+            // a maker that is only not loaded for a moment (chunk order after a relog) does not count: five seconds without him
+            this.makerMisses = maker != null && maker.isAlive() ? 0 : this.makerMisses + 1;
+            if (this.makerMisses >= 5 || maker != null && !maker.isAlive()) {
                 this.shutDown();
             }
         }

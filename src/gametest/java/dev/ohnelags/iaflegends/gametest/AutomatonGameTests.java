@@ -165,14 +165,38 @@ public final class AutomatonGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "arena", timeoutTicks = 40)
+    public static void theCreatorAndHisMachinesNeverFightEachOther(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        AutomatonCreator creator = creator(helper, AT);
+        Automaton minion = machine(helper, Automaton.Kind.BLADESEEKER, AT.offset(4, 0, 0));
+        minion.setMaster(creator.getUUID());
+        Arrow stray = new Arrow(level, creator, new ItemStack(net.minecraft.world.item.Items.ARROW), null);
+        float machineHealth = minion.getHealth();
+        float creatorHealth = creator.getHealth();
+        helper.assertTrue(!minion.hurt(level.damageSources().arrow(stray, creator), 5.0F) && minion.getHealth() == machineHealth, "his arrow does not hurt his machine");
+        helper.assertTrue(!creator.hurt(level.damageSources().mobAttack(minion), 5.0F) && creator.getHealth() == creatorHealth, "nor a machine its maker");
+        helper.assertTrue(!minion.canAttack(creator) && !creator.canAttack(minion), "so neither ever picks the other as a target");
+        ServerPlayer p = player(helper, AT.offset(2, 0, 2));
+        Automaton mine = machine(helper, Automaton.Kind.BARB_WHEEL, AT.offset(0, 0, 4));
+        mine.setOwner(p.getUUID());
+        helper.assertTrue(creator.canAttack(mine) && mine.canAttack(creator) && mine.canAttack(minion), "a machine of the player fights the Creator and his side");
+        helper.assertTrue(creator.canAttack(p) && minion.canAttack(p) && !mine.canAttack(p), "and the player is prey for the Creator but never for his own machine");
+        creator.discard();
+        minion.discard();
+        mine.discard();
+        helper.succeed();
+    }
+
     // --- the machines and the Control Rod ---
 
-    @GameTest(template = "arena", timeoutTicks = 100)
+    @GameTest(template = "arena", timeoutTicks = 160)
     public static void aMachineWithoutItsMakerShutsDown(GameTestHelper helper) {
         Automaton machine = machine(helper, Automaton.Kind.BLADESEEKER, AT);
         machine.setMaster(UUID.randomUUID());
-        helper.runAfterDelay(45, () -> {
-            helper.assertTrue(machine.isRemoved(), "no maker, no machine");
+        helper.runAfterDelay(30, () -> helper.assertTrue(!machine.isRemoved(), "not at once: the maker may only be loading"));
+        helper.runAfterDelay(125, () -> {
+            helper.assertTrue(machine.isRemoved(), "no maker for five seconds, no machine");
             helper.succeed();
         });
     }
