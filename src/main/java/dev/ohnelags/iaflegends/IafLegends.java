@@ -48,6 +48,7 @@ public final class IafLegends {
         modBus.addListener(LegendsEntities::modifyAttributes);
         modBus.addListener(LegendsEntities::registerSpawnPlacements);
         modBus.addListener(LycanNetwork::register);
+        modBus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent e) -> e.enqueueWork(dev.ohnelags.iaflegends.bestiary.LegendsBestiary::register));
         modBus.addListener(IafLegends::modifyDefaultComponents);
         NeoForge.EVENT_BUS.addListener(LegendsEffects::registerBrewing);
     }

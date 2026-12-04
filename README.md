@@ -4,7 +4,7 @@
 
 An addon for **Ice and Fire Community Edition 2.2+** (NeoForge 1.21.1) that adds the content the Ice and Fire wiki has listed as *upcoming* for years. It also makes Ice and Fire items obtainable that CE registers but never drops (Blade and Staff of the Dreaded Queen, Lich Staff, Dreadwood, ...).
 
-**Status: 0.10.0.** Done: every category of the wiki's Upcoming page: Unicorns, the Dread Queen with Black Frost and the Dreadlands, Werewolves, the Kraken, Vampires, Goblins, the Ifrit, a reworked End boss and the Automatons.
+**Status: 0.10.1.** Done: every category of the wiki's Upcoming page: Unicorns, the Dread Queen with Black Frost and the Dreadlands, Werewolves, the Kraken, Vampires, Goblins, the Ifrit, a reworked End boss and the Automatons.
 
 ## Content
 
@@ -17,6 +17,8 @@ An addon for **Ice and Fire Community Edition 2.2+** (NeoForge 1.21.1) that adds
 - **Aeon Dragon:** the Ender Dragon is replaced by a boss that never lands, keeps its distance, blinks away from fliers, fires a violet laser and pulls players into a gravitational singularity. It leaves *The End of Eternity* (turns time and weather, rewinds death) and an Aeon Egg that hatches by lightning into a stage 6 dragon with a dimension leap (key J).
 - **Ifrit:** the fire lord of the Nether sleeps in no cave: a basalt sanctum with a lava moat holds his altar. A Primordial Ember calls him. He hovers, hurls fireballs, lets lava erupt under his enemies and splits off fire clones in the second phase. He leaves the Primordial Ring: immunity to fire and lava, speed in lava and Pyrokinesis (key G; sneaking puts fires out).
 - **Automatons:** the Automaton Creator sleeps in the Clockwork Foundry, a walled copper hall in the desert and badlands. He wakes when you come near, rains arrows from his gatling, stamps the ground, builds Barb Wheels (arrow shooters) and Bladeseekers (sword fighters) and, in the second phase, charges. When he falls, the machines he built fall silent. He leaves the Automaton Core: with Clockwork Gears it makes the Control Rod, which takes over Barb Wheels and Bladeseekers as your own army.
+
+- **Bestiary:** nine pages of this mod join the Ice and Fire bestiary (handed out by its lectern).
 
 ## Requirements
 - NeoForge 21.1.x, Minecraft 1.21.1
@@ -36,7 +38,7 @@ LGPL-3.0-only (see `LICENSE` and `LICENSE-GPL`), the same as Ice and Fire. See `
 
 Addon für **Ice and Fire Community Edition 2.2+** (NeoForge 1.21.1). Es bringt die Inhalte, die im Ice-and-Fire-Wiki seit Jahren unter *Upcoming* stehen. Außerdem bekommen CE-Items, die registriert, aber nirgends erhältlich sind, endlich eine Quelle.
 
-**Stand 0.10.0.** Fertig: alle Kategorien der Upcoming-Seite des Wikis: Einhörner, die Dread Queen mit Black Frost und die Dreadlands, Werwölfe, der Kraken, Vampire, Goblins, der Ifrit, ein überarbeiteter End-Boss und die Automatons.
+**Stand 0.10.1.** Fertig: alle Kategorien der Upcoming-Seite des Wikis: Einhörner, die Dread Queen mit Black Frost und die Dreadlands, Werwölfe, der Kraken, Vampire, Goblins, der Ifrit, ein überarbeiteter End-Boss und die Automatons.
 
 - **Einhörner:** Spawn, Zähmung, Heilaura, Horn, Trank der Reinheit, Bannermuster.
 - **Dread Queen, Black Frost, Dreadlands:** Jedes Mausoleum hat ein Dread-Portal; 9 Portalscherben aus Mausoleum-Kisten öffnen den Weg in die Dreadlands (dunkle, gefrorene Dimension, dichter Nebel, ewiger Schneesturm). In ihrer Burg wartet Cryona mit dem untoten Eisdrachen Black Frost (Bosskampf in zwei Phasen, Dienerwellen, Drachenreiten). Mit ihrer Krone auf dem Kopf zähmen drei voll aufgeladene Stab-Schüsse Black Frost.

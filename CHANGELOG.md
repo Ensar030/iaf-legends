@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.1 – Bestiary-Seiten
+- Das Bestiary von Ice and Fire hat jetzt **neun Seiten dieses Mods**: Einhörner, Dread Queen, Werwölfe, Kraken, Vampire, Goblins, Ifrit, Äon-Drache und Automatons (15 Textseiten, Englisch und Deutsch). Die Seiten treten in die Seiten-Registry des Buches ein; das Lesepult von Ice and Fire verteilt sie wie seine eigenen. Die Texte liegen unter `assets/iceandfire/lang/bestiary/<sprache>_0/legends_*.txt` (Quelle: `tools/gen_bestiary.py`), die deutschen ohne Umlaute, weil das Buch eine eigene Bitmap-Schrift hat.
+- Tests: 135 Gametests (2 neu: Seiten registriert und dem frischen Buch angeboten, Textdateien in beiden Sprachen vorhanden). **Ungesehen:** das Aussehen der Seiten im Buch (Zeilenbreite, Umbruch), ob das Lesepult sie wirklich ausgibt, die Schrift der deutschen Seiten.
+
 ## 0.10.0 – Die Automatons
 Das Wiki sagt nur: Der Automaton Creator kontrolliert und erschafft Roboter, seine Armee besteht aus Barb Wheels (Feuerpfeile) und Bladeseekers (Schwertangriffe), er reitet einen riesigen Mech. Daraus ist geworden:
 - **Uhrwerk-Gießerei:** ein ummauerter Hof mit Kupfer-Stein-Halle, vier Schornsteinen mit Rauch, Werkbank-Reihe, Schienen, drei Truhen, fünf Wachmaschinen und dem schlafenden Creator auf seinem Podest, in Wüste und Tafelbergen (Struktur `clockwork_foundry`).
