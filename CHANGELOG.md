@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.1 – Köpfe und Goblin-Stimmen
+- **Fehler:** Nach einem Schlag drehten sich die Köpfe von Goblins (z. B. Goblin-König), Vampiren, Werwölfen und dem Ifrit wild herum. GeckoLib liefert den Kopfwinkel als einfache Differenz von Kopf- und Körperdrehung, ohne sie in den Bereich -180 bis 180 Grad zu bringen; nach Rückstoß oder einer Drehung zum Angreifer sind das z. B. 340 statt -20 Grad. Neue Klasse `HeadLook` bringt den Winkel in den Bereich und begrenzt ihn auf 70 Grad zur Seite und 45 Grad hoch/runter. **Ungesehen im Spiel:** die Ursache folgt aus dem GeckoLib-Code, der Fehler selbst wurde nicht nachgestellt.
+- **Goblin-Stimmen:** Die synthetischen Goblin-Laute klangen schlecht und sind entfernt (9 Klangereignisse, 21 Dateien). Goblins sprechen jetzt mit Plünderer-Stimmen (klein hoch, Häuptlinge und König mit Vindicator-Stimme und Ravager-Gebrüll, tiefer). **Ungehört**, wie das klingt.
+
 ## 0.12.0 – Der Äon-Drache, neu gebaut
 Auf Wunsch komplett überarbeitet: Der Äon-Drache **ist jetzt der Vanilla-Enderdrache** mit seiner ganzen Logik; nur das Feuer wird ersetzt.
 - **Logik:** keine eigene Entität und keine eigene KI mehr. Phasen, Landen, Kristalle, Bossleiste, Tod und Ei bleiben Vanilla. Der Feuerball des Sturzflugs und die Atemwolke im Sitzen werden beim Erscheinen abgefangen und durch den violetten Laser ersetzt (Aufladen 1,5 s, Strahl 2 s, begrenzte Drehgeschwindigkeit, vorausgezielt). Schaden `AEON_LASER_DAMAGE`, Krater nur mit Griefing.

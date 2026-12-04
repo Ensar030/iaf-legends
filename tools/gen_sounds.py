@@ -617,74 +617,6 @@ def _(rng, v):
 
 # --- Goblins
 
-def _goblin_syllable(rng, f, length, vowel="e", rough=0.15):
-    return voice(rng, length, [(0, f), (0.5, f * 1.15), (1, f * 0.9)], vowel, rough=rough, rough_hz=50, breath=0.1, shift=1.15,
-                 amp=[(0, 0), (0.1, 1), (0.6, 0.8), (1, 0)])
-
-
-@event("goblin.ambient", 2, 0.55)
-def _(rng, v):
-    x = []
-    t = 0.0
-    for k in range(3 + v):
-        s = _goblin_syllable(rng, rng.uniform(340, 460), rng.uniform(0.12, 0.2), rng.choice("ei"))
-        add(x, s, t, 1.0)
-        t += rng.uniform(0.2, 0.3)
-    return x
-
-
-@event("goblin.hurt", 2, 0.85)
-def _(rng, v):
-    return voice(rng, 0.35, [(0, 600 + 40 * v), (1, 400)], [(0, "i"), (1, "a")], rough=0.3, rough_hz=60, breath=0.1, shift=1.15,
-                 amp=[(0, 0), (0.05, 1), (0.6, 0.8), (1, 0)])
-
-
-@event("goblin.death", 1, 0.9)
-def _(rng, v):
-    x = voice(rng, 0.9, [(0, 500), (0.3, 450), (1, 150)], [(0, "i"), (1, "o")], rough=0.4, rough_hz=45, breath=0.2, shift=1.1,
-              amp=[(0, 0), (0.05, 1), (0.6, 0.8), (1, 0)])
-    add(x, thud(rng, 0.3, 120, 50, 0.2, 500), 0.7, 0.5)
-    return x
-
-
-@event("goblin.cackle", 1, 0.85)
-def _(rng, v):
-    x = []
-    for k in range(7):
-        f = 320 if k % 2 == 0 else 470
-        add(x, _goblin_syllable(rng, f, 0.11, "e", 0.25), k * 0.17, 1.0)
-    return x
-
-
-@event("goblin_leader.ambient", 2, 0.6)
-def _(rng, v):
-    return voice(rng, 1.0, [(0, 150), (0.5, 170 + 10 * v), (1, 130)], [(0, "o"), (1, "a")], rough=0.5, rough_hz=38, breath=0.25,
-                 shift=0.95, drv=1.0, amp=[(0, 0), (0.2, 1), (0.8, 0.8), (1, 0)])
-
-
-@event("goblin_leader.hurt", 2, 0.9)
-def _(rng, v):
-    return voice(rng, 0.45, [(0, 200), (0.3, 230 + 10 * v), (1, 140)], [(0, "a"), (1, "o")], rough=0.5, rough_hz=45, breath=0.2,
-                 shift=0.95, drv=1.5, amp=[(0, 0), (0.05, 1), (0.6, 0.8), (1, 0)])
-
-
-@event("goblin_leader.death", 1, 0.95)
-def _(rng, v):
-    x = voice(rng, 1.3, [(0, 220), (1, 60)], [(0, "a"), (1, "u")], rough=0.5, rough_hz=40, breath=0.3, shift=0.95, drv=1.5,
-              amp=[(0, 0), (0.05, 1), (0.6, 0.8), (1, 0)])
-    add(x, thud(rng, 0.4, 100, 40, 0.3, 500), 1.0, 0.7)
-    return x
-
-
-@event("goblin_leader.roar", 1, 0.95)
-def _(rng, v):
-    x = voice(rng, 1.4, [(0, 120), (0.3, 220), (1, 90)], [(0, "o"), (0.5, "a"), (1, "o")], rough=0.6, rough_hz=34, breath=0.3,
-              shift=0.95, drv=2.0, amp=[(0, 0), (0.1, 1), (0.7, 0.9), (1, 0)])
-    return reverb(x, 0.25, 0.5)
-
-
-# --- Ifrit
-
 @event("ifrit.ambient", 2, 0.6)
 def _(rng, v):
     x = voice(rng, 2.0, [(0, 60), (1, 70 + 5 * v)], [(0, "o"), (1, "a")], rough=0.8, rough_hz=18, breath=0.6, shift=0.8, drv=1.0,
@@ -934,13 +866,6 @@ def _(rng, v):
 def _(rng, v):
     x = whoosh(rng, 0.4, [(0, 800), (1, 3500)], 1.5, [(0, 0), (0.4, 1), (1, 0)])
     add(x, voice(rng, 0.3, [(0, 300), (1, 220)], "a", rough=0.4, breath=0.4, amp=[(0, 0), (0.1, 1), (1, 0)]), 0.05, 0.5)
-    return x
-
-
-@event("goblin.throw", 2, 0.7)
-def _(rng, v):
-    x = whoosh(rng, 0.3, [(0, 600), (1, 2200)], 1.0)
-    add(x, _goblin_syllable(rng, 420 + 40 * v, 0.1, "o", 0.1), 0, 0.6)
     return x
 
 

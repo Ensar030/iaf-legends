@@ -1,6 +1,5 @@
 package dev.ohnelags.iaflegends.goblin.entity;
 
-import dev.ohnelags.iaflegends.registry.LegendsSounds;
 
 import dev.ohnelags.iaflegends.config.LegendsConfig;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -83,7 +82,7 @@ public class GoblinLeader extends Goblin {
             goblin.setTarget(target);
             count++;
         }
-        this.playSound(LegendsSounds.GOBLIN_LEADER_ROAR.get(), 2.0F, 1.0F);
+        this.playSound(net.minecraft.sounds.SoundEvents.RAVAGER_ROAR, 2.0F, 1.1F);
         return count;
     }
 
@@ -96,16 +95,16 @@ public class GoblinLeader extends Goblin {
 
     @Override
     protected net.minecraft.sounds.SoundEvent getAmbientSound() {
-        return LegendsSounds.GOBLIN_LEADER_AMBIENT.get();
+        return net.minecraft.sounds.SoundEvents.VINDICATOR_AMBIENT;
     }
 
     @Override
     protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
-        return LegendsSounds.GOBLIN_LEADER_HURT.get();
+        return net.minecraft.sounds.SoundEvents.VINDICATOR_HURT;
     }
 
     @Override
     protected net.minecraft.sounds.SoundEvent getDeathSound() {
-        return LegendsSounds.GOBLIN_LEADER_DEATH.get();
+        return net.minecraft.sounds.SoundEvents.VINDICATOR_DEATH;
     }
 }

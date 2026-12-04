@@ -67,15 +67,6 @@ public final class LegendsSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> DREAD_QUEEN_HURT = reg("dread_queen.hurt", "Dread Queen hurt", "Dread Queen wird verletzt");
     public static final DeferredHolder<SoundEvent, SoundEvent> DREAD_QUEEN_ROAR = reg("dread_queen.roar", "Dread Queen roars", "Dread Queen brüllt");
     public static final DeferredHolder<SoundEvent, SoundEvent> FROST_SHATTER = reg("frost.shatter", "Ice shatters", "Eis zerspringt");
-    public static final DeferredHolder<SoundEvent, SoundEvent> GOBLIN_AMBIENT = reg("goblin.ambient", "Goblin gabbles", "Goblin schnattert");
-    public static final DeferredHolder<SoundEvent, SoundEvent> GOBLIN_CACKLE = reg("goblin.cackle", "Goblin cackles", "Goblin kichert");
-    public static final DeferredHolder<SoundEvent, SoundEvent> GOBLIN_DEATH = reg("goblin.death", "Goblin dies", "Goblin stirbt");
-    public static final DeferredHolder<SoundEvent, SoundEvent> GOBLIN_HURT = reg("goblin.hurt", "Goblin hurt", "Goblin wird verletzt");
-    public static final DeferredHolder<SoundEvent, SoundEvent> GOBLIN_THROW = reg("goblin.throw", "Goblin throws", "Goblin wirft");
-    public static final DeferredHolder<SoundEvent, SoundEvent> GOBLIN_LEADER_AMBIENT = reg("goblin_leader.ambient", "Goblin chief grunts", "Goblinhäuptling grunzt");
-    public static final DeferredHolder<SoundEvent, SoundEvent> GOBLIN_LEADER_DEATH = reg("goblin_leader.death", "Goblin chief dies", "Goblinhäuptling stirbt");
-    public static final DeferredHolder<SoundEvent, SoundEvent> GOBLIN_LEADER_HURT = reg("goblin_leader.hurt", "Goblin chief hurt", "Goblinhäuptling wird verletzt");
-    public static final DeferredHolder<SoundEvent, SoundEvent> GOBLIN_LEADER_ROAR = reg("goblin_leader.roar", "Goblin chief roars", "Goblinhäuptling brüllt");
     public static final DeferredHolder<SoundEvent, SoundEvent> IFRIT_AMBIENT = reg("ifrit.ambient", "Ifrit rumbles", "Ifrit grollt");
     public static final DeferredHolder<SoundEvent, SoundEvent> IFRIT_DEATH = reg("ifrit.death", "Ifrit dies", "Ifrit stirbt");
     public static final DeferredHolder<SoundEvent, SoundEvent> IFRIT_FIREBALL = reg("ifrit.fireball", "Ifrit hurls fire", "Ifrit schleudert Feuer");

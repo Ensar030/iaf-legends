@@ -59,11 +59,7 @@ public class WerewolfRenderer extends GeoEntityRenderer<Werewolf> {
             super.setCustomAnimations(werewolf, instanceId, state);
             var head = this.getAnimationProcessor().getBone("head");
             EntityModelData data = state.getData(DataTickets.ENTITY_MODEL_DATA);
-            if (head != null && data != null) {
-                // look where the creature looks, on top of the animation
-                head.setRotX(head.getRotX() + data.headPitch() * Mth.DEG_TO_RAD);
-                head.setRotY(head.getRotY() + data.netHeadYaw() * Mth.DEG_TO_RAD);
-            }
+            dev.ohnelags.iaflegends.client.HeadLook.apply(head, data); // look where the creature looks, on top of the animation
         }
     }
 }
