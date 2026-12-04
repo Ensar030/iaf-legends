@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.2 – Durchsicht
+- **Fehler:** Der englische Name des Ifrit fehlte (er ging bei der Automatons-Änderung verloren): Im Spiel stand der Schlüssel `entity.iaf_legends.ifrit`. Behoben.
+- **Leistung:** Die Zeit-Rücklauf-Aufzeichnung durchsuchte jeden Tick das ganze Inventar jedes Spielers nach dem Artefakt; jetzt einmal pro Sekunde.
+- Geprüft und ohne Befund: Lang-Dateien EN/DE (335 Schlüssel, gleich), Item-Modelle und Texturen, Beutetabellen der Mobs, Fortschrittstexte, Rezept-Zutaten, Modell- und Animationsdateien, gestreute Entity-Suchen (alle in festen Takten), statische Speicher (werden bei Abmeldung und Serverende geleert).
+
 ## 0.10.1 – Bestiary-Seiten
 - Das Bestiary von Ice and Fire hat jetzt **neun Seiten dieses Mods**: Einhörner, Dread Queen, Werwölfe, Kraken, Vampire, Goblins, Ifrit, Äon-Drache und Automatons (15 Textseiten, Englisch und Deutsch). Die Seiten treten in die Seiten-Registry des Buches ein; das Lesepult von Ice and Fire verteilt sie wie seine eigenen. Die Texte liegen unter `assets/iceandfire/lang/bestiary/<sprache>_0/legends_*.txt` (Quelle: `tools/gen_bestiary.py`), die deutschen ohne Umlaute, weil das Buch eine eigene Bitmap-Schrift hat.
 - Tests: 135 Gametests (2 neu: Seiten registriert und dem frischen Buch angeboten, Textdateien in beiden Sprachen vorhanden). **Ungesehen:** das Aussehen der Seiten im Buch (Zeilenbreite, Umbruch), ob das Lesepult sie wirklich ausgibt, die Schrift der deutschen Seiten.

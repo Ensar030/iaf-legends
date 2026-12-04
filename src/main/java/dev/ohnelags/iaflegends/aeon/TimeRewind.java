@@ -48,6 +48,8 @@ public final class TimeRewind {
 
     private static final Map<UUID, ArrayDeque<Snapshot>> HISTORY = new HashMap<>();
     private static final Map<UUID, Flight> FLIGHTS = new HashMap<>();
+    /** Players who carried the artifact at their last check. */
+    private static final java.util.Set<UUID> CARRIERS = new java.util.HashSet<>();
 
     private TimeRewind() {
     }
@@ -91,10 +93,20 @@ public final class TimeRewind {
         }
         if (FLIGHTS.containsKey(player.getUUID())) {
             fly(player);
-        } else if (player.getInventory().hasAnyMatching(stack -> stack.is(LegendsItems.END_OF_ETERNITY.get()))) {
+            return;
+        }
+        // looking through the whole inventory every tick is dear: the answer is renewed once a second
+        if (player.tickCount % 20 == 0) {
+            if (player.getInventory().hasAnyMatching(stack -> stack.is(LegendsItems.END_OF_ETERNITY.get()))) {
+                CARRIERS.add(player.getUUID());
+            } else {
+                CARRIERS.remove(player.getUUID());
+                HISTORY.remove(player.getUUID());
+                CARRIERS.remove(player.getUUID());
+            }
+        }
+        if (CARRIERS.contains(player.getUUID())) {
             record(player);
-        } else {
-            HISTORY.remove(player.getUUID());
         }
     }
 
@@ -141,6 +153,7 @@ public final class TimeRewind {
 
     public static void clearAll() {
         HISTORY.clear();
+        CARRIERS.clear();
         FLIGHTS.clear();
     }
 
@@ -184,6 +197,7 @@ public final class TimeRewind {
         player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 100, 4, false, true));
         player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 2.0F, 1.2F);
         HISTORY.remove(player.getUUID());
+        CARRIERS.remove(player.getUUID());
     }
 
     /** Stops a flight without a landing (the player left, died, or changed dimension). */
@@ -198,6 +212,7 @@ public final class TimeRewind {
         if (event.getEntity() instanceof ServerPlayer player) {
             abort(player);
             HISTORY.remove(player.getUUID());
+            CARRIERS.remove(player.getUUID());
         }
     }
 

@@ -93,6 +93,7 @@ public final class LegendsDataGen {
             advancement(this::add, "automaton.root", "Clockwork", "Find a Clockwork Gear.");
             advancement(this::add, "automaton.creator", "The Maker Unmade", "Defeat the Automaton Creator.");
             advancement(this::add, "automaton.rod", "Master of Machines", "Get a Control Rod.");
+            add(LegendsEntities.IFRIT.get(), "Ifrit");
             add(LegendsEntities.IFRIT_CLONE.get(), "Fire Clone");
             add(LegendsBlocks.IFRIT_ALTAR.get(), "Altar of the Ifrit");
             add(LegendsItems.PRIMORDIAL_EMBER.get(), "Primordial Ember");
