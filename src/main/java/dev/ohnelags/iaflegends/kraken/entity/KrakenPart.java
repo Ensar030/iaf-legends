@@ -1,5 +1,6 @@
 package dev.ohnelags.iaflegends.kraken.entity;
 
+import dev.ohnelags.iaflegends.kraken.TentacleGeometry;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.damagesource.DamageSource;
@@ -15,7 +16,7 @@ import org.jetbrains.annotations.NotNull;
  * the level finds them through {@link Kraken#getParts()}. They forward every hit to the Kraken.
  */
 public class KrakenPart extends PartEntity<Kraken> {
-    /** 0 = beak, 1..8 = tentacle 0..7. */
+    /** 0 = beak, 1..8 = tip of tentacle 0..7, 9..16 = middle of tentacle 0..7. */
     private final int slot;
     private final EntityDimensions dimensions;
 
@@ -32,7 +33,10 @@ public class KrakenPart extends PartEntity<Kraken> {
 
     /** The tentacle this part belongs to (0..7), or -1 for the beak. */
     public int tentacle() {
-        return this.slot - 1;
+        if (this.slot == 0) {
+            return -1;
+        }
+        return this.slot <= TentacleGeometry.TENTACLES ? this.slot - 1 : this.slot - 1 - TentacleGeometry.TENTACLES;
     }
 
     @Override

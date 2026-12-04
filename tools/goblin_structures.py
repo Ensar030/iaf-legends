@@ -35,7 +35,7 @@ def banner(t, x, y, z, wool, rotation=0):
 
 def forest_camp(tribe: int) -> Template:
     n = 31
-    t = Template(n, 18, n)
+    t = Template(n, 28, n)
     c = n // 2
     wool = FOREST_WOOL[tribe]
     rnd = [tribe * 7919 + 13]
@@ -51,17 +51,22 @@ def forest_camp(tribe: int) -> Template:
         for z in range(n):
             if dist(x, z) <= 15.4:
                 t.set(x, 0, z, S + "dirt")
-                t.set(x, 1, z, S + ("coarse_dirt" if rand() < 0.5 else "podzol" if rand() < 0.5 else "grass_block"))
+                # not dirt, coarse dirt, podzol or grass: those would let the world generation grow trees inside the camp afterwards
+                t.set(x, 1, z, S + ("gravel" if rand() < 0.4 else "dirt_path" if rand() < 0.6 else "packed_mud"))
     # palisade with a south gate
+    post = {}
     for x in range(n):
         for z in range(n):
             if 13.6 <= dist(x, z) <= 14.6 and not (abs(x - c) <= 1 and z > c):
-                for y in range(2, 6 + int(rand() * 2)):
+                top = 6 + int(rand() * 2)
+                for y in range(2, top):
                     t.set(x, y, z, S + "spruce_log", {"axis": "y"})
+                post[(x, z)] = top
     for k in range(8):
         a = k * math.pi / 4
         x, z = int(round(c + math.cos(a) * 14)), int(round(c + math.sin(a) * 14))
-        t.set(x, 7, z, S + "torch")
+        if (x, z) in post:  # only on top of a post, never in the air
+            t.set(x, post[(x, z)], z, S + "torch")
     # four huts
     for hx, hz in ((6, 6), (20, 6), (6, 20), (20, 20)):
         t.hollow(hx, 2, hz, hx + 4, 5, hz + 4, S + "spruce_planks")
@@ -97,7 +102,7 @@ def forest_camp(tribe: int) -> Template:
     mounted(t, 20.5, 2.0, 17.5, tribe, "minecraft:wolf", False)
     t.entity(25.5, 2.0, 15.5, "iceandfire:troll", 90.0)
     # clear trees and undergrowth inside the walls
-    t.clear_unset(lambda x, y, z: y >= 2 and dist(x, z) <= 13.5)
+    t.clear_unset(lambda x, y, z: (y >= 2 and dist(x, z) <= 13.5) or (y >= 2 and dist(x, z) <= 15.6 and y >= 8) or (y >= 2 and dist(x, z) <= 15.4))
     return t
 
 

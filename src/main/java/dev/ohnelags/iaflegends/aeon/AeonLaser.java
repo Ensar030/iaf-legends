@@ -13,6 +13,7 @@ import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
@@ -159,7 +160,7 @@ public final class AeonLaser {
     }
 
     /** Blocks per pixel of the lightning dragon model at the size the Aeon Dragon is drawn in: render size 30, as an Ice and Fire dragon of the last growth stage (the Aeon Dragon was drawn at 12, the end of stage 3, before; it is two stages bigger now). */
-    public static final double MODEL_SCALE = 30.0 / 48.0;
+    public static final double MODEL_SCALE = 24.0 / 48.0;
     /** From the centre of the vanilla head hitbox (6.5 blocks in front of the body) to the tip of the drawn head (31 model pixels in front of the body). */
     public static final double MOUTH_REACH = 31.0 * MODEL_SCALE - 6.5;
 
@@ -189,6 +190,7 @@ public final class AeonLaser {
             return;
         }
         beam.ticks++;
+        hover(dragon, beam.aim);
         Vec3 mouth = mouth(dragon);
         ServerPlayer target = nearest(level, dragon);
         if (target != null) {
@@ -213,6 +215,21 @@ public final class AeonLaser {
             stop(dragon);
         }
     }
+
+    /** While it charges and fires the dragon hangs in the air, turned towards its aim, instead of flying on. */
+    private static void hover(EnderDragon dragon, Vec3 aim) {
+        if (dragon.getPhaseManager().getCurrentPhase().isSitting()) {
+            return;
+        }
+        dragon.setDeltaMovement(dragon.getDeltaMovement().scale(0.05));
+        if (aim.horizontalDistanceSqr() > 1.0E-4) {
+            float wanted = (float) Math.toDegrees(Math.atan2(aim.x, -aim.z));
+            float turn = Mth.clamp(Mth.wrapDegrees(wanted - dragon.getYRot()), -HOVER_TURN, HOVER_TURN);
+            dragon.setYRot(dragon.getYRot() + turn);
+        }
+    }
+
+    private static final float HOVER_TURN = 4.0F;
 
     private static void stop(EnderDragon dragon) {
         if (BEAMS.remove(dragon.getUUID()) != null && !dragon.level().isClientSide) {

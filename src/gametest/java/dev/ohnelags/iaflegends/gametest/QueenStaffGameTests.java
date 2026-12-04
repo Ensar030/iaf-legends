@@ -282,12 +282,29 @@ public final class QueenStaffGameTests {
         helper.runAfterDelay(QueenStaff.PILLAR_LIFETIME - 20, () ->
                 helper.assertTrue(level.getBlockState(top).is(LegendsBlocks.FROST_PILLAR.get()), "pillar crumbled before half a minute"));
         helper.runAfterDelay(QueenStaff.PILLAR_LIFETIME + 1, () -> {
-            helper.assertTrue(level.getBlockState(top).isAir(), "top must crumble first");
-            helper.assertTrue(level.getBlockState(bottom).is(LegendsBlocks.FROST_PILLAR.get()), "bottom must still stand");
+            helper.assertTrue(level.getBlockState(bottom).isAir(), "the bottom must crumble first");
+            helper.assertTrue(level.getBlockState(top).is(LegendsBlocks.FROST_PILLAR.get()), "the top must still stand");
         });
         helper.runAfterDelay(QueenStaff.PILLAR_LIFETIME + height * QueenStaff.PILLAR_CRUMBLE_STEP + 2, () -> {
             helper.assertTrue(pillar.stream().allMatch(p -> level.getBlockState(p).isAir()), "pillar not fully gone");
             helper.succeed();
         });
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 40)
+    public static void everyChargedLevelFreezesLongerAndThePillarStartsOnSnow(GameTestHelper helper) {
+        ServerPlayer p = wielder(helper, new BlockPos(3, 2, 3), 0.0F);
+        var weakest = dev.ohnelags.iaflegends.dread.entity.GlacialOrb.shoot(helper.getLevel(), p, QueenStaff.chargePower(QueenStaff.CHARGE_THRESHOLD));
+        var full = dev.ohnelags.iaflegends.dread.entity.GlacialOrb.shoot(helper.getLevel(), p, 1.0F);
+        helper.assertTrue(weakest.frozenTicks() >= 80, "even the weakest charged shot freezes for several seconds: " + weakest.frozenTicks());
+        helper.assertTrue(full.frozenTicks() > weakest.frozenTicks(), "a stronger charge keeps the target frozen longer");
+        weakest.discard();
+        full.discard();
+        BlockPos feet = helper.absolutePos(new BlockPos(6, 2, 6));
+        helper.getLevel().setBlock(feet, Blocks.SNOW.defaultBlockState().setValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS, 3), 3);
+        p.moveTo(feet.getX() + 0.5, feet.getY(), feet.getZ() + 0.5, 0.0F, 90.0F);
+        p.setOnGround(true);
+        helper.assertTrue(QueenStaff.isPillarStart(p, feet, Direction.UP), "standing in snow, the player can start the pillar on the snow layer");
+        helper.succeed();
     }
 }

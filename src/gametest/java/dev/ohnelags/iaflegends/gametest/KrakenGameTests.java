@@ -114,7 +114,7 @@ public final class KrakenGameTests {
                 helper.assertTrue(ids.add(part.getId()), "every part has an id of its own");
                 helper.assertTrue(level.getEntityOrPart(part.getId()) == part, "the level finds part " + part.getId());
             }
-            helper.assertTrue(kraken.getParts().length == 9, "a beak and eight tentacles");
+            helper.assertTrue(kraken.getParts().length == 17, "a beak, eight tentacle tips and eight middles");
             KrakenPart tentacle = kraken.tentaclePart(3);
             boolean found = level.getEntities((Entity) null, tentacle.getBoundingBox().inflate(0.1)).contains(tentacle);
             helper.assertTrue(found, "a ray or an explosion near a tentacle tip finds the part");
@@ -355,5 +355,26 @@ public final class KrakenGameTests {
         }
         flood(helper);
         ShipRig.run(helper);
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 60)
+    public static void aTentacleCanBeHitInTheMiddleAndLetsGoOfWhatItHolds(GameTestHelper helper) {
+        flood(helper);
+        Kraken kraken = kraken(helper, false);
+        helper.runAfterDelay(3, () -> {
+            ServerPlayer attacker = player(helper, new BlockPos(5, 3, 5));
+            var middle = kraken.getParts()[1 + dev.ohnelags.iaflegends.kraken.TentacleGeometry.TENTACLES + 2];
+            helper.assertTrue(((KrakenPart) middle).tentacle() == 2, "the middle part belongs to tentacle 2");
+            float before = kraken.tentacleHealth(2);
+            helper.assertTrue(middle.hurt(helper.getLevel().damageSources().playerAttack(attacker), 5.0F), "the middle of a tentacle can be hit");
+            helper.assertTrue(kraken.tentacleHealth(2) == before - 5.0F, "and the tentacle takes the damage");
+            Zombie victim = zombie(helper, new BlockPos(20, 10, 24));
+            kraken.grab(2, victim, helper.getLevel().getGameTime());
+            helper.assertTrue(kraken.heldBy(2) == victim.getId(), "it holds the zombie");
+            middle.hurt(helper.getLevel().damageSources().playerAttack(attacker), 1.0F);
+            helper.assertTrue(kraken.heldBy(2) == -1, "a blow on the tentacle that holds makes it let go");
+            helper.assertTrue(!kraken.isGrabbable(victim), "and it leaves the victim alone for a while");
+            helper.succeed();
+        });
     }
 }

@@ -129,16 +129,16 @@ public final class TimeRewind {
             return false;
         }
         Snapshot target = oldest(player);
-        int cost = LegendsConfig.AEON_REWIND_COST.get();
+        int cost = Xp.pointsForLevels(LegendsConfig.AEON_REWIND_COST.get());
         boolean free = player.getAbilities().instabuild;
-        if (target == null || (!free && player.experienceLevel < cost)) {
+        if (target == null || (!free && Xp.points(player) < cost)) {
             return false;
         }
         if (!ModeGuard.enter(player)) {
             return false;
         }
         if (!free) {
-            player.giveExperienceLevels(-cost);
+            Xp.pay(player, cost);
         }
         player.getCooldowns().addCooldown(LegendsItems.END_OF_ETERNITY.get(), COOLDOWN);
         Vec3 start = player.position();

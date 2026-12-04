@@ -2,6 +2,7 @@ package dev.ohnelags.iaflegends.gametest;
 
 import com.mojang.authlib.GameProfile;
 import dev.ohnelags.iaflegends.aeon.AeonEvents;
+import dev.ohnelags.iaflegends.aeon.Xp;
 import dev.ohnelags.iaflegends.aeon.AeonLeap;
 import dev.ohnelags.iaflegends.aeon.ModeGuard;
 import dev.ohnelags.iaflegends.aeon.TimeRewind;
@@ -84,7 +85,7 @@ public final class AeonItemGameTests {
         try {
             helper.assertTrue(TimeWeather.apply(p, target, TimeWeather.KEEP_WEATHER) == TimeWeather.Result.DONE, "with levels it works");
             helper.assertTrue(level.getDayTime() == before + 3000, "the clock moved by 3000: " + (level.getDayTime() - before));
-            helper.assertTrue(p.experienceLevel == 10 - TimeWeather.timeCost(3000), "and it cost levels: " + p.experienceLevel);
+            helper.assertTrue(Xp.points(p) == Xp.pointsForLevels(10) - Xp.pointsForLevels(TimeWeather.timeCost(3000)), "and it cost points: " + Xp.points(p));
             helper.assertTrue(TimeWeather.apply(p, target, TimeWeather.KEEP_WEATHER) == TimeWeather.Result.NOTHING, "no change, no cost");
         } finally {
             level.setDayTime(before); // tests run side by side: put the clock back in the same tick
@@ -116,7 +117,7 @@ public final class AeonItemGameTests {
         helper.assertTrue(!TimeRewind.tryRescue(p, 100.0F), "without the levels the blow kills");
         p.experienceLevel = 45;
         helper.assertTrue(TimeRewind.tryRescue(p, 100.0F), "with them the blow is turned away");
-        helper.assertTrue(p.experienceLevel == 5, "at a price of 40 levels: " + p.experienceLevel);
+        helper.assertTrue(Xp.points(p) == Xp.pointsForLevels(45) - Xp.pointsForLevels(40), "at a price of 40 levels in points: " + Xp.points(p));
         helper.assertTrue(TimeRewind.isGhost(p) && ModeGuard.isActive(p) && p.gameMode.getGameModeForPlayer() == GameType.SPECTATOR, "the holder is a ghost");
         helper.assertTrue(!TimeRewind.tryRescue(p, 100.0F), "and cannot be rescued twice at once");
         for (int i = 0; i < 200 && TimeRewind.isGhost(p); i++) {

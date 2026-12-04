@@ -288,7 +288,8 @@ public class DreadQueen extends DreadQueenEntity implements GeoEntity {
         if (frost == null) {
             return null;
         }
-        frost.moveTo(this.getX(), this.getY() + 6.0, this.getZ(), this.getYRot(), 0.0F);
+        Vec3 at = this.freeSpotForDragon(level, frost);
+        frost.moveTo(at.x, at.y, at.z, this.getYRot(), 0.0F);
         frost.finalizeSpawn(level, level.getCurrentDifficultyAt(this.blockPosition()), MobSpawnType.MOB_SUMMONED, null);
         frost.bindToQueen(this);
         if (this.getTarget() != null) {
@@ -298,6 +299,25 @@ public class DreadQueen extends DreadQueenEntity implements GeoEntity {
         level.sendParticles(ParticleTypes.SNOWFLAKE, frost.getX(), frost.getY() + 2.0, frost.getZ(), 200, 3.0, 3.0, 3.0, 0.05);
         this.blackFrostId = frost.getUUID();
         return frost;
+    }
+
+    /** A spot near the queen where the dragon fits: up in the air and, if the citadel's roof is in the way, further out. */
+    private Vec3 freeSpotForDragon(ServerLevel level, BlackFrost frost) {
+        net.minecraft.world.phys.AABB box = frost.getBoundingBox().move(-frost.getX(), -frost.getY(), -frost.getZ());
+        for (int radius = 0; radius <= 40; radius += 8) {
+            for (int step = 0; step < (radius == 0 ? 1 : 8); step++) {
+                double angle = step * Math.PI / 4.0 + this.getYRot();
+                double x = this.getX() + Math.cos(angle) * radius;
+                double z = this.getZ() + Math.sin(angle) * radius;
+                for (int up = 6; up <= 24; up += 6) {
+                    double y = this.getY() + up;
+                    if (level.noCollision(frost, box.move(x, y, z).inflate(1.0))) {
+                        return new Vec3(x, y, z);
+                    }
+                }
+            }
+        }
+        return new Vec3(this.getX(), this.getY() + 30.0, this.getZ());
     }
 
     @Nullable

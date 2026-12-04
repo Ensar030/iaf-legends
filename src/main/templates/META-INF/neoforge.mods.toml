@@ -7,6 +7,7 @@ issueTrackerURL = ""
 modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "${mod_name}"
+logoFile = "logo.png"
 authors = "OhneLags"
 credits = "Ice and Fire by Alexthe666, Community Edition by IAFEnvoy and contributors"
 description = '''Continues Ice and Fire: adds the long-announced "upcoming" content to Ice and Fire Community Edition.

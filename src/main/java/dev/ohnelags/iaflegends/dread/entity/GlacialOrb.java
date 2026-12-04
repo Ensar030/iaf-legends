@@ -141,6 +141,13 @@ public class GlacialOrb extends Fireball {
         }
         target.hurt(this.damageSources().indirectMagic(this, owner), this.damage());
         QueenStaff.addFrostbite(target, this.frostStages(), owner);
+        // already the weakest charged shot encases the target in ice for several seconds; every level of charge keeps it frozen longer
+        target.addEffect(new net.minecraft.world.effect.MobEffectInstance(com.iafenvoy.iceandfire.registry.IafMobEffects.FROZEN, this.frozenTicks()), owner);
+    }
+
+    /** How long the target stays frozen solid: 4 seconds at the weakest charge, 12 at full charge. */
+    public int frozenTicks() {
+        return 80 + Math.round(160.0F * this.power);
     }
 
     /** Number of creatures this orb has frozen so far. */

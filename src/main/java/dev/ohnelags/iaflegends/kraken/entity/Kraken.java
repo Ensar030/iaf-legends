@@ -78,7 +78,11 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
     public static final int BOAT_CRUSH_TICKS = 40;
     public static final float BITE_DAMAGE = 14.0F;
     public static final float CRUSH_DAMAGE = 3.0F;
-    private static final int PARTS = TentacleGeometry.TENTACLES + 1;
+    /** The beak, the tip of each tentacle and a hitbox halfway along each tentacle (the tube you see is long; you hit it anywhere). */
+    private static final int PARTS = 2 * TentacleGeometry.TENTACLES + 1;
+    /** Ticks a tentacle holds on before it lets go on its own, and how long the victim is then left alone. */
+    public static final int HOLD_TICKS = 160;
+    public static final int REGRAB_PAUSE = 100;
     /** Marker in {@code heldId}: the tentacle holds nothing / holds a Sable ship. */
     private static final int NONE = -1;
     private static final int SHIP = -2;
@@ -118,7 +122,7 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
         super(type, level);
         this.parts[0] = new KrakenPart(this, 0, 1.6F);
         for (int i = 1; i < PARTS; i++) {
-            this.parts[i] = new KrakenPart(this, i, 2.0F);
+            this.parts[i] = new KrakenPart(this, i, i <= TentacleGeometry.TENTACLES ? 2.4F : 2.0F);
         }
         // Like the Ender Dragon: reserve one entity id per part, so server and client agree on every part's id.
         this.setId(ENTITY_COUNTER.getAndAdd(PARTS + 1) + 1);
@@ -206,7 +210,9 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
                     reach = Mth.clamp((time - this.reachStart[i]) / 10.0F, 0.0F, 1.0F);
                 }
             }
-            this.parts[i + 1].placeAt(TentacleGeometry.tip(i, centre, yaw, time, this.isSleeping(), this.isSevered(i), reach, target));
+            Vec3 tip = TentacleGeometry.tip(i, centre, yaw, time, this.isSleeping(), this.isSevered(i), reach, target);
+            this.parts[i + 1].placeAt(tip);
+            this.parts[TentacleGeometry.TENTACLES + 1 + i].placeAt(TentacleGeometry.anchor(i, centre, yaw).lerp(tip, 0.5));
         }
     }
 
@@ -427,7 +433,8 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
 
     /** What a tentacle may grab: eligible, in the water, and not on a boat (the boat is grabbed first). */
     public boolean isGrabbable(LivingEntity entity) {
-        return this.isEligible(entity) && !(entity.getVehicle() instanceof Boat) && entity.isInWaterOrBubble();
+        return this.isEligible(entity) && !(entity.getVehicle() instanceof Boat) && entity.isInWaterOrBubble()
+                && this.level().getGameTime() >= this.regrabAfter.getOrDefault(entity.getId(), 0L);
     }
 
     private void acquireTarget() {
@@ -594,6 +601,10 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
                 continue;
             }
             long heldFor = now - this.reachStart[i];
+            if (heldFor > HOLD_TICKS && !(held instanceof Boat)) {
+                this.letGo(i, held);
+                continue;
+            }
             if (held instanceof Boat boat) {
                 if (heldFor >= BOAT_CRUSH_TICKS) {
                     boat.ejectPassengers();
@@ -757,6 +768,9 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
             return false;
         }
         this.tentacleHealth[tentacle] -= amount;
+        if (this.heldId[tentacle] >= 0 && this.level().getEntity(this.heldId[tentacle]) instanceof LivingEntity held) {
+            this.letGo(tentacle, held); // a blow on the tentacle that holds you makes it let go
+        }
         this.hurt(source, amount * 0.3F);
         this.playSound(LegendsSounds.KRAKEN_HURT.get(), 2.0F, 1.0F);
         if (this.tentacleHealth[tentacle] <= 0.0F) {
@@ -764,6 +778,14 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
         }
         return true;
     }
+
+    /** A tentacle lets its victim go; for a while no tentacle takes the same victim again. */
+    public void letGo(int tentacle, Entity victim) {
+        this.regrabAfter.put(victim.getId(), this.level().getGameTime() + REGRAB_PAUSE);
+        this.release(tentacle);
+    }
+
+    private final java.util.Map<Integer, Long> regrabAfter = new java.util.HashMap<>();
 
     public void sever(int tentacle) {
         if (this.isSevered(tentacle)) {

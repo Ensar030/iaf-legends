@@ -55,14 +55,14 @@ public final class TimeWeather {
         if (delta == 0 && !weatherChange) {
             return Result.NOTHING;
         }
-        int cost = timeCost(delta) + (weatherChange ? LegendsConfig.AEON_WEATHER_COST.get() : 0);
+        int cost = Xp.pointsForLevels(timeCost(delta) + (weatherChange ? LegendsConfig.AEON_WEATHER_COST.get() : 0));
         boolean free = player.getAbilities().instabuild;
-        if (!free && player.experienceLevel < cost) {
+        if (!free && Xp.points(player) < cost) {
             player.displayClientMessage(Component.translatable("message.iaf_legends.eternity.no_xp", cost), true);
             return Result.NOT_ENOUGH_XP;
         }
         if (!free) {
-            player.giveExperienceLevels(-cost);
+            Xp.pay(player, cost);
         }
         if (delta != 0) {
             level.setDayTime(level.getDayTime() + delta);

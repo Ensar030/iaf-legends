@@ -73,6 +73,7 @@ public class Goblin extends Monster implements GeoEntity, RangedAttackMob {
     private static final EntityDataAccessor<Integer> ROLE = SynchedEntityData.defineId(Goblin.class, EntityDataSerializers.INT);
 
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.goblin.idle");
+    private static final RawAnimation RIDE = RawAnimation.begin().thenLoop("animation.goblin.ride");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.goblin.walk");
     private static final RawAnimation STAB = RawAnimation.begin().thenPlay("animation.goblin.attack");
     private static final RawAnimation THROW = RawAnimation.begin().thenPlay("animation.goblin.throw");
@@ -365,6 +366,9 @@ public class Goblin extends Monster implements GeoEntity, RangedAttackMob {
     }
 
     private PlayState movement(AnimationState<Goblin> state) {
+        if (state.getAnimatable().isPassenger()) {
+            return state.setAndContinue(RIDE); // sits on its mount instead of standing on it
+        }
         return state.setAndContinue(state.isMoving() ? WALK : IDLE);
     }
 

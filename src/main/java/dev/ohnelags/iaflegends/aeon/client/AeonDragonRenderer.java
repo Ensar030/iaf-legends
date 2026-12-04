@@ -47,8 +47,6 @@ import org.jetbrains.annotations.NotNull;
 public class AeonDragonRenderer extends EntityRenderer<EnderDragon> {
     /** Blocks per model pixel of the lightning dragon at the size it is drawn in. The vanilla head hitbox hangs 6.5 blocks in front of the body; the model's head (31 pixels) is meant to reach just past it. */
     public static final double SCALE = AeonLaser.MODEL_SCALE;
-    /** Whole wing beats per tick: a steady beat of one every 25 ticks (the vanilla flapTime is far too slow at cruising speed and far too fast while hovering). */
-    private static final float FLAP_PER_TICK = 0.04F;
     /** How big the dragon is drawn, as the render size of an Ice and Fire dragon (stage 5 is 30, Black Frost 42.5). */
     public static final float RENDER_SIZE = (float) (48.0 * SCALE);
     /** The model's body centre hangs this high above its feet; the body of the vanilla dragon is centred about two blocks above its position. */
@@ -158,8 +156,8 @@ public class AeonDragonRenderer extends EntityRenderer<EnderDragon> {
         p.prevAnimationProgresses[2] = 0.0F;
         p.prevAnimationProgresses[3] = p.flyProgress;
         if (!sitting) {
-            float beat = (dragon.tickCount + partialTick) * FLAP_PER_TICK;
-            p.flightCycle = WingCycle.flightCycle(WingCycle.phase(beat, beat, 0.0F), partialTick);
+            // the model adds 2 steps per tick of blending itself: advancing the cycle by exactly 2 steps a tick keeps it smooth (a faster beat made the wings stall between two poses)
+            p.flightCycle = Math.floorMod(2 * dragon.tickCount, WingCycle.LENGTH);
         }
         p.setBreathingFire(breathing);
     }

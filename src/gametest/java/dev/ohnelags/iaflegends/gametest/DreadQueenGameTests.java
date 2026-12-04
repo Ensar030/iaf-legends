@@ -433,4 +433,20 @@ public final class DreadQueenGameTests {
         helper.assertTrue(Items.AIR != LegendsItems.EYE_OF_THE_DREAD.get(), "eye registered");
         helper.succeed();
     }
+
+    @GameTest(template = "arena", timeoutTicks = 100)
+    public static void theQueenDiesOfAPlayersBlowOnTheGroundAndOnTheDragon(GameTestHelper helper) {
+        DreadQueen queen = awakeQueen(helper, new BlockPos(3, 2, 3));
+        ServerPlayer player = FakePlayerFactory.getMinecraft(helper.getLevel());
+        queen.setHealth(1.0F);
+        queen.hurt(player.damageSources().playerAttack(player), 50.0F);
+        helper.assertTrue(queen.isDeadOrDying(), "a blow kills her on the ground, health " + queen.getHealth());
+        DreadQueen rider = awakeQueen(helper, new BlockPos(8, 2, 8));
+        BlackFrost frost = rider.getBlackFrost();
+        helper.assertTrue(frost != null && rider.mountBlackFrost(frost), "she mounts her dragon");
+        rider.setHealth(1.0F);
+        rider.hurt(player.damageSources().playerAttack(player), 50.0F);
+        helper.assertTrue(rider.isDeadOrDying(), "a blow kills her on the dragon, health " + rider.getHealth());
+        helper.succeed();
+    }
 }

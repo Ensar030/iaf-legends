@@ -153,7 +153,7 @@ public final class LegendsDataGen {
             add(LegendsItems.END_OF_ETERNITY.get(), "The End of Eternity");
             add(LegendsItems.END_OF_ETERNITY.get().getDescriptionId() + ".desc", "Main hand: turn time and weather (right click, or sneak and scroll). Offhand: rewind a deadly blow");
             add(LegendsBlocks.AEON_EGG.get(), "Aeon Egg");
-            add("message.iaf_legends.eternity.no_xp", "You need %s experience levels");
+            add("message.iaf_legends.eternity.no_xp", "You need %s experience points");
             add("message.iaf_legends.eternity.rewind", "Time turns back...");
             add("message.iaf_legends.eternity.no_sky", "There is no time of day here");
             add("message.iaf_legends.leap.camera", "Dimension leap: press the key again where the dragon should appear");
@@ -165,7 +165,7 @@ public final class LegendsDataGen {
             add("screen.iaf_legends.eternity.rain", "Rain");
             add("screen.iaf_legends.eternity.thunder", "Thunder");
             add("screen.iaf_legends.eternity.apply", "Turn");
-            add("screen.iaf_legends.eternity.cost", "Cost: %s levels (you have %s)");
+            add("screen.iaf_legends.eternity.cost", "Cost: %s XP (you have %s)");
             add("key.iaf_legends.aeon_leap", "Aeon dimension leap");
             advancement(this::add, "aeon.root", "The End of the End", "Slay the Ender Dragon, now the Aeon Dragon");
             advancement(this::add, "aeon.artifact", "Time Is Mine", "Obtain The End of Eternity");
@@ -427,7 +427,7 @@ public final class LegendsDataGen {
             add(LegendsItems.END_OF_ETERNITY.get(), "Das Ende der Ewigkeit");
             add(LegendsItems.END_OF_ETERNITY.get().getDescriptionId() + ".desc", "Haupthand: Zeit und Wetter drehen (Rechtsklick oder Schleichen und Scrollen). Offhand: wendet einen tödlichen Schlag ab");
             add(LegendsBlocks.AEON_EGG.get(), "Äon-Ei");
-            add("message.iaf_legends.eternity.no_xp", "Du brauchst %s Erfahrungslevel");
+            add("message.iaf_legends.eternity.no_xp", "Du brauchst %s Erfahrungspunkte");
             add("message.iaf_legends.eternity.rewind", "Die Zeit dreht sich zurück...");
             add("message.iaf_legends.eternity.no_sky", "Hier gibt es keine Tageszeit");
             add("message.iaf_legends.leap.camera", "Dimensionssprung: Drücke die Taste erneut, wo der Drache erscheinen soll");
@@ -439,7 +439,7 @@ public final class LegendsDataGen {
             add("screen.iaf_legends.eternity.rain", "Regen");
             add("screen.iaf_legends.eternity.thunder", "Gewitter");
             add("screen.iaf_legends.eternity.apply", "Drehen");
-            add("screen.iaf_legends.eternity.cost", "Kosten: %s Level (du hast %s)");
+            add("screen.iaf_legends.eternity.cost", "Kosten: %s XP (du hast %s)");
             add("key.iaf_legends.aeon_leap", "Äon-Dimensionssprung");
             advancement(this::add, "aeon.root", "Das Ende vom Ende", "Besiege den Enderdrachen, jetzt den Äon-Drachen");
             advancement(this::add, "aeon.artifact", "Die Zeit gehört mir", "Erhalte Das Ende der Ewigkeit");

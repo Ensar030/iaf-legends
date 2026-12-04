@@ -35,7 +35,7 @@ import java.util.List;
  * {@code DreadQueenStaffItemMixin}; melee frost comes from {@code DreadEvents}.
  * <ul>
  *     <li><b>Ice pillar:</b> look down, hold right click on the block you stand on: a 1x1 pillar of ice lifts you up.
- *     Half a minute after you let go it crumbles again, from the top down.</li>
+ *     Half a minute after you let go it crumbles again, from the bottom up.</li>
  *     <li><b>Tap right click:</b> a fast, narrow ice shard that freezes one creature (can be fired in quick succession).</li>
  *     <li><b>Hold right click:</b> charges a growing glacial orb; on release a slow orb with a large diameter flies and
  *     freezes every creature it passes.</li>
@@ -171,8 +171,12 @@ public final class QueenStaff {
     }
 
     public static boolean isPillarStart(Player player, BlockPos clicked, Direction face) {
-        return face == Direction.UP && player.getXRot() >= 60.0F && player.onGround()
-                && clicked.equals(player.blockPosition().below());
+        if (face != Direction.UP || player.getXRot() < 60.0F || !player.onGround()) {
+            return false;
+        }
+        // on snow the player stands inside the snow layer: that block (not the one below) is what they are clicking
+        return clicked.equals(player.blockPosition().below())
+                || clicked.equals(player.blockPosition()) && player.level().getBlockState(clicked).is(net.minecraft.tags.BlockTags.SNOW);
     }
 
     /** Right click into the air (or a block that does not start a pillar): shard or charged orb, decided on release. */
@@ -270,14 +274,14 @@ public final class QueenStaff {
         return true;
     }
 
-    /** Lets the pillar stand for half a minute, then crumble from the top down. */
+    /** Lets the pillar stand for half a minute, then crumble from the bottom up. */
     public static void finishPillar(ServerLevel level, Player player) {
         List<BlockPos> pillar = state(player).pillar;
         int n = pillar.size();
         for (int i = 0; i < n; i++) {
             BlockPos pos = pillar.get(i);
             if (level.getBlockState(pos).is(LegendsBlocks.FROST_PILLAR.get())) {
-                level.scheduleTick(pos, LegendsBlocks.FROST_PILLAR.get(), PILLAR_LIFETIME + (n - 1 - i) * PILLAR_CRUMBLE_STEP);
+                level.scheduleTick(pos, LegendsBlocks.FROST_PILLAR.get(), PILLAR_LIFETIME + i * PILLAR_CRUMBLE_STEP);
             }
         }
         pillar.clear();

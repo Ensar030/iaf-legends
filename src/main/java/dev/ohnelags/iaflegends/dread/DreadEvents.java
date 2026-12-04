@@ -78,6 +78,24 @@ public final class DreadEvents {
         }
     }
 
+    /** Black Frost's breath and charge must not tear down the Dread Citadel: no destruction within three blocks of a Dread block. */
+    @SubscribeEvent
+    public static void onDragonDestruction(com.iafenvoy.iceandfire.event.DragonFireDamageWorldEvent event) {
+        if (!(event.getDragon() instanceof BlackFrost) || !(event.getDragon().level() instanceof ServerLevel level)) {
+            return;
+        }
+        BlockPos centre = BlockPos.containing(event.getTargetX(), event.getTargetY(), event.getTargetZ());
+        for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-3, -3, -3), centre.offset(3, 3, 3))) {
+            if (level.getBlockState(pos).is(DREAD_BLOCKS)) {
+                event.setCanceled(true);
+                return;
+            }
+        }
+    }
+
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> DREAD_BLOCKS =
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, IafLegends.id("dread_citadel_blocks"));
+
     public static boolean wearsCrown(LivingEntity entity) {
         return entity.getItemBySlot(EquipmentSlot.HEAD).is(LegendsItems.DREAD_QUEEN_CROWN.get());
     }

@@ -10,8 +10,8 @@ import software.bernie.geckolib.model.data.EntityModelData;
  * be 340 degrees instead of -20 and the head whirls round. So the angle is wrapped, and kept to what a neck can do.
  */
 public final class HeadLook {
-    private static final float MAX_YAW = 70.0F;
-    private static final float MAX_PITCH = 45.0F;
+    private static final float MAX_YAW = 100.0F;
+    private static final float MAX_PITCH = 60.0F;
 
     private HeadLook() {
     }

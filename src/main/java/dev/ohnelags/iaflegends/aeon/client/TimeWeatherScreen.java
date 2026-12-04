@@ -53,9 +53,10 @@ public class TimeWeatherScreen extends Screen {
         Minecraft mc = this.minecraft;
         if (mc != null && mc.level != null && mc.player != null) {
             int delta = TimeWeather.timeDelta(mc.level.getDayTime(), this.slider.ticks());
-            int cost = TimeWeather.timeCost(delta) + (this.weather != TimeWeather.KEEP_WEATHER ? dev.ohnelags.iaflegends.config.LegendsConfig.AEON_WEATHER_COST.getDefault() : 0);
-            Component info = Component.translatable("screen.iaf_legends.eternity.cost", cost, mc.player.experienceLevel);
-            graphics.drawCenteredString(this.font, info, this.width / 2, top + 84, mc.player.experienceLevel >= cost || mc.player.isCreative() ? 0xA0FFA0 : 0xFF8080);
+            int cost = dev.ohnelags.iaflegends.aeon.Xp.pointsForLevels(TimeWeather.timeCost(delta) + (this.weather != TimeWeather.KEEP_WEATHER ? dev.ohnelags.iaflegends.config.LegendsConfig.AEON_WEATHER_COST.get() : 0));
+            int have = dev.ohnelags.iaflegends.aeon.Xp.points(mc.player);
+            Component info = Component.translatable("screen.iaf_legends.eternity.cost", cost, have);
+            graphics.drawCenteredString(this.font, info, this.width / 2, top + 84, have >= cost || mc.player.isCreative() ? 0xA0FFA0 : 0xFF8080);
         }
     }
 
