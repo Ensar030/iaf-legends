@@ -137,7 +137,7 @@ public final class LegendsEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<Unicorn>> UNICORN = REGISTRY.register("unicorn",
             () -> EntityType.Builder.of(Unicorn::new, MobCategory.CREATURE)
-                    .sized(1.3964844F, 1.6F).eyeHeight(1.52F).clientTrackingRange(10)
+                    .sized(1.3964844F, 1.6F).eyeHeight(1.52F).passengerAttachments(1.44375F).clientTrackingRange(10)
                     .build(IafLegends.id("unicorn").toString()));
 
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {

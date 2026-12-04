@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.13.0 – Große Fehlerliste
+Abgearbeitet nach der Liste des Spielers. **Nichts davon im Spiel gesehen**; Gametests (138) laufen, Modelle wurden nur mit einem Software-Vorschauprogramm (`tools/preview_geo.py`) angeschaut.
+- **Äon-Drache:** kleiner (`MODEL_SCALE` 0,5), Flügel im festen Takt ohne Hänger, Laser dreht sich beim Schießen nach (`hover`), Zeit- und Wettersteuerung bezahlt in XP-Punkten statt Leveln (`Xp`). Offen: ob der Strahl genau am Maul austritt.
+- **Dread:** Dread-Staff friert schon bei kleinster Ladung sichtbar ein (Effekt „Gefroren“), länger je Stufe; Eissäule auch auf Schnee; Eis bröckelt von unten nach oben; Drachen zerstören keine Blöcke der Dread Citadel (Tag `dread_citadel_blocks`); Drachen der Königin erscheinen mit Abstand. Offen: Trefferbox des Black Frost beim Ruhen, „Königin stirbt nicht“ (im Test nicht nachstellbar).
+- **Kraken:** Arme sind überall treffbar und lassen im Überlebensmodus los. Offen: „Arme schweben ab“.
+- **Goblin:** Camp ohne Bäume im Gebäude und ohne schwebende Fackeln; Reitpose auf dem Wolf.
+- **Köpfe:** größerer Bewegungsbereich (100 Grad seitlich, 60 hoch).
+- **Neue Modelle und Texturen** nach den Wiki-Bildern: Ifrit, Vampire, Automatons samt Schöpfer.
+- **Einhorn:** blaue Augen; der ganze Hals dreht sich mit dem Kopf am Halsansatz; Sitzposition wie beim Pferd; neue Geh- und Laufanimation (Beinheben, Körperwippen, Nicken).
+- **Werwolf:** der Einsiedler hält den Stab jetzt in der Hand; das Wolfsamulett allein genügt zur Verwandlung (auch ohne Biss), die Taste wirkt, sobald man das Amulett trägt.
+- **Vampirburg:** Teppich, Truhen und Vampire standen im Boden; Tore und Tür sind jetzt ebenerdig.
+- **Blutrausch** und die anderen drei Effekte haben jetzt Symbole (`textures/mob_effect`, `tools/effect_icons.py`).
+- **Kreativmenü** sortiert: Altäre, Waffen, Rüstung, Materialien, Tränke, Bannermuster, Spawn-Eier.
+- **Nebel** in den Dreadlands dünner (Standard 24 bis 110 Blöcke statt 2 bis 36; bestehende Configs behalten ihre Werte).
+- Logo der Mod.
+- **Nicht angefasst/unklar:** Einsiedler-Kopf (Punkt 5), Namen-Wunsch beim Amulett war mehrdeutig, Textur des Einhorns nur als Vorschau geprüft.
+
 ## 0.12.1 – Köpfe und Goblin-Stimmen
 - **Fehler:** Nach einem Schlag drehten sich die Köpfe von Goblins (z. B. Goblin-König), Vampiren, Werwölfen und dem Ifrit wild herum. GeckoLib liefert den Kopfwinkel als einfache Differenz von Kopf- und Körperdrehung, ohne sie in den Bereich -180 bis 180 Grad zu bringen; nach Rückstoß oder einer Drehung zum Angreifer sind das z. B. 340 statt -20 Grad. Neue Klasse `HeadLook` bringt den Winkel in den Bereich und begrenzt ihn auf 70 Grad zur Seite und 45 Grad hoch/runter. **Ungesehen im Spiel:** die Ursache folgt aus dem GeckoLib-Code, der Fehler selbst wurde nicht nachgestellt.
 - **Goblin-Stimmen:** Die synthetischen Goblin-Laute klangen schlecht und sind entfernt (9 Klangereignisse, 21 Dateien). Goblins sprechen jetzt mit Plünderer-Stimmen (klein hoch, Häuptlinge und König mit Vindicator-Stimme und Ravager-Gebrüll, tiefer). **Ungehört**, wie das klingt.

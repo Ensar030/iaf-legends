@@ -76,9 +76,9 @@ public record Lycanthropy(boolean infected, boolean transformed, boolean manual,
         return transformed && !manual ? new Lycanthropy(true, false, false, lastNight) : this;
     }
 
-    /** The amulet's hotkey: switches between forms. Only an infected player with an amulet can. */
+    /** The amulet's hotkey: switches between forms. With an amulet anybody can, bitten or not: the amulet is the curse's key. */
     public Lycanthropy toggle(boolean hasAmulet) {
-        if (!infected || !hasAmulet) {
+        if (!hasAmulet) {
             return this;
         }
         return transformed ? new Lycanthropy(true, false, false, lastNight) : new Lycanthropy(true, true, true, lastNight);

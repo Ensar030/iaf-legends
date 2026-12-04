@@ -632,7 +632,7 @@ def vampire_castle() -> Template:
     for z in range(2, 33, 2):
         for x in (2, 32):
             t.set(x, 10, z, S + "deepslate_brick_wall", {"up": "true", "waterlogged": "false"})
-    t.fill(15, 2, 32, 19, 5, 32, S + "air")  # gate
+    t.fill(15, 3, 32, 19, 5, 32, S + "air")  # gate (the floor, y 2, stays as the threshold)
     t.fill(15, 6, 32, 19, 6, 32, S + "dark_oak_planks")
     # corner towers
     for tx, tz in ((0, 0), (30, 0), (0, 30), (30, 30)):
@@ -655,7 +655,7 @@ def vampire_castle() -> Template:
     for z in range(9, 26, 2):
         for x in (9, 25):
             t.set(x, 17, z, S + "blackstone_wall", {"up": "true", "waterlogged": "false"})
-    t.fill(16, 2, 25, 18, 5, 25, S + "air")  # keep door
+    t.fill(16, 3, 25, 18, 6, 25, S + "air")  # keep door
     t.hollow(15, 16, 15, 19, 25, 19, *D)
     for k in range(3):
         t.fill(15 + k, 26 + k, 15 + k, 19 - k, 26 + k, 19 - k, S + "dark_oak_planks")
@@ -668,7 +668,7 @@ def vampire_castle() -> Template:
             t.set(9, y, z, S + "red_stained_glass_pane", {"north": "false", "south": "false", "east": "false", "west": "false", "waterlogged": "false"})
             t.set(25, y, z, S + "red_stained_glass_pane", {"north": "false", "south": "false", "east": "false", "west": "false", "waterlogged": "false"})
     # throne hall
-    t.fill(16, 2, 12, 18, 2, 24, S + "red_carpet")
+    t.fill(16, 3, 12, 18, 3, 24, S + "red_carpet")  # on the floor (y 2), not sunk into it
     t.fill(15, 2, 10, 19, 2, 11, S + "polished_blackstone")
     t.fill(15, 3, 10, 19, 3, 11, S + "polished_blackstone_slab", {"type": "bottom", "waterlogged": "false"})
     t.set(17, 4, 10, S + "blackstone_stairs", {"facing": "south", "half": "bottom", "shape": "straight", "waterlogged": "false"})
@@ -679,14 +679,14 @@ def vampire_castle() -> Template:
             t.set(x + (1 if x == 12 else -1), 4, z, S + "red_candle", {"candles": "3", "lit": "true", "waterlogged": "false"})
     for x, z in ((14, 12), (20, 12), (14, 22), (20, 22)):
         t.set(x, 14, z, S + "soul_lantern", {"hanging": "true", "waterlogged": "false"})
-    t.chest(11, 2, 11, "iaf_legends:chest/vampire_castle", "east")
-    t.chest(23, 2, 11, "iaf_legends:chest/vampire_castle", "west")
+    t.chest(11, 3, 11, "iaf_legends:chest/vampire_castle", "east")
+    t.chest(23, 3, 11, "iaf_legends:chest/vampire_castle", "west")
     t.chest(1, 2, 2, "iaf_legends:chest/vampire_castle", "east")
     t.chest(33, 2, 32, "iaf_legends:chest/vampire_castle", "west")
     # the court
     t.entity(17.5, 3.5, 11.5, "iaf_legends:vampire_lord", 0.0)
     for x, z in ((13.5, 18.5), (21.5, 18.5), (17.5, 16.5), (17.5, 22.5)):
-        t.entity(x, 2.0, z, "iaf_legends:castle_vampire", 0.0)
+        t.entity(x, 3.0, z, "iaf_legends:castle_vampire", 0.0)
     for x, z in ((14.5, 15.5), (20.5, 15.5)):
         t.entity(x, 9.0, z, "iaf_legends:cave_vampire", 0.0)
     return t

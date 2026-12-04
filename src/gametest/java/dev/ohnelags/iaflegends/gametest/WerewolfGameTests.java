@@ -117,7 +117,8 @@ public final class WerewolfGameTests {
         Lycanthropy chosen = infected.toggle(true);
         helper.assertTrue(chosen.transformed() && chosen.manual() && chosen.step(6000, true) == chosen && chosen.step(15000, false) == chosen,
                 "a form chosen with the amulet stays until it is changed back");
-        helper.assertTrue(infected.toggle(false) == infected && healthy.toggle(true) == healthy, "no amulet or no curse: no change");
+        helper.assertTrue(infected.toggle(false) == infected && healthy.toggle(false) == healthy, "no amulet: no change");
+        helper.assertTrue(healthy.toggle(true).transformed(), "the amulet alone is enough");
         helper.assertTrue(chosen.toggle(true).transformed() == false, "the key switches back");
 
         // sync and save round trip
@@ -338,9 +339,9 @@ public final class WerewolfGameTests {
     }
 
     @GameTest(template = "arena", timeoutTicks = 40)
-    public static void theAmuletKeyChangesFormOnlyForTheInfectedWhoCarryOne(GameTestHelper helper) {
+    public static void theAmuletKeyChangesFormForWhoeverCarriesOne(GameTestHelper helper) {
         ServerPlayer p = player(helper, "key", new BlockPos(5, 2, 5));
-        helper.assertTrue(!LycanEvents.toggleForm(p), "healthy: no change");
+        helper.assertTrue(!LycanEvents.toggleForm(p), "healthy and without an amulet: no change");
         LycanEvents.set(p, Lycanthropy.NONE.infect());
         helper.assertTrue(!LycanEvents.toggleForm(p), "infected but without an amulet: no change");
         p.getInventory().add(new ItemStack(LegendsItems.WOLF_AMULET.get()));

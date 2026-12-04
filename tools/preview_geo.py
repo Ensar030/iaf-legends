@@ -41,9 +41,16 @@ def cube_faces(origin, size, uv, pivot=None, rot=None):
 def load(geo_path):
     g = json.load(open(geo_path))["minecraft:geometry"][0]
     quads = []
+    bones = {b["name"]: b for b in g["bones"]}
     for bone in g["bones"]:
         for c in bone.get("cubes", []):
-            quads += cube_faces(c["origin"], c["size"], c["uv"], c.get("pivot"), c.get("rotation"))
+            qs = cube_faces(c["origin"], c["size"], c["uv"], c.get("pivot"), c.get("rotation"))
+            b = bone
+            while b is not None:  # the bone's own rotation, then its parents'
+                if any(b.get("rotation", [0, 0, 0])):
+                    qs = [(n, [rotate(p, b["pivot"], b["rotation"]) for p in cs], r) for n, cs, r in qs]
+                b = bones.get(b.get("parent"))
+            quads += qs
     return quads
 
 

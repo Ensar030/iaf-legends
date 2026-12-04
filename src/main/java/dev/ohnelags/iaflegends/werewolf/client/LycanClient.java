@@ -31,7 +31,7 @@ public final class LycanClient {
     public static void onClientTick(ClientTickEvent.Post event) {
         LocalPlayer player = Minecraft.getInstance().player;
         while (TRANSFORM.consumeClick()) {
-            if (player != null && LycanEvents.get(player).infected()) {
+            if (player != null && LycanEvents.hasAmulet(player)) {
                 PacketDistributor.sendToServer(new LycanNetwork.ToggleForm());
             }
         }
