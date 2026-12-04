@@ -40,14 +40,16 @@ def blank(w, h):
 # --- models ---
 # name -> (bone, (w, h, d), origin, role)
 CAVE = {
-    "torso": ("body", (6, 8, 4), (-3, 6, -2), "skin"),
+    "torso": ("body", (6, 8, 4), (-3, 6, -2), "cloak"),
+    "robe": ("body", (7, 7, 5), (-3.5, 1, -2.5), "cloak2"),
     "head": ("head", (6, 6, 6), (-3, 14, -3), "head"),
-    "ear_l": ("head", (2, 4, 1), (1.5, 19, 0), "skin"),
-    "ear_r": ("head", (2, 4, 1), (-3.5, 19, 0), "skin"),
-    "wing_l": ("wing_l", (14, 10, 1), (3, 5, 1), "wing"),
-    "wing_r": ("wing_r", (14, 10, 1), (-17, 5, 1), "wing"),
-    "leg_l": ("leg_l", (2, 5, 2), (0.5, 1, -1), "skin"),
-    "leg_r": ("leg_r", (2, 5, 2), (-2.5, 1, -1), "skin"),
+    "hood": ("head", (6.6, 2.6, 6.6), (-3.3, 18.2, -3.3), "cloak"),
+    "ear_l": ("head", (1, 4, 2), (3, 15, -1), "skin"),
+    "ear_r": ("head", (1, 4, 2), (-4, 15, -1), "skin"),
+    "wing_l": ("wing_l", (12, 14, 0.6), (2, 5, 1.5), "wingm"),
+    "wing_r": ("wing_r", (12, 14, 0.6), (-14, 5, 1.5), "wingm"),
+    "leg_l": ("leg_l", (2, 4, 2), (0.5, 0, -1), "cloak2"),
+    "leg_r": ("leg_r", (2, 4, 2), (-2.5, 0, -1), "cloak2"),
 }
 CAVE_BONES = [("root", None, [0, 0, 0]), ("body", "root", [0, 10, 0]), ("head", "body", [0, 14, 0]),
               ("wing_l", "body", [3, 13, 1.5]), ("wing_r", "body", [-3, 13, 1.5]),
@@ -55,17 +57,29 @@ CAVE_BONES = [("root", None, [0, 0, 0]), ("body", "root", [0, 10, 0]), ("head", 
 
 CASTLE = {
     "torso": ("body", (8, 12, 4), (-4, 12, -2), "cloth"),
+    "waistcoat": ("body", (4, 10, 0.5), (-2, 13, -2.5), "lining"),
+    "coat_skirt": ("body", (9, 7, 5), (-4.5, 8, -2.5), "cloth"),
+    "collar": ("body", (10, 4, 6), (-5, 22, -3), "collar"),
     "head": ("head", (8, 8, 8), (-4, 24, -4), "head"),
     "hair": ("head", (8.4, 4.4, 8.4), (-4.2, 27.8, -4.2), "hair"),
-    "arm_l": ("arm_l", (4, 12, 4), (4, 10, -2), "cloth2"),
-    "arm_r": ("arm_r", (4, 12, 4), (-8, 10, -2), "cloth2"),
-    "leg_l": ("leg_l", (4, 12, 4), (0, 0, -2), "cloth"),
-    "leg_r": ("leg_r", (4, 12, 4), (-4, 0, -2), "cloth"),
-    "cape": ("cape", (8, 22, 1), (-4, 2, 2), "cape"),
+    "ear_l": ("head", (1, 3, 2), (4, 26, -1), "head"),
+    "ear_r": ("head", (1, 3, 2), (-5, 26, -1), "head"),
+    "arm_l": ("arm_l", (4, 9, 4), (4, 13, -2), "cloth2"),
+    "hand_l": ("arm_l", (3.6, 3, 3.6), (4.2, 10, -1.8), "hand"),
+    "arm_r": ("arm_r", (4, 9, 4), (-8, 13, -2), "cloth2"),
+    "hand_r": ("arm_r", (3.6, 3, 3.6), (-7.8, 10, -1.8), "hand"),
+    "leg_l": ("leg_l", (4, 9, 4), (0, 3, -2), "cloth"),
+    "boot_l": ("leg_l", (4.4, 3, 4.6), (-0.2, 0, -2.3), "boot"),
+    "leg_r": ("leg_r", (4, 9, 4), (-4, 3, -2), "cloth"),
+    "boot_r": ("leg_r", (4.4, 3, 4.6), (-4.2, 0, -2.3), "boot"),
+    "cape": ("cape", (8, 14, 1), (-4, 8, 2.5), "cape"),
+    "wing_l": ("wing_l", (18, 20, 0.6), (2, 8, 0.5), "wingm"),
+    "wing_r": ("wing_r", (18, 20, 0.6), (-20, 8, 0.5), "wingm"),
 }
 CASTLE_BONES = [("root", None, [0, 0, 0]), ("body", "root", [0, 12, 0]), ("head", "body", [0, 24, 0]),
                 ("arm_l", "body", [5, 22, 0]), ("arm_r", "body", [-5, 22, 0]),
-                ("leg_l", "root", [2, 12, 0]), ("leg_r", "root", [-2, 12, 0]), ("cape", "body", [0, 24, 2.5])]
+                ("leg_l", "root", [2, 12, 0]), ("leg_r", "root", [-2, 12, 0]), ("cape", "body", [0, 24, 2.5]),
+                ("wing_l", "body", [3, 21, 2.5]), ("wing_r", "body", [-3, 21, 2.5])]
 
 
 def pack(cubes):
@@ -132,11 +146,15 @@ def castle_animations():
     return {"format_version": "1.8.0", "animations": {
         "animation.castle_vampire.idle": anim(4.0, True, {
             "cape": {"rotation": keys((0.0, (4, 0, 0)), (2.0, (9, 0, 0)), (4.0, (4, 0, 0)))},
+            "wing_l": {"rotation": keys((0.0, (0, 12, 0)), (2.0, (0, 20, 0)), (4.0, (0, 12, 0)))},
+            "wing_r": {"rotation": keys((0.0, (0, -12, 0)), (2.0, (0, -20, 0)), (4.0, (0, -12, 0)))},
             "arm_l": {"rotation": keys((0.0, (0, 0, -3)), (2.0, (2, 0, -5)), (4.0, (0, 0, -3)))},
             "arm_r": {"rotation": keys((0.0, (0, 0, 3)), (2.0, (2, 0, 5)), (4.0, (0, 0, 3)))}}),
         "animation.castle_vampire.walk": anim(1.0, True, {
             "leg_l": swing("leg_l", 1.0, 32), "leg_r": swing("leg_r", 1.0, -32),
             "arm_l": swing("arm_l", 1.0, -28), "arm_r": swing("arm_r", 1.0, 28),
+            "wing_l": {"rotation": keys((0.0, (0, 18, 0)), (0.5, (0, 34, 0)), (1.0, (0, 18, 0)))},
+            "wing_r": {"rotation": keys((0.0, (0, -18, 0)), (0.5, (0, -34, 0)), (1.0, (0, -18, 0)))},
             "cape": {"rotation": keys((0.0, (12, 0, 0)), (0.5, (22, 0, 0)), (1.0, (12, 0, 0)))}}),
         "animation.castle_vampire.attack": anim(0.5, False, {
             "arm_r": {"rotation": keys((0.0, (0, 0, 0)), (0.15, (-100, 0, 0)), (0.5, (0, 0, 0)))},
@@ -149,9 +167,11 @@ def castle_animations():
 
 # --- entity textures ---
 PALETTES = {
-    "cave_vampire": dict(skin="5B4A6A", wing="3A2745", head="62506F", eye="FF2A2A", fang="F4F4F4"),
-    "castle_vampire": dict(cloth="1C1824", cloth2="2A2433", cape="7A1020", hair="15121A", head="D8CFE0", eye="D81E2E", fang="F4F4F4"),
-    "vampire_lord": dict(cloth="3A0B14", cloth2="5A1222", cape="2A0A10", hair="E0E0E8", head="C8BFD0", eye="FFD34A", fang="F4F4F4"),
+    "cave_vampire": dict(skin="8E8A94", wing="4A4250", head="9A98A2", eye="FF2A2A", fang="F4F4F4", cloak="5E4A38", cloak2="4A3A2C", wingm="5A463A"),
+    "castle_vampire": dict(cloth="17131D", cloth2="241E2C", cape="7A1020", hair="1A1218", head="D8D2DC", eye="E01A2A", fang="F4F4F4",
+                           lining="8E1226", collar="17131D", hand="D8D2DC", boot="0E0B12", wingm="BDB8C6"),
+    "vampire_lord": dict(cloth="3A0B14", cloth2="5A1222", cape="2A0A10", hair="E0E0E8", head="C8BFD0", eye="FFD34A", fang="F4F4F4",
+                         lining="B01830", collar="2A0A10", hand="C8BFD0", boot="1A0508", wingm="6A1A28"),
 }
 
 
@@ -169,6 +189,58 @@ def fill(tex, rect, color, rng, gradient=True):
             tex[y0 + y][x0 + x] = shade(color, f)
 
 
+FACE = ["HHHHHHHH",
+        "HHHHHHHH",
+        "HSSSSSSH",
+        "SBBSSBBS",
+        "SRrSSrRS",
+        "SSSnnSSS",
+        "SMWMMWMS",
+        "SSSMMSSS"]
+
+
+def face_art(tex, glow, rect, palette):
+    x0, y0, fw, fh = rect
+    skin, hair = hexc(palette["head"]), hexc(palette["hair"])
+    colors = {"H": hair, "S": skin, "B": shade(hair, 1.1), "R": hexc(palette["eye"]), "r": hexc("2A0408"),
+              "n": shade(skin, 0.82), "M": hexc("3A0A12"), "W": hexc("F4F4F4")}
+    for y, row in enumerate(FACE):
+        for x, ch in enumerate(row):
+            tex[y0 + y][x0 + x] = colors[ch]
+            if ch == "R":
+                glow[y0 + y][x0 + x] = hexc(palette["eye"])
+
+
+def wing_art(tex, rect, face, color, rng, name="wing_l"):
+    """A bat wing: pale membrane with dark struts fanning out from the shoulder."""
+    x0, y0, fw, fh = rect
+    if face not in ("north", "south"):  # the thin edges of the membrane stay invisible
+        for y in range(fh):
+            for x in range(fw):
+                tex[y0 + y][x0 + x] = [0, 0, 0, 0]
+        return
+    for y in range(fh):
+        for x in range(fw):
+            tex[y0 + y][x0 + x] = shade(color, 0.86 + 0.2 * rng.random())
+    if fw > 6:
+        for k in range(4):
+            for t in range(fw):
+                yy = int(t * (k * 0.45 + 0.1)) if k < 3 else fh - 1 - int(t * 0.1)
+                if 0 <= yy < fh:
+                    tex[y0 + yy][x0 + t] = shade(color, 0.42)
+        for y in range(fh):
+            tex[y0 + y][x0 + fw - 1] = shade(color, 0.5)
+        if face in ("north", "south"):  # cut the bat-wing silhouette: tall at the shoulder, scalloped and short at the tip
+            left = name.endswith("_l")
+            for y in range(fh):
+                for x in range(fw):
+                    u = x / (fw - 1)
+                    outer = (1 - u) if (face == "north") == left else u
+                    reach = 1.0 - 0.78 * outer - 0.13 * abs(math.sin(outer * 3 * math.pi))
+                    if y / (fh - 1) > reach:
+                        tex[y0 + y][x0 + x] = [0, 0, 0, 0]
+
+
 def entity_texture(cubes, uvs, palette, seed):
     rng = random.Random(seed)
     tex, glow = blank(W, H), blank(W, H)
@@ -176,6 +248,14 @@ def entity_texture(cubes, uvs, palette, seed):
         color = hexc(palette[role]) if role in palette else hexc(palette.get("skin", "888888"))
         for face, rect in faces(*uvs[name], w, h, d).items():
             fill(tex, rect, color, rng)
+            if role == "head" and face == "north" and rect[2] == 8 and rect[3] == 8:
+                face_art(tex, glow, rect, palette)
+                continue
+            if role == "wingm":
+                wing_art(tex, rect, face, color, rng, name)
+                continue
+            if role == "collar" and face == "up":
+                fill(tex, rect, hexc(palette["lining"]), rng)
             if role == "head" and face == "north":
                 x0, y0, fw, fh = rect
                 ey = y0 + max(1, fh // 2 - 1)
