@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.10.0 – Die Automatons
+Das Wiki sagt nur: Der Automaton Creator kontrolliert und erschafft Roboter, seine Armee besteht aus Barb Wheels (Feuerpfeile) und Bladeseekers (Schwertangriffe), er reitet einen riesigen Mech. Daraus ist geworden:
+- **Uhrwerk-Gießerei:** ein ummauerter Hof mit Kupfer-Stein-Halle, vier Schornsteinen mit Rauch, Werkbank-Reihe, Schienen, drei Truhen, fünf Wachmaschinen und dem schlafenden Creator auf seinem Podest, in Wüste und Tafelbergen (Struktur `clockwork_foundry`).
+- **Automaton Creator (Boss, GeckoLib, Mech):** schläft, bis ein Spieler näher als 18 Blöcke kommt oder er getroffen wird. Angriffe: **Gatling** (5 Pfeile, in Phase 2 8), **Stampfer** (Bein hebt sich, nach 0,9 Sekunden Schockwelle im Radius 8), **Maschinen bauen** (Klingensucher und Stachelräder im Wechsel, nie mehr als 5), in Phase 2 (unter der Hälfte der Lebenspunkte) der **Sturmangriff** und halbe Abklingzeiten. Fällt er, verstummen alle seine Maschinen.
+- **Barb Wheel** (rollt, schießt Pfeile) und **Bladeseeker** (schnell, Schwerthiebe): Eigenbau-Modelle mit Animationen und Leuchtschicht.
+- **Steuerstab:** Rechtsklick auf eine Maschine übernimmt sie (repariert sie, sie folgt dir, kämpft gegen Monster, greift dich und Maschinen desselben Besitzers nie an); Schleichen + Rechtsklick auf die eigene Maschine lässt sie frei. Acht Einsätze. Rezept: vier Uhrwerkzahnräder, ein Automatonkern, ein Eisenbarren.
+- **Beute:** Automatonkern bei jedem Kill, Zahnräder, Eisen, Kupfer, Redstone, manchmal gleich ein Steuerstab; die Maschinen lassen Eisennuggets und manchmal ein Zahnrad fallen.
+- Config-Abschnitt `automaton` (Erwachen ein/aus, Lebenspunkte des Creators), Fortschritte, EN/DE-Texte.
+- Tests: 132 Gametests (10 neu: Schlaf und Erwachen, Phase 2, Gatling, Stampfer erst nach der Warnung, höchstens fünf Maschinen und Stillstand mit dem Creator, Maschine ohne Meister, Steuerstab, Beute, Rezept, Gießerei-Vorlage). Der Smoke-Test findet die Gießerei im echten Overworld-Seed (Creator schläft, fünf Maschinen, fester Boden). **Ungesehen:** Modelle, Leuchten und Animationen im Client, Kampfgefühl und Balance, Erwachen durch Näherkommen (die Gametests nutzen Schläge).
+
 ## 0.9.0 – Der Ifrit
 Das Wiki sagt nur: Herr des Feuers und Boss des Nethers, droppt möglicherweise einen "Primordialring", Pyrokinese-Quelle. Daraus ist geworden:
 - **Heiligtum des Ifrit:** eine Basaltinsel mit Lavagraben, vier Brücken, acht Feuersäulen und dem Altar in der Mitte, in Nether-Wüsten und Basaltdeltas (Struktur `ifrit_sanctum`, zwei Truhen mit Beute). Die Insel steht auf eigenen Beinen und hat offene Luft darüber.

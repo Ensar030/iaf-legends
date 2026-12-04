@@ -13,7 +13,7 @@
 - **Unicorns:** healing, taming, the Potion of Purity.
 - **Aeon Dragon:** the Ender Dragon, reborn. It never lands, blinks away from fliers, fires a violet laser and pulls you into a gravitational singularity. Its loot, The End of Eternity, turns time and weather and rewinds your death. Its egg hatches by lightning into a stage 6 dragon that leaps between dimensions.
 - **Ifrit:** the fire lord of the Nether in his lava-ringed sanctum. Call him with a Primordial Ember. His ring makes you immune to fire and lava and commands the flames.
-- Coming: Automatons.
+- **Automatons:** the Automaton Creator in his Clockwork Foundry, with Barb Wheels and Bladeseekers. His core and gears make the Control Rod, which turns his machines into your army.
 
 **Requires** Ice and Fire Community Edition 2.2+ (with uranus and jupiter), GeckoLib 4.9+. **Optional:** Sable.
 
@@ -34,7 +34,7 @@ Open source, LGPL-3.0. Bugs and ideas: the issue tracker of the repository.
 - **Einhörner:** Heilen, Zähmen, der Trank der Reinheit.
 - **Äon-Drache:** der Enderdrache, neu geboren. Er landet nie, springt vor Fliegern weg, feuert einen violetten Laser und zieht dich in eine Gravitations-Singularität. Seine Beute, Das Ende der Ewigkeit, dreht Zeit und Wetter und macht deinen Tod rückgängig. Sein Ei schlüpft nach einem Blitzschlag zu einem Stage-6-Drachen, der zwischen Dimensionen springt.
 - **Ifrit:** der Herr der Flammen im Nether, in seinem Heiligtum mit Lavagraben. Eine Urglut ruft ihn. Sein Ring macht dich immun gegen Feuer und Lava und gibt dir Macht über die Flammen.
-- Geplant: Automatons.
+- **Automatons:** der Automaton-Schöpfer in seiner Uhrwerk-Gießerei, mit Stachelrädern und Klingensuchern. Sein Kern und seine Zahnräder ergeben den Steuerstab, der seine Maschinen zu deiner Armee macht.
 
 **Benötigt** Ice and Fire Community Edition 2.2+ (mit uranus und jupiter), GeckoLib 4.9+. **Optional:** Sable.
 

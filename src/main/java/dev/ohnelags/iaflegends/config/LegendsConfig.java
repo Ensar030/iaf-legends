@@ -63,6 +63,7 @@ public final class LegendsConfig {
     public static final ModConfigSpec.IntValue IFRIT_PYRO_COOLDOWN;
     public static final ModConfigSpec.DoubleValue IFRIT_PYRO_RANGE;
     public static final ModConfigSpec.BooleanValue AUTOMATON_ENABLED;
+    public static final ModConfigSpec.DoubleValue AUTOMATON_CREATOR_HEALTH;
     public static final ModConfigSpec.BooleanValue UNICORN_ENABLED;
 
     static {
@@ -157,7 +158,10 @@ public final class LegendsConfig {
         IFRIT_PYRO_COOLDOWN = b.comment("Cooldown in ticks of the Pyrokinesis of the Primordial Ring.").defineInRange("pyrokinesisCooldownTicks", 40, 0, 100000);
         IFRIT_PYRO_RANGE = b.comment("Reach in blocks of the Pyrokinesis.").defineInRange("pyrokinesisRange", 24.0, 4.0, 128.0);
         b.pop();
-        AUTOMATON_ENABLED = toggle(b, "automaton", "Automatons, the Automaton Creator and the Clockwork Foundry");
+        b.comment("The Automaton Creator, his machines and the Clockwork Foundry").push("automaton");
+        AUTOMATON_ENABLED = b.comment("The Automaton Creator wakes when someone comes near. When off, he sleeps on until he is hit.").define("enabled", true);
+        AUTOMATON_CREATOR_HEALTH = b.comment("Max health of the Automaton Creator.").defineInRange("creatorHealth", 500.0, 1.0, 1024.0);
+        b.pop();
         UNICORN_ENABLED = toggle(b, "unicorn", "Unicorns");
 
         SPEC = b.build();

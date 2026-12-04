@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " G ",
+    "GCG",
+    " I "
+  ],
+  "key": {
+    "G": {
+      "item": "iaf_legends:clockwork_gear"
+    },
+    "C": {
+      "item": "iaf_legends:automaton_core"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "iaf_legends:control_rod",
+    "count": 1
+  }
+}

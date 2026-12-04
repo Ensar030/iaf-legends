@@ -4,6 +4,8 @@ import com.iafenvoy.iceandfire.entity.DreadQueenEntity;
 import com.iafenvoy.iceandfire.entity.IceDragonEntity;
 import com.iafenvoy.iceandfire.registry.IafAttributes;
 import dev.ohnelags.iaflegends.IafLegends;
+import dev.ohnelags.iaflegends.automaton.entity.Automaton;
+import dev.ohnelags.iaflegends.automaton.entity.AutomatonCreator;
 import dev.ohnelags.iaflegends.dread.entity.BlackFrost;
 import dev.ohnelags.iaflegends.dread.entity.DreadQueen;
 import dev.ohnelags.iaflegends.dread.entity.FrostOrb;
@@ -113,6 +115,19 @@ public final class LegendsEntities {
                     .sized(0.9F, 2.1F).eyeHeight(1.8F).clientTrackingRange(12).fireImmune().updateInterval(2)
                     .build(IafLegends.id("ifrit_clone").toString()));
 
+    /** A rolling machine that shoots arrows. */
+    public static final DeferredHolder<EntityType<?>, EntityType<Automaton>> BARB_WHEEL = REGISTRY.register("barb_wheel",
+            () -> EntityType.Builder.<Automaton>of((type, level) -> new Automaton(type, level, Automaton.Kind.BARB_WHEEL), MobCategory.MONSTER)
+                    .sized(1.0F, 1.3F).eyeHeight(1.0F).clientTrackingRange(10).build(IafLegends.id("barb_wheel").toString()));
+    /** A fast machine with swords for arms. */
+    public static final DeferredHolder<EntityType<?>, EntityType<Automaton>> BLADESEEKER = REGISTRY.register("bladeseeker",
+            () -> EntityType.Builder.<Automaton>of((type, level) -> new Automaton(type, level, Automaton.Kind.BLADESEEKER), MobCategory.MONSTER)
+                    .sized(0.7F, 1.8F).eyeHeight(1.5F).clientTrackingRange(10).build(IafLegends.id("bladeseeker").toString()));
+    /** The maker of the machines, in his huge mech. */
+    public static final DeferredHolder<EntityType<?>, EntityType<AutomatonCreator>> AUTOMATON_CREATOR = REGISTRY.register("automaton_creator",
+            () -> EntityType.Builder.of(AutomatonCreator::new, MobCategory.MONSTER)
+                    .sized(2.6F, 4.6F).eyeHeight(4.0F).clientTrackingRange(16).fireImmune().build(IafLegends.id("automaton_creator").toString()));
+
     /** A bat-winged blood drinker of the caves; flies in swarms. */
     public static final DeferredHolder<EntityType<?>, EntityType<CaveVampire>> CAVE_VAMPIRE = REGISTRY.register("cave_vampire",
             () -> EntityType.Builder.of(CaveVampire::new, MobCategory.MONSTER)
@@ -152,6 +167,9 @@ public final class LegendsEntities {
         event.put(KRAKEN.get(), Kraken.createAttributes().build());
         event.put(AEON_DRAGON.get(), AeonDragon.createAttributes().build());
         event.put(IFRIT.get(), Ifrit.createAttributes().build());
+        event.put(BARB_WHEEL.get(), Automaton.createAttributes(Automaton.Kind.BARB_WHEEL).build());
+        event.put(BLADESEEKER.get(), Automaton.createAttributes(Automaton.Kind.BLADESEEKER).build());
+        event.put(AUTOMATON_CREATOR.get(), AutomatonCreator.createAttributes().build());
         event.put(IFRIT_CLONE.get(), Ifrit.createAttributes().build());
         event.put(AEON_TAMED.get(), com.iafenvoy.iceandfire.entity.LightningDragonEntity.bakeAttributes().build());
         event.put(FOREST_GOBLIN.get(), Goblin.createAttributes().build());

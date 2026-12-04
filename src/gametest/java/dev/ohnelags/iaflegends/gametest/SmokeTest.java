@@ -86,6 +86,7 @@ public final class SmokeTest {
             checkVampires(server, structures);
             checkGoblins(server, structures);
             checkIfrit(server, structures);
+            checkAutomaton(server, structures);
             checkAeon(server);
             IafLegends.LOGGER.info("SMOKETEST PASSED");
         } catch (Throwable t) {
@@ -108,6 +109,31 @@ public final class SmokeTest {
             check(werewolves == forest, name + ": werewolf spawns " + werewolves);
             check(wolfsbane == forest, name + ": wolfsbane " + wolfsbane);
         }
+    }
+
+    /** The Clockwork Foundry on a real world: the Creator sleeps on his dais, five machines guard him, the mech stands on solid floor. */
+    private static void checkAutomaton(MinecraftServer server, net.minecraft.core.Registry<net.minecraft.world.level.levelgen.structure.Structure> structures) {
+        ServerLevel overworld = server.overworld();
+        var holder = structures.getHolderOrThrow(net.minecraft.resources.ResourceKey.create(
+                net.minecraft.core.registries.Registries.STRUCTURE, IafLegends.id("clockwork_foundry")));
+        var found = overworld.getChunkSource().getGenerator().findNearestMapStructure(overworld,
+                net.minecraft.core.HolderSet.direct(holder), new BlockPos(0, 64, 0), 250, false);
+        check(found != null, "no Clockwork Foundry within 250 chunks of the origin");
+        BlockPos c = found.getFirst();
+        IafLegends.LOGGER.info("SMOKETEST clockwork foundry at {}", c);
+        for (int cx = -3; cx <= 3; cx++) {
+            for (int cz = -3; cz <= 3; cz++) {
+                overworld.getChunk((c.getX() >> 4) + cx, (c.getZ() >> 4) + cz);
+            }
+        }
+        var box = new net.minecraft.world.phys.AABB(c).inflate(40, 150, 40);
+        var creators = overworld.getEntitiesOfClass(dev.ohnelags.iaflegends.automaton.entity.AutomatonCreator.class, box);
+        var machines = overworld.getEntitiesOfClass(dev.ohnelags.iaflegends.automaton.entity.Automaton.class, box);
+        IafLegends.LOGGER.info("SMOKETEST foundry: {} creators, {} machines", creators.size(), machines.size());
+        check(creators.size() == 1 && creators.get(0).isDormant(), "the foundry has no sleeping Creator: " + creators.size());
+        check(machines.size() == 5, "the foundry has " + machines.size() + " machines instead of 5");
+        var mech = creators.get(0).getBoundingBox();
+        check(overworld.noCollision(mech) && !overworld.noCollision(mech.move(0.0, -0.6, 0.0)), "the Creator stands in a wall or on air");
     }
 
     /** The Ifrit's sanctum generates in the real Nether: the altar stands on an island with legs, in a moat of lava, under open air. */

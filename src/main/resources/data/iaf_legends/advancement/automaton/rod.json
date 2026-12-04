@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "iaf_legends:control_rod"
+    },
+    "title": {
+      "translate": "advancements.iaf_legends.automaton.rod.title"
+    },
+    "description": {
+      "translate": "advancements.iaf_legends.automaton.rod.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "rod": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "iaf_legends:control_rod"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "rod"
+    ]
+  ],
+  "parent": "iaf_legends:automaton/creator"
+}

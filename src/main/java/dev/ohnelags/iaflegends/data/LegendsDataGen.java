@@ -69,7 +69,21 @@ public final class LegendsDataGen {
             add(LegendsEntities.CAVE_VAMPIRE.get(), "Cave Vampire");
             add(LegendsEntities.CASTLE_VAMPIRE.get(), "Castle Vampire");
             add(LegendsEntities.VAMPIRE_LORD.get(), "Vampire Lord");
-            add(LegendsEntities.IFRIT.get(), "Ifrit");
+            add(LegendsEntities.BARB_WHEEL.get(), "Barb Wheel");
+            add(LegendsEntities.BLADESEEKER.get(), "Bladeseeker");
+            add(LegendsEntities.AUTOMATON_CREATOR.get(), "Automaton Creator");
+            add(LegendsItems.CLOCKWORK_GEAR.get(), "Clockwork Gear");
+            add("item.iaf_legends.clockwork_gear.desc", "A brass gear from the machines of the Automaton Creator.");
+            add(LegendsItems.AUTOMATON_CORE.get(), "Automaton Core");
+            add("item.iaf_legends.automaton_core.desc", "The heart of a mech. Four gears, a core and an iron ingot make a Control Rod.");
+            add(LegendsItems.CONTROL_ROD.get(), "Control Rod");
+            add("item.iaf_legends.control_rod.desc", "Use on a Barb Wheel or Bladeseeker to take it over. Sneak-use on your own machine sets it free.");
+            add(LegendsItems.BARB_WHEEL_SPAWN_EGG.get(), "Barb Wheel Spawn Egg");
+            add(LegendsItems.BLADESEEKER_SPAWN_EGG.get(), "Bladeseeker Spawn Egg");
+            add(LegendsItems.AUTOMATON_CREATOR_SPAWN_EGG.get(), "Automaton Creator Spawn Egg");
+            advancement(this::add, "automaton.root", "Clockwork", "Find a Clockwork Gear.");
+            advancement(this::add, "automaton.creator", "The Maker Unmade", "Defeat the Automaton Creator.");
+            advancement(this::add, "automaton.rod", "Master of Machines", "Get a Control Rod.");
             add(LegendsEntities.IFRIT_CLONE.get(), "Fire Clone");
             add(LegendsBlocks.IFRIT_ALTAR.get(), "Altar of the Ifrit");
             add(LegendsItems.PRIMORDIAL_EMBER.get(), "Primordial Ember");
@@ -318,6 +332,21 @@ public final class LegendsDataGen {
             add(LegendsEntities.CAVE_VAMPIRE.get(), "Höhlenvampir");
             add(LegendsEntities.CASTLE_VAMPIRE.get(), "Schlossvampir");
             add(LegendsEntities.VAMPIRE_LORD.get(), "Vampirlord");
+            add(LegendsEntities.BARB_WHEEL.get(), "Stachelrad");
+            add(LegendsEntities.BLADESEEKER.get(), "Klingensucher");
+            add(LegendsEntities.AUTOMATON_CREATOR.get(), "Automaton-Schöpfer");
+            add(LegendsItems.CLOCKWORK_GEAR.get(), "Uhrwerkzahnrad");
+            add("item.iaf_legends.clockwork_gear.desc", "Ein Messingzahnrad aus den Maschinen des Automaton-Schöpfers.");
+            add(LegendsItems.AUTOMATON_CORE.get(), "Automatonkern");
+            add("item.iaf_legends.automaton_core.desc", "Das Herz eines Mechs. Vier Zahnräder, ein Kern und ein Eisenbarren ergeben einen Steuerstab.");
+            add(LegendsItems.CONTROL_ROD.get(), "Steuerstab");
+            add("item.iaf_legends.control_rod.desc", "Auf ein Stachelrad oder einen Klingensucher anwenden, um es zu übernehmen. Schleichend auf die eigene Maschine: sie wird freigelassen.");
+            add(LegendsItems.BARB_WHEEL_SPAWN_EGG.get(), "Stachelrad-Spawn-Ei");
+            add(LegendsItems.BLADESEEKER_SPAWN_EGG.get(), "Klingensucher-Spawn-Ei");
+            add(LegendsItems.AUTOMATON_CREATOR_SPAWN_EGG.get(), "Automaton-Schöpfer-Spawn-Ei");
+            advancement(this::add, "automaton.root", "Uhrwerk", "Finde ein Uhrwerkzahnrad.");
+            advancement(this::add, "automaton.creator", "Der Macher entmachtet", "Besiege den Automaton-Schöpfer.");
+            advancement(this::add, "automaton.rod", "Herr der Maschinen", "Erhalte einen Steuerstab.");
             add(LegendsEntities.IFRIT.get(), "Ifrit");
             add(LegendsEntities.IFRIT_CLONE.get(), "Feuerklon");
             add(LegendsBlocks.IFRIT_ALTAR.get(), "Altar des Ifrit");
@@ -538,6 +567,12 @@ public final class LegendsDataGen {
             basicItem(LegendsItems.PRIMORDIAL_RING.get());
             basicItem(LegendsItems.IFRIT_ASH.get());
             spawnEggItem(LegendsItems.IFRIT_SPAWN_EGG.get());
+            basicItem(LegendsItems.CLOCKWORK_GEAR.get());
+            basicItem(LegendsItems.AUTOMATON_CORE.get());
+            basicItem(LegendsItems.CONTROL_ROD.get());
+            spawnEggItem(LegendsItems.BARB_WHEEL_SPAWN_EGG.get());
+            spawnEggItem(LegendsItems.BLADESEEKER_SPAWN_EGG.get());
+            spawnEggItem(LegendsItems.AUTOMATON_CREATOR_SPAWN_EGG.get());
             withExistingParent("ifrit_altar", modLoc("block/ifrit_altar"));
             for (var item : new net.minecraft.world.item.Item[]{LegendsItems.VAMPIRE_FANG.get(), LegendsItems.VIAL_OF_BLOOD.get(),
                     LegendsItems.VAMPIRE_CLOAK.get(), LegendsItems.VAMPIRE_BANNER_PATTERN.get()}) {

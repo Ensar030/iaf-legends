@@ -53,6 +53,21 @@ public final class LegendsItems {
     public static final DeferredItem<DeferredSpawnEggItem> IFRIT_SPAWN_EGG = REGISTRY.register("ifrit_spawn_egg",
             () -> new DeferredSpawnEggItem(LegendsEntities.IFRIT, 0x2A1008, 0xFF6A10, new Item.Properties()));
 
+    // --- Automatons ---
+    public static final DeferredItem<Item> CLOCKWORK_GEAR = REGISTRY.register("clockwork_gear",
+            () -> new DescribedItem(new Item.Properties()));
+    /** The heart of the Creator's mech; the Control Rod is made from it. */
+    public static final DeferredItem<Item> AUTOMATON_CORE = REGISTRY.register("automaton_core",
+            () -> new DescribedItem(new Item.Properties().rarity(Rarity.RARE)));
+    public static final DeferredItem<Item> CONTROL_ROD = REGISTRY.register("control_rod",
+            () -> new dev.ohnelags.iaflegends.automaton.item.ControlRodItem(new Item.Properties().durability(8).rarity(Rarity.EPIC)));
+    public static final DeferredItem<DeferredSpawnEggItem> BARB_WHEEL_SPAWN_EGG = REGISTRY.register("barb_wheel_spawn_egg",
+            () -> new DeferredSpawnEggItem(LegendsEntities.BARB_WHEEL, 0x6A6E75, 0xB8683A, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> BLADESEEKER_SPAWN_EGG = REGISTRY.register("bladeseeker_spawn_egg",
+            () -> new DeferredSpawnEggItem(LegendsEntities.BLADESEEKER, 0x3A3D42, 0x5ED0E0, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> AUTOMATON_CREATOR_SPAWN_EGG = REGISTRY.register("automaton_creator_spawn_egg",
+            () -> new DeferredSpawnEggItem(LegendsEntities.AUTOMATON_CREATOR, 0x6A6E75, 0xC9A227, new Item.Properties()));
+
     // --- Goblins ---
     public static final DeferredItem<SwordItem> GOBLIN_DAGGER = REGISTRY.register("goblin_dagger",
             () -> new GoblinDaggerItem(LegendsArmor.GOBLIN, new Item.Properties()

@@ -10,7 +10,7 @@ displayName = "${mod_name}"
 authors = "OhneLags"
 credits = "Ice and Fire by Alexthe666, Community Edition by IAFEnvoy and contributors"
 description = '''Continues Ice and Fire: adds the long-announced "upcoming" content to Ice and Fire Community Edition.
-The Dread Queen and the Dreadlands, Kraken, Werewolves, Vampires, Goblins, the Aeon Dragon, the Ifrit and Unicorns.'''
+The Dread Queen and the Dreadlands, Kraken, Werewolves, Vampires, Goblins, the Aeon Dragon, the Ifrit, the Automatons and Unicorns.'''
 
 [[dependencies."${mod_id}"]]
 modId = "neoforge"

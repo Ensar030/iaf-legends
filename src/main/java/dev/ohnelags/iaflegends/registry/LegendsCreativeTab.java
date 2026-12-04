@@ -71,6 +71,12 @@ public final class LegendsCreativeTab {
                 output.accept(LegendsItems.PRIMORDIAL_RING.get());
                 output.accept(LegendsItems.IFRIT_ASH.get());
                 output.accept(LegendsItems.IFRIT_SPAWN_EGG.get());
+                output.accept(LegendsItems.CLOCKWORK_GEAR.get());
+                output.accept(LegendsItems.AUTOMATON_CORE.get());
+                output.accept(LegendsItems.CONTROL_ROD.get());
+                output.accept(LegendsItems.BARB_WHEEL_SPAWN_EGG.get());
+                output.accept(LegendsItems.BLADESEEKER_SPAWN_EGG.get());
+                output.accept(LegendsItems.AUTOMATON_CREATOR_SPAWN_EGG.get());
                 output.accept(LegendsItems.DREAD_PORTAL_SHARD.get());
                 output.accept(LegendsItems.DREAD_PORTAL_KEYSTONE.get());
                 // Ice and Fire items that this addon makes obtainable
