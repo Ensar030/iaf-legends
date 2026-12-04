@@ -192,7 +192,7 @@ public class AutomatonCreator extends Monster implements GeoEntity {
 
     private void decide(LivingEntity target) {
         double distance = this.distanceTo(target);
-        if (this.machinesNear() < 2 && this.summonCooldown == 0) {
+        if (this.summonCooldown == 0 && this.machinesNear() < 2) {
             this.summonMachines(target);
         } else if (this.isOverdriven() && this.chargeCooldown == 0 && distance > 6.0 && distance < 24.0) {
             this.startCharge(target);

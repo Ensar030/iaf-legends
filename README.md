@@ -4,7 +4,7 @@
 
 An addon for **Ice and Fire Community Edition 2.2+** (NeoForge 1.21.1) that adds the content the Ice and Fire wiki has listed as *upcoming* for years. It also makes Ice and Fire items obtainable that CE registers but never drops (Blade and Staff of the Dreaded Queen, Lich Staff, Dreadwood, ...).
 
-**Status: 0.10.2.** Done: every category of the wiki's Upcoming page: Unicorns, the Dread Queen with Black Frost and the Dreadlands, Werewolves, the Kraken, Vampires, Goblins, the Ifrit, a reworked End boss and the Automatons.
+**Status: 0.10.3.** Done: every category of the wiki's Upcoming page: Unicorns, the Dread Queen with Black Frost and the Dreadlands, Werewolves, the Kraken, Vampires, Goblins, the Ifrit, a reworked End boss and the Automatons.
 
 ## Content
 
@@ -38,7 +38,7 @@ LGPL-3.0-only (see `LICENSE` and `LICENSE-GPL`), the same as Ice and Fire. See `
 
 Addon für **Ice and Fire Community Edition 2.2+** (NeoForge 1.21.1). Es bringt die Inhalte, die im Ice-and-Fire-Wiki seit Jahren unter *Upcoming* stehen. Außerdem bekommen CE-Items, die registriert, aber nirgends erhältlich sind, endlich eine Quelle.
 
-**Stand 0.10.2.** Fertig: alle Kategorien der Upcoming-Seite des Wikis: Einhörner, die Dread Queen mit Black Frost und die Dreadlands, Werwölfe, der Kraken, Vampire, Goblins, der Ifrit, ein überarbeiteter End-Boss und die Automatons.
+**Stand 0.10.3.** Fertig: alle Kategorien der Upcoming-Seite des Wikis: Einhörner, die Dread Queen mit Black Frost und die Dreadlands, Werwölfe, der Kraken, Vampire, Goblins, der Ifrit, ein überarbeiteter End-Boss und die Automatons.
 
 - **Einhörner:** Spawn, Zähmung, Heilaura, Horn, Trank der Reinheit, Bannermuster.
 - **Dread Queen, Black Frost, Dreadlands:** Jedes Mausoleum hat ein Dread-Portal; 9 Portalscherben aus Mausoleum-Kisten öffnen den Weg in die Dreadlands (dunkle, gefrorene Dimension, dichter Nebel, ewiger Schneesturm). In ihrer Burg wartet Cryona mit dem untoten Eisdrachen Black Frost (Bosskampf in zwei Phasen, Dienerwellen, Drachenreiten). Mit ihrer Krone auf dem Kopf zähmen drei voll aufgeladene Stab-Schüsse Black Frost.

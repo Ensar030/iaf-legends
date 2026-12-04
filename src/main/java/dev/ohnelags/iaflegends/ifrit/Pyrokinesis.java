@@ -68,7 +68,7 @@ public final class Pyrokinesis {
             }
         }
         AABB lane = new AABB(eye, end).inflate(1.5);
-        for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, lane, e -> e != player && e.isAlive())) {
+        for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, lane, e -> isTarget(player, e))) {
             Vec3 toVictim = victim.position().add(0.0, victim.getBbHeight() / 2.0, 0.0).subtract(eye);
             double along = toVictim.dot(look);
             if (along > 0.0 && along <= length + 1.0 && toVictim.subtract(look.scale(along)).length() < 1.6) {
@@ -85,6 +85,13 @@ public final class Pyrokinesis {
             }
         }
         level.playSound(null, player.blockPosition(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 1.0F, 0.8F);
+    }
+
+    /** Anyone in the beam except the bearer, his mount and passengers, his pets and his friends. */
+    private static boolean isTarget(ServerPlayer player, LivingEntity e) {
+        return e != player && e.isAlive() && e != player.getVehicle() && !e.hasPassenger(player) && !player.hasPassenger(e)
+                && !(e instanceof net.minecraft.world.entity.OwnableEntity pet && player.getUUID().equals(pet.getOwnerUUID()))
+                && !e.isAlliedTo(player);
     }
 
     /** Puts out the fires within {@link #EXTINGUISH_RADIUS} of {@code centre} and everyone who burns there (the player too). */

@@ -1,9 +1,15 @@
 # Changelog
 
+## 0.10.3 – Durchsicht, Teil 2
+- **Fehler:** Pfeile von Maschinen trafen den eigenen Besitzer und die Freunde des Schützen (der Pfeil verschwand zwar ohne Schaden bei Maschinen, traf aber den Spieler). Sie fliegen jetzt durch Freunde hindurch (`AutomatonEvents`).
+- **Fehler:** Die Pyrokinese verbrannte und verletzte das eigene Reittier, den Passagier, eigene Haustiere und Verbündete im Strahl. Sie werden jetzt ausgelassen.
+- **Leistung:** Der Automaton-Schöpfer zählte seine Maschinen (Suche im Umkreis 64) jeden Tick, solange er kämpfte, aber nichts einsetzen konnte; jetzt erst, wenn die Abklingzeit abgelaufen ist.
+- Tests: 137 Gametests (2 neu).
+
 ## 0.10.2 – Durchsicht
 - **Fehler:** Der englische Name des Ifrit fehlte (er ging bei der Automatons-Änderung verloren): Im Spiel stand der Schlüssel `entity.iaf_legends.ifrit`. Behoben.
 - **Leistung:** Die Zeit-Rücklauf-Aufzeichnung durchsuchte jeden Tick das ganze Inventar jedes Spielers nach dem Artefakt; jetzt einmal pro Sekunde.
-- Geprüft und ohne Befund: Lang-Dateien EN/DE (335 Schlüssel, gleich), Item-Modelle und Texturen, Beutetabellen der Mobs, Fortschrittstexte, Rezept-Zutaten, Modell- und Animationsdateien, gestreute Entity-Suchen (alle in festen Takten), statische Speicher (werden bei Abmeldung und Serverende geleert).
+- Durchsicht dieser Version: gelesen wurden Aeon (Binding, Zeit-Rücklauf, Sprung, Modus-Wächter, Singularität, Laser), Automatons, Pyrokinese und Ring, Dread-Portalreise und Königin (Tick), Teile von Kraken, Goblins und Werwolf-Ereignissen; alles andere nur per Mustersuche (Entity-Suchen, Tick-Takte, statische Speicher, Lang-Schlüssel, Texturen, Beutetabellen).
 
 ## 0.10.1 – Bestiary-Seiten
 - Das Bestiary von Ice and Fire hat jetzt **neun Seiten dieses Mods**: Einhörner, Dread Queen, Werwölfe, Kraken, Vampire, Goblins, Ifrit, Äon-Drache und Automatons (15 Textseiten, Englisch und Deutsch). Die Seiten treten in die Seiten-Registry des Buches ein; das Lesepult von Ice and Fire verteilt sie wie seine eigenen. Die Texte liegen unter `assets/iceandfire/lang/bestiary/<sprache>_0/legends_*.txt` (Quelle: `tools/gen_bestiary.py`), die deutschen ohne Umlaute, weil das Buch eine eigene Bitmap-Schrift hat.

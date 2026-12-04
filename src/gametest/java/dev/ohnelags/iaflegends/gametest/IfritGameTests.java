@@ -286,4 +286,27 @@ public final class IfritGameTests {
         helper.assertTrue(!level.getBlockState(fire).is(net.minecraft.tags.BlockTags.FIRE) && !cow.isOnFire(), "the fire and the burning cow");
         helper.succeed();
     }
+
+    @GameTest(template = "arena", timeoutTicks = 20)
+    public static void pyrokinesisSparesPetsAndMounts(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer p = player(helper, AT);
+        p.moveTo(helper.absoluteVec(Vec3.atBottomCenterOf(AT)).x, helper.absoluteVec(Vec3.atBottomCenterOf(AT)).y, helper.absoluteVec(Vec3.atBottomCenterOf(AT)).z, 0.0F, 0.0F);
+        p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(LegendsItems.PRIMORDIAL_RING.get()));
+        var wolf = EntityType.WOLF.create(level);
+        wolf.moveTo(helper.absoluteVec(Vec3.atBottomCenterOf(AT.offset(0, 0, 3))));
+        wolf.setNoAi(true);
+        wolf.tame(p);
+        level.addFreshEntity(wolf);
+        var cow = EntityType.COW.create(level);
+        cow.moveTo(helper.absoluteVec(Vec3.atBottomCenterOf(AT.offset(0, 0, 5))));
+        cow.setNoAi(true);
+        level.addFreshEntity(cow);
+        helper.assertTrue(Pyrokinesis.trigger(p) == Pyrokinesis.Result.IGNITED, "the flame goes out");
+        helper.assertTrue(!wolf.isOnFire() && wolf.getHealth() == wolf.getMaxHealth(), "the bearer's own wolf is spared");
+        helper.assertTrue(cow.isOnFire(), "a stranger in the beam still burns");
+        wolf.discard();
+        cow.discard();
+        helper.succeed();
+    }
 }

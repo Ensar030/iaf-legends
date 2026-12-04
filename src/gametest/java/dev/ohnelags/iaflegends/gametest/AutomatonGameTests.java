@@ -188,6 +188,25 @@ public final class AutomatonGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "arena", timeoutTicks = 20)
+    public static void aMachinesArrowsFlyThroughItsFriends(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer p = player(helper, AT.offset(2, 0, 2));
+        Automaton mine = machine(helper, Automaton.Kind.BARB_WHEEL, AT);
+        mine.setOwner(p.getUUID());
+        Arrow arrow = new Arrow(level, mine, new ItemStack(net.minecraft.world.item.Items.ARROW), null);
+        var onOwner = new net.neoforged.neoforge.event.entity.ProjectileImpactEvent(arrow, new net.minecraft.world.phys.EntityHitResult(p));
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(onOwner);
+        helper.assertTrue(onOwner.isCanceled(), "its arrow does not hit its owner");
+        LivingEntity stranger = dummy(helper, AT.offset(5, 0, 0));
+        var onStranger = new net.neoforged.neoforge.event.entity.ProjectileImpactEvent(arrow, new net.minecraft.world.phys.EntityHitResult(stranger));
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(onStranger);
+        helper.assertTrue(!onStranger.isCanceled(), "but a stranger is hit");
+        mine.discard();
+        stranger.discard();
+        helper.succeed();
+    }
+
     // --- the machines and the Control Rod ---
 
     @GameTest(template = "arena", timeoutTicks = 160)

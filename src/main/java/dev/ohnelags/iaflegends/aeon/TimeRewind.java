@@ -102,7 +102,6 @@ public final class TimeRewind {
             } else {
                 CARRIERS.remove(player.getUUID());
                 HISTORY.remove(player.getUUID());
-                CARRIERS.remove(player.getUUID());
             }
         }
         if (CARRIERS.contains(player.getUUID())) {
