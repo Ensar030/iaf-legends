@@ -29,11 +29,7 @@ public final class LegendsSounds {
         return REGISTRY.register(name, () -> SoundEvent.createVariableRangeEvent(IafLegends.id(name)));
     }
 
-    public static final DeferredHolder<SoundEvent, SoundEvent> AEON_DEATH = reg("aeon.death", "Aeon Dragon dies", "Aeon-Drache stirbt");
-    public static final DeferredHolder<SoundEvent, SoundEvent> AEON_FLAP = reg("aeon.flap", "Aeon Dragon wings beat", "Aeon-Drache schlägt mit den Flügeln");
-    public static final DeferredHolder<SoundEvent, SoundEvent> AEON_HURT = reg("aeon.hurt", "Aeon Dragon hurt", "Aeon-Drache wird verletzt");
     public static final DeferredHolder<SoundEvent, SoundEvent> AEON_ROAR = reg("aeon.roar", "Aeon Dragon roars", "Aeon-Drache brüllt");
-    public static final DeferredHolder<SoundEvent, SoundEvent> AEON_WARP = reg("aeon.warp", "Time warps", "Die Zeit verzerrt sich");
     public static final DeferredHolder<SoundEvent, SoundEvent> AEON_TAMED_AMBIENT = reg("aeon_tamed.ambient", "Aeon Dragon rumbles", "Äon-Drache grollt");
     public static final DeferredHolder<SoundEvent, SoundEvent> AEON_TAMED_DEATH = reg("aeon_tamed.death", "Aeon Dragon dies", "Äon-Drache stirbt");
     public static final DeferredHolder<SoundEvent, SoundEvent> AEON_TAMED_HURT = reg("aeon_tamed.hurt", "Aeon Dragon hurt", "Äon-Drache wird verletzt");

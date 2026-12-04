@@ -11,7 +11,6 @@ import dev.ohnelags.iaflegends.dread.entity.DreadQueen;
 import dev.ohnelags.iaflegends.dread.entity.FrostOrb;
 import dev.ohnelags.iaflegends.dread.entity.GlacialOrb;
 import dev.ohnelags.iaflegends.dread.entity.IceShard;
-import dev.ohnelags.iaflegends.aeon.entity.AeonDragon;
 import dev.ohnelags.iaflegends.aeon.entity.AeonTamed;
 import dev.ohnelags.iaflegends.goblin.entity.Goblin;
 import dev.ohnelags.iaflegends.goblin.entity.GoblinBomb;
@@ -92,12 +91,6 @@ public final class LegendsEntities {
             () -> EntityType.Builder.<GoblinBomb>of(GoblinBomb::new, MobCategory.MISC)
                     .sized(0.25F, 0.25F).clientTrackingRange(8).updateInterval(10).build(IafLegends.id("goblin_bomb").toString()));
 
-    /** The body and attacks of the End boss. Health, boss bar and death belong to a vanilla Ender Dragon bound to it. */
-    public static final DeferredHolder<EntityType<?>, EntityType<AeonDragon>> AEON_DRAGON = REGISTRY.register("aeon_dragon",
-            () -> EntityType.Builder.of(AeonDragon::new, MobCategory.MONSTER)
-                    .sized(8.0F, 8.0F).clientTrackingRange(32).updateInterval(2).fireImmune()
-                    .build(IafLegends.id("aeon_dragon").toString()));
-
     /** The dragon that hatches from the Aeon Egg. An Ice and Fire dragon that grows on to stage 6. */
     public static final DeferredHolder<EntityType<?>, EntityType<AeonTamed>> AEON_TAMED = REGISTRY.register("aeon_dragon_tamed",
             () -> EntityType.Builder.of(AeonTamed::new, MobCategory.CREATURE)
@@ -165,7 +158,6 @@ public final class LegendsEntities {
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(UNICORN.get(), Unicorn.createAttributes().build());
         event.put(KRAKEN.get(), Kraken.createAttributes().build());
-        event.put(AEON_DRAGON.get(), AeonDragon.createAttributes().build());
         event.put(IFRIT.get(), Ifrit.createAttributes().build());
         event.put(BARB_WHEEL.get(), Automaton.createAttributes(Automaton.Kind.BARB_WHEEL).build());
         event.put(BLADESEEKER.get(), Automaton.createAttributes(Automaton.Kind.BLADESEEKER).build());

@@ -310,8 +310,8 @@ public final class SmokeTest {
     }
 
     /**
-     * The real End: its fight's dragon is taken over by an Aeon Dragon that follows it, and when the dragon falls the
-     * Aeon is gone, the egg lies on the portal that the fight has built, and the End of Eternity next to it.
+     * The real End: its fight's dragon becomes the Aeon Dragon (named, visible and audible, with the configured health), and when it falls
+     * the egg lies on the portal that the fight has built, and the End of Eternity next to it.
      * Nobody is in the End, so its chunks do not tick: the entities are driven by hand, as in the gametests.
      */
     private static void checkAeon(MinecraftServer server) throws ReflectiveOperationException {
@@ -332,9 +332,9 @@ public final class SmokeTest {
             shadow.tick();
             dev.ohnelags.iaflegends.aeon.AeonBinding.tick(end, shadow);
         }
-        check(dev.ohnelags.iaflegends.aeon.AeonBinding.isBound(shadow), "the dragon of the fight has no Aeon Dragon");
-        check(shadow.isInvisible() && shadow.isSilent() && shadow.getMaxHealth() > 900.0F, "the shadow shows, sounds, or is not the Aeon's");
-        IafLegends.LOGGER.info("SMOKETEST aeon: shadow health {}", shadow.getMaxHealth());
+        check(dev.ohnelags.iaflegends.aeon.AeonBinding.isBound(shadow), "the dragon of the fight is not the Aeon Dragon");
+        check(dev.ohnelags.iaflegends.aeon.AeonBinding.looksAeon(shadow) && !shadow.isInvisible() && !shadow.isSilent() && shadow.getMaxHealth() > 900.0F, "the Aeon Dragon is hidden, silent, unnamed or has vanilla health");
+        IafLegends.LOGGER.info("SMOKETEST aeon: health {}", shadow.getMaxHealth());
         shadow.kill(); // the kill command path: the dragon is removed first, the portal built right after
         dev.ohnelags.iaflegends.aeon.AeonBinding.onLeave(new net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent(shadow, end));
         dev.ohnelags.iaflegends.aeon.AeonBinding.flushPending(end);

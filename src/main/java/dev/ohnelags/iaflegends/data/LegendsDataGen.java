@@ -148,7 +148,7 @@ public final class LegendsDataGen {
             add(LegendsItems.GOBLIN_CHIEF_SPAWN_EGG.get(), "Goblin Chief Spawn Egg");
             add(LegendsItems.GOBLIN_KING_SPAWN_EGG.get(), "Goblin King Spawn Egg");
             bannerColors(this::add, "goblin", "Goblin", ENGLISH_COLORS);
-            add(LegendsEntities.AEON_DRAGON.get(), "Aeon Dragon");
+            add(dev.ohnelags.iaflegends.aeon.AeonBinding.NAME_KEY, "Aeon Dragon");
             add(LegendsEntities.AEON_TAMED.get(), "Aeon Dragon");
             add(LegendsItems.END_OF_ETERNITY.get(), "The End of Eternity");
             add(LegendsItems.END_OF_ETERNITY.get().getDescriptionId() + ".desc", "Main hand: turn time and weather (right click, or sneak and scroll). Offhand: rewind a deadly blow");
@@ -422,7 +422,7 @@ public final class LegendsDataGen {
             add(LegendsItems.GOBLIN_CHIEF_SPAWN_EGG.get(), "Goblin-Häuptling-Spawn-Ei");
             add(LegendsItems.GOBLIN_KING_SPAWN_EGG.get(), "Goblinkönig-Spawn-Ei");
             bannerColors(this::add, "goblin", "Goblin", GERMAN_COLORS);
-            add(LegendsEntities.AEON_DRAGON.get(), "Äon-Drache");
+            add(dev.ohnelags.iaflegends.aeon.AeonBinding.NAME_KEY, "Äon-Drache");
             add(LegendsEntities.AEON_TAMED.get(), "Äon-Drache");
             add(LegendsItems.END_OF_ETERNITY.get(), "Das Ende der Ewigkeit");
             add(LegendsItems.END_OF_ETERNITY.get().getDescriptionId() + ".desc", "Haupthand: Zeit und Wetter drehen (Rechtsklick oder Schleichen und Scrollen). Offhand: wendet einen tödlichen Schlag ab");

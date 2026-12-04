@@ -1,34 +1,8 @@
 {
-  "aeon.death": {
-    "subtitle": "subtitles.iaf_legends.aeon.death",
-    "sounds": [
-      "iaf_legends:aeon/death"
-    ]
-  },
-  "aeon.flap": {
-    "subtitle": "subtitles.iaf_legends.aeon.flap",
-    "sounds": [
-      "iaf_legends:aeon/flap"
-    ]
-  },
-  "aeon.hurt": {
-    "subtitle": "subtitles.iaf_legends.aeon.hurt",
-    "sounds": [
-      "iaf_legends:aeon/hurt1",
-      "iaf_legends:aeon/hurt2",
-      "iaf_legends:aeon/hurt3"
-    ]
-  },
   "aeon.roar": {
     "subtitle": "subtitles.iaf_legends.aeon.roar",
     "sounds": [
       "iaf_legends:aeon/roar"
-    ]
-  },
-  "aeon.warp": {
-    "subtitle": "subtitles.iaf_legends.aeon.warp",
-    "sounds": [
-      "iaf_legends:aeon/warp"
     ]
   },
   "aeon_tamed.ambient": {

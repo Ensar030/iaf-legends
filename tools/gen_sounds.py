@@ -749,46 +749,6 @@ def _(rng, v):
     return reverb(x, 0.4, 0.8)
 
 
-@event("aeon.hurt", 2, 0.9)
-def _(rng, v):
-    x = voice(rng, 0.8, [(0, 100), (0.2, 160 + 10 * v), (1, 70)], [(0, "a"), (1, "o")], rough=0.5, rough_hz=24, breath=0.3, drv=1.5,
-              shift=0.7, amp=[(0, 0), (0.06, 1), (0.6, 0.8), (1, 0)])
-    return reverb(x, 0.3, 0.6)
-
-
-@event("aeon.death", 1, 0.95)
-def _(rng, v):
-    x = voice(rng, 3.0, [(0, 110), (0.4, 90), (1, 30)], [(0, "a"), (0.5, "o"), (1, "u")], rough=0.6, rough_hz=17, breath=0.4, drv=2.0,
-              shift=0.7, amp=[(0, 0), (0.06, 1), (0.6, 0.8), (1, 0)])
-    n = n_of(3.0)
-    sweep = mul(osc(curve([(0, 1200), (1, 80)], n, exp=True), "sin"), curve([(0, 0), (0.3, 0.6), (1, 0)], n))
-    add(x, sweep, 0, 0.3)
-    return reverb(x, 0.45, 0.85)
-
-
-@event("aeon.warp", 1, 0.85)
-def _(rng, v):
-    n = n_of(0.9)
-    up = mul(osc(curve([(0, 150), (1, 2200)], n, exp=True), "sin"), curve([(0, 0), (0.9, 1), (1, 0)], n))
-    x = up
-    # accelerating ticks, like a clock running away
-    t = 0.0
-    gap = 0.16
-    while t < 0.8:
-        tick = mul(hp(noise(n_of(0.03), rng), 2500), env_exp(n_of(0.03), 0.006))
-        add(x, tick, t, 0.5)
-        t += gap
-        gap = max(0.03, gap * 0.8)
-    return reverb(x, 0.35, 0.6)
-
-
-@event("aeon.flap", 1, 0.85)
-def _(rng, v):
-    x = whoosh(rng, 1.0, [(0, 120), (0.4, 350), (1, 150)], 0.7, [(0, 0), (0.35, 1), (1, 0)])
-    add(x, thud(rng, 0.6, 55, 30, 0.1, 300), 0.3, 0.6)
-    return x
-
-
 # --- Automatons
 
 @event("automaton.step", 2, 0.65)

@@ -1,11 +1,12 @@
 The Ender Dragon has changed. It
-never lands, keeps its distance,
-blinks away from fliers and
-fires a violet laser. At times it
-calls a gravitational singularity
-that drags in whoever stands in
-the open.
+flies, perches and fights by its
+old rules, with its crystals and
+its boss bar, but it wears the
+body of a lightning dragon and
+its fire is gone: instead it
+fires a violet laser that burns
+whatever it sweeps over.
 
-While end crystals stand, it heals
-and shrugs off nine tenths of all
-damage.
+The beam is aimed ahead of its
+target and turns only slowly, so
+keep moving.

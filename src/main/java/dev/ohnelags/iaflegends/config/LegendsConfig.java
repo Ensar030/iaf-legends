@@ -45,10 +45,8 @@ public final class LegendsConfig {
     public static final ModConfigSpec.BooleanValue AEON_ENABLED;
     public static final ModConfigSpec.DoubleValue AEON_HEALTH;
     public static final ModConfigSpec.BooleanValue AEON_GRIEFING;
-    public static final ModConfigSpec.DoubleValue AEON_CRYSTAL_HEAL;
     public static final ModConfigSpec.DoubleValue AEON_LASER_DAMAGE;
-    public static final ModConfigSpec.IntValue AEON_SINGULARITY_MIN;
-    public static final ModConfigSpec.IntValue AEON_SINGULARITY_MAX;
+    public static final ModConfigSpec.IntValue AEON_STRAFE_INTERVAL;
     public static final ModConfigSpec.BooleanValue AEON_LOOT_EVERY_KILL;
     public static final ModConfigSpec.IntValue AEON_REWIND_COST;
     public static final ModConfigSpec.IntValue AEON_TIME_COST_PER_HOUR;
@@ -129,14 +127,11 @@ public final class LegendsConfig {
                 .defineInRange("shipPull", 0.6, 0.0, 20.0);
         b.pop();
         b.comment("The Aeon Dragon, the End of Eternity and the tamed Aeon").push("aeon");
-        AEON_ENABLED = b.comment("Replace the Ender Dragon with the Aeon Dragon. When off, the vanilla dragon fights as usual.").define("enabled", true);
+        AEON_ENABLED = b.comment("The Ender Dragon is the Aeon Dragon: the same fight, drawn as a lightning dragon, and a violet laser instead of its fire. When off, the vanilla dragon fights as usual.").define("enabled", true);
         AEON_HEALTH = b.comment("Max health of the Aeon Dragon (1024 is the most Minecraft allows).").defineInRange("health", 1000.0, 1.0, 1024.0);
         AEON_GRIEFING = b.comment("The laser of the Aeon Dragon burns craters into the end stone.").define("griefing", true);
-        AEON_CRYSTAL_HEAL = b.comment("Health per second the Aeon Dragon regains while an End Crystal still stands (on top of vanilla).")
-                .defineInRange("crystalHealPerSecond", 6.0, 0.0, 1000.0);
         AEON_LASER_DAMAGE = b.comment("Damage of the violet laser, per hit.").defineInRange("laserDamage", 14.0, 0.0, 1000.0);
-        AEON_SINGULARITY_MIN = b.comment("Shortest time in ticks between two gravitational singularities.").defineInRange("singularityMinTicks", 2400, 200, 1000000);
-        AEON_SINGULARITY_MAX = b.comment("Longest time in ticks between two gravitational singularities.").defineInRange("singularityMaxTicks", 6000, 200, 1000000);
+        AEON_STRAFE_INTERVAL = b.comment("Ticks between the attack runs the Aeon Dragon flies at the nearest player while it circles (the vanilla dragon does so only now and then). 0 keeps the vanilla rhythm.").defineInRange("strafeInterval", 200, 0, 72000);
         AEON_LOOT_EVERY_KILL = b.comment("The End of Eternity and an Aeon Egg drop at every kill. When off, only at the first.").define("lootEveryKill", true);
         AEON_REWIND_COST = b.comment("Experience levels the End of Eternity takes to rescue its holder from death (offhand).")
                 .defineInRange("rewindCostLevels", 40, 0, 1000);

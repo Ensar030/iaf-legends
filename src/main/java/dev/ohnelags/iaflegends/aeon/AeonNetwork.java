@@ -9,7 +9,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import org.jetbrains.annotations.NotNull;
 
-/** The messages of the Aeon content, all from the client to the server. The server checks everything again. */
+/** The messages of the Aeon content. All but the laser beam go from the client to the server, which checks everything again. */
 public final class AeonNetwork {
     /** Steps of the mouse wheel: how far one notch turns the clock. */
     public static final int SCROLL_STEP = 500;
@@ -51,7 +51,27 @@ public final class AeonNetwork {
         }
     }
 
+    /** The laser of an Aeon Dragon (entity id), for the clients that see it: what it is doing and where it runs. */
+    public record BeamState(int entityId, int state, net.minecraft.world.phys.Vec3 from, net.minecraft.world.phys.Vec3 to) implements CustomPacketPayload {
+        public static final Type<BeamState> TYPE = new Type<>(IafLegends.id("aeon_beam"));
+        public static final StreamCodec<ByteBuf, BeamState> CODEC = StreamCodec.of((buf, v) -> {
+            ByteBufCodecs.VAR_INT.encode(buf, v.entityId);
+            ByteBufCodecs.VAR_INT.encode(buf, v.state);
+            buf.writeDouble(v.from.x).writeDouble(v.from.y).writeDouble(v.from.z);
+            buf.writeDouble(v.to.x).writeDouble(v.to.y).writeDouble(v.to.z);
+        }, buf -> new BeamState(ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf),
+                new net.minecraft.world.phys.Vec3(buf.readDouble(), buf.readDouble(), buf.readDouble()),
+                new net.minecraft.world.phys.Vec3(buf.readDouble(), buf.readDouble(), buf.readDouble())));
+
+        @Override
+        public @NotNull Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     public static void register(PayloadRegistrar registrar) {
+        registrar.playToClient(BeamState.TYPE, BeamState.CODEC, (payload, context) -> context.enqueueWork(
+                () -> BeamView.accept(payload, context.player().level().getGameTime())));
         registrar.playToServer(SetTimeWeather.TYPE, SetTimeWeather.CODEC, (payload, context) -> context.enqueueWork(() -> {
             if (context.player() instanceof ServerPlayer player) {
                 TimeWeather.apply(player, payload.time(), Math.max(TimeWeather.KEEP_WEATHER, Math.min(TimeWeather.THUNDER, payload.weather())));

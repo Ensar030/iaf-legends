@@ -26,8 +26,7 @@ public final class LegendsClient {
         event.registerEntityRenderer(LegendsEntities.CAVE_VAMPIRE.get(), dev.ohnelags.iaflegends.vampire.client.VampireRenderers.Cave::new);
         event.registerEntityRenderer(LegendsEntities.CASTLE_VAMPIRE.get(), dev.ohnelags.iaflegends.vampire.client.VampireRenderers.Castle::new);
         event.registerEntityRenderer(LegendsEntities.VAMPIRE_LORD.get(), dev.ohnelags.iaflegends.vampire.client.VampireRenderers.Lord::new);
-        event.registerEntityRenderer(LegendsEntities.AEON_DRAGON.get(), dev.ohnelags.iaflegends.aeon.client.AeonRenderer::new);
-        event.registerEntityRenderer(net.minecraft.world.entity.EntityType.ENDER_DRAGON, dev.ohnelags.iaflegends.aeon.client.ShadowDragonRenderer::new);
+        event.registerEntityRenderer(net.minecraft.world.entity.EntityType.ENDER_DRAGON, dev.ohnelags.iaflegends.aeon.client.AeonDragonRenderer::new);
         event.registerEntityRenderer(LegendsEntities.AEON_TAMED.get(), dev.ohnelags.iaflegends.aeon.client.AeonTamedRenderer::new);
         event.registerEntityRenderer(LegendsEntities.BARB_WHEEL.get(), dev.ohnelags.iaflegends.automaton.client.AutomatonRenderers.Machine::new);
         event.registerEntityRenderer(LegendsEntities.BLADESEEKER.get(), dev.ohnelags.iaflegends.automaton.client.AutomatonRenderers.Machine::new);

@@ -132,7 +132,7 @@ public class AeonTamed extends LightningDragonEntity {
             for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, new AABB(from, end).inflate(1.5),
                     e -> e.isAlive() && e != this && e != controller && !this.isAlliedTo(e) && !this.isOwnedBy(e))) {
                 Vec3 centre = victim.position().add(0.0, victim.getBbHeight() / 2.0, 0.0);
-                if (AeonDragon.distanceToSegment(centre, from, end) <= 1.5) {
+                if (dev.ohnelags.iaflegends.aeon.AeonLaser.distanceToSegment(centre, from, end) <= 1.5) {
                     victim.hurt(source, BEAM_DAMAGE * Math.max(1, this.getDragonStage() - 3));
                 }
             }

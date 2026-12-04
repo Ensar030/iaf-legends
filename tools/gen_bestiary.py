@@ -48,9 +48,9 @@ PAGES = {
                "Er hinterlaesst den Primordialring:\nIn der Hand macht er immun gegen\nFeuer und Lava und schnell in Lava,\nund eine Taste (G) sendet einen\nFlammenstrahl. Schleichen loescht\nFeuer."],
     },
     "legends_aeon": {
-        "en": ["The Ender Dragon has changed. It\nnever lands, keeps its distance,\nblinks away from fliers and\nfires a violet laser. At times it\ncalls a gravitational singularity\nthat drags in whoever stands in\nthe open.\n\nWhile end crystals stand, it heals\nand shrugs off nine tenths of all\ndamage.",
+        "en": ["The Ender Dragon has changed. It\nflies, perches and fights by its\nold rules, with its crystals and\nits boss bar, but it wears the\nbody of a lightning dragon and\nits fire is gone: instead it\nfires a violet laser that burns\nwhatever it sweeps over.\n\nThe beam is aimed ahead of its\ntarget and turns only slowly, so\nkeep moving.",
                "It leaves the artifact The End of\nEternity: with it, time and\nweather bend to the bearer's\nlevels. Held in the off hand, it\nturns back a deadly blow.\n\nIts egg hatches by lightning into\na stage 6 dragon that can leap\nbetween dimensions (key J)."],
-        "de": ["Der Enderdrache hat sich\nveraendert. Er landet nie, haelt\nAbstand, springt vor Fliegern weg\nund feuert einen violetten Laser.\nManchmal ruft er eine Gravitations-\nSingularitaet, die jeden im Freien\nheranzieht.\n\nSolange Endkristalle stehen, heilt\ner sich und wehrt neun Zehntel\nallen Schadens ab.",
+        "de": ["Der Enderdrache hat sich\nveraendert. Er fliegt, landet und\nkaempft nach seinen alten Regeln,\nmit Kristallen und Bossleiste,\ntraegt aber den Koerper eines\nBlitzdrachen, und sein Feuer ist\nweg: Stattdessen feuert er einen\nvioletten Laser, der brennt, was\ner ueberstreicht.\n\nDer Strahl zielt vor das Ziel und\ndreht nur langsam: Bleib in\nBewegung.",
                "Er hinterlaesst das Artefakt Das\nEnde der Ewigkeit: Damit beugen\nsich Zeit und Wetter den Leveln\ndes Traegers. In der Nebenhand\nmacht es einen toedlichen Schlag\nrueckgaengig.\n\nSein Ei schluepft durch Blitz zu\neinem Stage-6-Drachen, der\nzwischen Dimensionen springt\n(Taste J)."],
     },
     "legends_automaton": {
