@@ -1,5 +1,7 @@
 package dev.ohnelags.iaflegends.automaton.entity;
 
+import dev.ohnelags.iaflegends.registry.LegendsSounds;
+
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -223,7 +225,7 @@ public class Automaton extends Monster implements GeoEntity, RangedAttackMob {
             server.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY() + 0.8, this.getZ(), 30, 0.4, 0.6, 0.4, 0.2);
             server.sendParticles(ParticleTypes.SMOKE, this.getX(), this.getY() + 0.8, this.getZ(), 10, 0.3, 0.4, 0.3, 0.02);
         }
-        this.playSound(SoundEvents.IRON_GOLEM_DEATH, 1.0F, 1.6F);
+        this.playSound(LegendsSounds.AUTOMATON_DEATH.get(), 1.0F, 1.0F);
         this.discard();
     }
 
@@ -238,7 +240,7 @@ public class Automaton extends Monster implements GeoEntity, RangedAttackMob {
         arrow.shoot(dx, dy + Math.hypot(dx, dz) * 0.2, dz, 1.6F, 6.0F);
         this.level().addFreshEntity(arrow);
         this.triggerAnim("action", "shoot");
-        this.playSound(SoundEvents.CROSSBOW_SHOOT, 1.0F, 1.2F);
+        this.playSound(LegendsSounds.AUTOMATON_SHOOT.get(), 1.0F, 1.0F);
     }
 
     @Override
@@ -246,7 +248,7 @@ public class Automaton extends Monster implements GeoEntity, RangedAttackMob {
         boolean hit = super.doHurtTarget(target);
         if (hit) {
             this.triggerAnim("action", "attack");
-            this.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.0F, 1.4F);
+            this.playSound(LegendsSounds.AUTOMATON_SAW.get(), 1.0F, 1.0F);
         }
         return hit;
     }
@@ -271,17 +273,17 @@ public class Automaton extends Monster implements GeoEntity, RangedAttackMob {
 
     @Override
     protected @Nullable SoundEvent getHurtSound(@NotNull DamageSource source) {
-        return SoundEvents.IRON_GOLEM_HURT;
+        return LegendsSounds.AUTOMATON_HURT.get();
     }
 
     @Override
     protected @Nullable SoundEvent getDeathSound() {
-        return SoundEvents.IRON_GOLEM_DEATH;
+        return LegendsSounds.AUTOMATON_DEATH.get();
     }
 
     @Override
     protected void playStepSound(@NotNull net.minecraft.core.BlockPos pos, @NotNull net.minecraft.world.level.block.state.BlockState state) {
-        this.playSound(SoundEvents.IRON_GOLEM_STEP, 0.5F, 1.4F);
+        this.playSound(LegendsSounds.AUTOMATON_STEP.get(), 0.5F, 1.0F);
     }
 
     // --- animation ---
@@ -299,5 +301,10 @@ public class Automaton extends Monster implements GeoEntity, RangedAttackMob {
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return this.cache;
+    }
+
+    @Override
+    protected @Nullable SoundEvent getAmbientSound() {
+        return LegendsSounds.AUTOMATON_AMBIENT.get();
     }
 }

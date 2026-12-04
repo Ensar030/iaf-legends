@@ -1,5 +1,7 @@
 package dev.ohnelags.iaflegends.aeon.entity;
 
+import dev.ohnelags.iaflegends.registry.LegendsSounds;
+
 import dev.ohnelags.iaflegends.aeon.AeonBrain;
 import dev.ohnelags.iaflegends.aeon.AeonGeometry;
 import dev.ohnelags.iaflegends.aeon.Singularity;
@@ -357,7 +359,7 @@ public class AeonDragon extends Mob {
         if (this.level() instanceof ServerLevel level) {
             Vec3 body = this.bodyCentre();
             level.sendParticles(ParticleTypes.REVERSE_PORTAL, body.x, body.y, body.z, 200, 10.0, 4.0, 10.0, 0.4);
-            level.playSound(null, body.x, body.y, body.z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 8.0F, 0.4F);
+            level.playSound(null, body.x, body.y, body.z, LegendsSounds.AEON_WARP.get(), SoundSource.HOSTILE, 8.0F, 1.0F);
             this.setPos(goal);
             level.sendParticles(ParticleTypes.REVERSE_PORTAL, goal.x, goal.y + 9, goal.z, 200, 10.0, 4.0, 10.0, 0.4);
         } else {
@@ -374,7 +376,7 @@ public class AeonDragon extends Mob {
         this.laserTicks = 0;
         this.aim = target.getEyePosition().subtract(this.mouth()).normalize();
         this.trail.clear();
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 12.0F, 0.4F);
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), LegendsSounds.AEON_ROAR.get(), SoundSource.HOSTILE, 12.0F, 1.0F);
     }
 
     private void tickLaser(ServerLevel level, @Nullable ServerPlayer target) {
@@ -484,7 +486,7 @@ public class AeonDragon extends Mob {
     public void startSingularity(Vec3 centre) {
         this.singularity = new Singularity();
         this.setState(State.SINGULARITY);
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 14.0F, 0.3F);
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), LegendsSounds.AEON_ROAR.get(), SoundSource.HOSTILE, 14.0F, 0.8F);
     }
 
     /** Where the dragon hangs while the singularity runs: high over the portal in the middle of the island. */
@@ -530,12 +532,12 @@ public class AeonDragon extends Mob {
             ServerPlayer player = byId(players, id);
             if (player != null) {
                 player.fallDistance = 0.0F;
-                level.playSound(null, player.blockPosition(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.HOSTILE, 4.0F, 0.5F);
+                level.playSound(null, player.blockPosition(), LegendsSounds.AEON_FLAP.get(), SoundSource.HOSTILE, 4.0F, 1.0F);
             }
         }
         if (this.singularity.finished()) {
             if (out.callOff()) {
-                level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 10.0F, 1.2F);
+                level.playSound(null, this.getX(), this.getY(), this.getZ(), LegendsSounds.AEON_ROAR.get(), SoundSource.HOSTILE, 10.0F, 1.3F);
             }
             this.singularity = null;
             this.setState(State.IDLE);
@@ -633,5 +635,17 @@ public class AeonDragon extends Mob {
         super.readAdditionalSaveData(tag);
         this.shadowId = tag.hasUUID("Shadow") ? tag.getUUID("Shadow") : null;
         this.singularityCooldown = tag.contains("SingularityCooldown") ? tag.getInt("SingularityCooldown") : 1200;
+    }
+
+    // --- sounds ---
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
+        return LegendsSounds.AEON_HURT.get();
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getDeathSound() {
+        return LegendsSounds.AEON_DEATH.get();
     }
 }

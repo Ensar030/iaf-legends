@@ -1,5 +1,7 @@
 package dev.ohnelags.iaflegends.werewolf.entity;
 
+import dev.ohnelags.iaflegends.registry.LegendsSounds;
+
 import dev.ohnelags.iaflegends.IafLegends;
 import dev.ohnelags.iaflegends.config.LegendsConfig;
 import dev.ohnelags.iaflegends.werewolf.LycanEvents;
@@ -152,7 +154,8 @@ public class Werewolf extends Monster implements GeoEntity {
             if (!wolf) {
                 this.setTarget(null);
             } else if (!this.level().isClientSide) {
-                this.playSound(SoundEvents.WOLF_HOWL, 2.0F, 0.6F);
+                this.playSound(LegendsSounds.WEREWOLF_TRANSFORM.get(), 2.0F, 1.0F);
+                this.playSound(LegendsSounds.WEREWOLF_HOWL.get(), 2.0F, 1.0F);
                 this.triggerAnim("action", "howl");
             }
         }
@@ -238,6 +241,7 @@ public class Werewolf extends Monster implements GeoEntity {
     public boolean doHurtTarget(@NotNull Entity target) {
         boolean hit = super.doHurtTarget(target);
         if (hit) {
+            this.playSound(LegendsSounds.WEREWOLF_BITE.get(), 1.0F, 1.0F);
             this.afterBite(target);
         }
         return hit;
@@ -255,17 +259,17 @@ public class Werewolf extends Monster implements GeoEntity {
 
     @Override
     protected @Nullable SoundEvent getAmbientSound() {
-        return this.isTransformed() ? SoundEvents.WOLF_GROWL : null;
+        return this.isTransformed() ? LegendsSounds.WEREWOLF_AMBIENT.get() : null;
     }
 
     @Override
     protected @NotNull SoundEvent getHurtSound(@NotNull DamageSource source) {
-        return SoundEvents.WOLF_HURT;
+        return LegendsSounds.WEREWOLF_HURT.get();
     }
 
     @Override
     protected @NotNull SoundEvent getDeathSound() {
-        return SoundEvents.WOLF_DEATH;
+        return LegendsSounds.WEREWOLF_DEATH.get();
     }
 
     @Override

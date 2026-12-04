@@ -4,7 +4,7 @@
 
 An addon for **Ice and Fire Community Edition 2.2+** (NeoForge 1.21.1) that adds the content the Ice and Fire wiki has listed as *upcoming* for years. It also makes Ice and Fire items obtainable that CE registers but never drops (Blade and Staff of the Dreaded Queen, Lich Staff, Dreadwood, ...).
 
-**Status: 0.10.3.** Done: every category of the wiki's Upcoming page: Unicorns, the Dread Queen with Black Frost and the Dreadlands, Werewolves, the Kraken, Vampires, Goblins, the Ifrit, a reworked End boss and the Automatons.
+**Status: 0.11.0.** Done: every category of the wiki's Upcoming page: Unicorns, the Dread Queen with Black Frost and the Dreadlands, Werewolves, the Kraken, Vampires, Goblins, the Ifrit, a reworked End boss and the Automatons.
 
 ## Content
 
@@ -19,6 +19,7 @@ An addon for **Ice and Fire Community Edition 2.2+** (NeoForge 1.21.1) that adds
 - **Automatons:** the Automaton Creator sleeps in the Clockwork Foundry, a walled copper hall in the desert and badlands. He wakes when you come near, rains arrows from his gatling, stamps the ground, builds Barb Wheels (arrow shooters) and Bladeseekers (sword fighters) and, in the second phase, charges. When he falls, the machines he built fall silent. He leaves the Automaton Core: with Clockwork Gears it makes the Control Rod, which takes over Barb Wheels and Bladeseekers as your own army.
 
 - **Bestiary:** nine pages of this mod join the Ice and Fire bestiary (handed out by its lectern).
+- **Sounds:** every new mob has its own voice (ambient, hurt, death and special attacks), synthesized by `tools/gen_sounds.py`, with subtitles.
 
 ## Requirements
 - NeoForge 21.1.x, Minecraft 1.21.1
@@ -38,7 +39,7 @@ LGPL-3.0-only (see `LICENSE` and `LICENSE-GPL`), the same as Ice and Fire. See `
 
 Addon für **Ice and Fire Community Edition 2.2+** (NeoForge 1.21.1). Es bringt die Inhalte, die im Ice-and-Fire-Wiki seit Jahren unter *Upcoming* stehen. Außerdem bekommen CE-Items, die registriert, aber nirgends erhältlich sind, endlich eine Quelle.
 
-**Stand 0.10.3.** Fertig: alle Kategorien der Upcoming-Seite des Wikis: Einhörner, die Dread Queen mit Black Frost und die Dreadlands, Werwölfe, der Kraken, Vampire, Goblins, der Ifrit, ein überarbeiteter End-Boss und die Automatons.
+**Stand 0.11.0.** Fertig: alle Kategorien der Upcoming-Seite des Wikis: Einhörner, die Dread Queen mit Black Frost und die Dreadlands, Werwölfe, der Kraken, Vampire, Goblins, der Ifrit, ein überarbeiteter End-Boss und die Automatons.
 
 - **Einhörner:** Spawn, Zähmung, Heilaura, Horn, Trank der Reinheit, Bannermuster.
 - **Dread Queen, Black Frost, Dreadlands:** Jedes Mausoleum hat ein Dread-Portal; 9 Portalscherben aus Mausoleum-Kisten öffnen den Weg in die Dreadlands (dunkle, gefrorene Dimension, dichter Nebel, ewiger Schneesturm). In ihrer Burg wartet Cryona mit dem untoten Eisdrachen Black Frost (Bosskampf in zwei Phasen, Dienerwellen, Drachenreiten). Mit ihrer Krone auf dem Kopf zähmen drei voll aufgeladene Stab-Schüsse Black Frost.
@@ -49,6 +50,7 @@ Addon für **Ice and Fire Community Edition 2.2+** (NeoForge 1.21.1). Es bringt 
 - **Äon-Drache:** Er ersetzt den Enderdrachen, landet nie, hält Abstand, springt vor Fliegern weg, feuert einen violetten Laser und zieht Spieler in eine Gravitations-Singularität. Beute: *Das Ende der Ewigkeit* (Zeit und Wetter, Zeit-Rücklauf beim Tod) und ein Äon-Ei, das nach einem Blitzschlag zu einem Stage-6-Drachen mit Dimensionssprung (Taste J) schlüpft.
 - **Ifrit:** Der Herr der Flammen wohnt in einem Basalt-Heiligtum mit Lavagraben im Nether; eine Urglut auf dem Altar ruft ihn. Er schwebt, wirft Feuerbälle, lässt Lava unter seinen Feinden ausbrechen und spaltet in Phase 2 Feuerklone ab. Beute: der Primordialring (immun gegen Feuer und Lava, schnell in Lava, Pyrokinese auf Taste G; Schleichen löscht Feuer).
 - **Automatons:** Der Automaton-Schöpfer schläft in der Uhrwerk-Gießerei, einer ummauerten Kupferhalle in Wüste und Tafelbergen. Er erwacht, wenn du näher kommst, lässt Pfeile aus seiner Gatling regnen, stampft den Boden, baut Stachelräder (Pfeilschützen) und Klingensucher (Schwertkämpfer) und stürmt in Phase 2. Fällt er, verstummen die Maschinen, die er gebaut hat. Beute: der Automatonkern; mit Uhrwerkzahnrädern wird daraus der Steuerstab, der Stachelräder und Klingensucher als eigene Armee übernimmt.
+- **Sounds:** Jeder neue Mob hat seine eigene Stimme (Umgebung, Schaden, Tod und Spezialangriffe), erzeugt von `tools/gen_sounds.py`, mit Untertiteln.
 
 **Testen:** `gradlew runGameTestServer` startet die Gametests gegen die Jars in `run/mods`, `gradlew runSmokeServer` den Smoke-Test auf einem echten Server mit den echten Dreadlands, dem Ende und dem Nether (Jars in `run-smoke/mods`), `gradlew runClient` den Dev-Client (Jars in `run-client/mods`).
 

@@ -1,5 +1,7 @@
 package dev.ohnelags.iaflegends.automaton.item;
 
+import dev.ohnelags.iaflegends.registry.LegendsSounds;
+
 import dev.ohnelags.iaflegends.automaton.entity.Automaton;
 import dev.ohnelags.iaflegends.common.DescribedItem;
 import net.minecraft.core.particles.ParticleTypes;
@@ -40,7 +42,7 @@ public class ControlRodItem extends DescribedItem {
             if (player.level() instanceof ServerLevel server) {
                 server.sendParticles(ParticleTypes.ELECTRIC_SPARK, machine.getX(), machine.getY() + 0.8, machine.getZ(), 25, 0.3, 0.5, 0.3, 0.2);
             }
-            machine.playSound(SoundEvents.IRON_GOLEM_REPAIR, 1.0F, 1.2F);
+            machine.playSound(LegendsSounds.AUTOMATON_CLAIM.get(), 1.0F, 1.0F);
             stack.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
         }
         return InteractionResult.sidedSuccess(player.level().isClientSide);

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.0 – Eigene Mob-Sounds
+Bisher liehen sich die neuen Mobs Vanilla-Geräusche (Wolf, Guardian, Blaze, Eisengolem ...). Jetzt haben sie eigene:
+- **82 Klangereignisse, 150 OGG-Dateien** (Umgebungs- und Schmerzlaute in je drei Varianten) für Einhorn (Schnauben, Wiehern, Schmerz, Tod), Dread Queen (Flüstern, Schrei, Brüllen, Zauber), Werwolf (Knurren, Biss, Heulen), Kraken (Grollen, Brüllen, Schlag, Tinte, Tentakel-Schmerz), Höhlen-, Burg- und Vampirlord (Zirpen, Zischen, Biss, Teleport, Flügel, Herzschlag), Goblins und Häuptling (Schnattern, Kichern, Brüllen), Ifrit (Grollen, Feuerball, Flammen, Brüllen), Äon-Drache (Brüllen, Zeitverzerrung, Flügel, Schmerz, Tod) sowie Stachelrad und Klingensucher (Schritt, Schaden, Abschaltung, Sägen) und den Automaton-Schöpfer (Erwachen, Stampfer, Gatling, Maschinenbau, Schritt, Tod). Dazu Black Frost (Stimme, Zähmung), der gezähmte Äon-Drache, Schlag der Dread Queen, Goblin-Wurf, Einhorn-Heilung, Werwolf-Verwandlung, Sturmangriff des Schöpfers, Übernahme einer Maschine und das Zerspringen der Eiskugel.
+- **Erzeugt, nicht aufgenommen:** `tools/gen_sounds.py` synthetisiert alles in reinem Python (Stimmformanten, Rauschen, Metallklänge, Flammenknistern) und kodiert mit `ffmpeg` zu OGG Vorbis; die Ausgabe ist deterministisch. Neue oder geänderte Klänge entstehen dort und schreiben auch `sounds.json`.
+- Untertitel (EN/DE) für jedes Ereignis.
+- Tests: 139 Gametests (2 neu: jedes Ereignis ist registriert, steht in `sounds.json`, hat echte OGG-Dateien; Untertitel in beiden Sprachen). **Ungehört:** wie die Klänge wirklich klingen und wie laut sie im Spiel sind; synthetische Stimmen klingen eher stilisiert als natürlich. Lautstärke und Tonhöhe lassen sich in `gen_sounds.py` (Wert `loud`, Funktionsparameter) und in den `playSound`-Aufrufen anpassen.
+
 ## 0.10.3 – Durchsicht, Teil 2
 - **Fehler:** Pfeile von Maschinen trafen den eigenen Besitzer und die Freunde des Schützen (der Pfeil verschwand zwar ohne Schaden bei Maschinen, traf aber den Spieler). Sie fliegen jetzt durch Freunde hindurch (`AutomatonEvents`).
 - **Fehler:** Die Pyrokinese verbrannte und verletzte das eigene Reittier, den Passagier, eigene Haustiere und Verbündete im Strahl. Sie werden jetzt ausgelassen.

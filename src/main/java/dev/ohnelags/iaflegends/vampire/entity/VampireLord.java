@@ -1,5 +1,7 @@
 package dev.ohnelags.iaflegends.vampire.entity;
 
+import dev.ohnelags.iaflegends.registry.LegendsSounds;
+
 import dev.ohnelags.iaflegends.config.LegendsConfig;
 import dev.ohnelags.iaflegends.registry.LegendsEntities;
 import net.minecraft.core.particles.ParticleTypes;
@@ -108,7 +110,7 @@ public class VampireLord extends CastleVampire {
         }
         if (drained > 0) {
             this.triggerAnim("action", "cast");
-            this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 3.0F, 0.6F);
+            this.level().playSound(null, this.getX(), this.getY(), this.getZ(), LegendsSounds.VAMPIRE_LORD_HEARTBEAT.get(), SoundSource.HOSTILE, 3.0F, 1.0F);
         }
         return drained;
     }
@@ -138,7 +140,7 @@ public class VampireLord extends CastleVampire {
         }
         if (summoned > 0) {
             server.sendParticles(ParticleTypes.SMOKE, this.getX(), this.getY() + 2.0, this.getZ(), 40, 1.0, 1.0, 1.0, 0.05);
-            this.playSound(SoundEvents.BAT_TAKEOFF, 2.0F, 0.5F);
+            this.playSound(LegendsSounds.VAMPIRE_WINGS.get(), 2.0F, 1.0F);
         }
         return summoned;
     }
@@ -170,5 +172,22 @@ public class VampireLord extends CastleVampire {
     @Override
     public boolean removeWhenFarAway(double distance) {
         return false;
+    }
+
+    // --- sounds ---
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getAmbientSound() {
+        return LegendsSounds.VAMPIRE_LORD_AMBIENT.get();
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
+        return LegendsSounds.VAMPIRE_LORD_HURT.get();
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getDeathSound() {
+        return LegendsSounds.VAMPIRE_LORD_DEATH.get();
     }
 }

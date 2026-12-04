@@ -1,5 +1,7 @@
 package dev.ohnelags.iaflegends.vampire.entity;
 
+import dev.ohnelags.iaflegends.registry.LegendsSounds;
+
 import dev.ohnelags.iaflegends.vampire.VampireLogic;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -128,7 +130,7 @@ public class CastleVampire extends Monster implements GeoEntity {
                     server.sendParticles(ParticleTypes.CRIMSON_SPORE, spot.x, spot.y + 1.0, spot.z, 20, 0.4, 0.8, 0.4, 0.02);
                 }
                 this.teleportTo(spot.x, spot.y, spot.z);
-                this.level().playSound(null, spot.x, spot.y, spot.z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.0F, 0.7F);
+                this.level().playSound(null, spot.x, spot.y, spot.z, LegendsSounds.VAMPIRE_TELEPORT.get(), SoundSource.HOSTILE, 1.0F, 1.0F);
                 return true;
             }
         }
@@ -152,7 +154,7 @@ public class CastleVampire extends Monster implements GeoEntity {
         target.setDeltaMovement(target.getDeltaMovement().add(pull.normalize().scale(0.8)).add(0.0, 0.15, 0.0));
         target.hurtMarked = true;
         this.triggerAnim("action", "cast");
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.EVOKER_CAST_SPELL, SoundSource.HOSTILE, 1.0F, 0.6F);
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), LegendsSounds.VAMPIRE_CAST.get(), SoundSource.HOSTILE, 1.0F, 1.0F);
     }
 
     @Override
@@ -161,7 +163,7 @@ public class CastleVampire extends Monster implements GeoEntity {
         if (hit && target instanceof LivingEntity) {
             VampireLogic.drink(this, (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
             this.triggerAnim("action", "attack");
-            this.playSound(SoundEvents.PHANTOM_BITE, 1.0F, 0.9F);
+            this.playSound(LegendsSounds.CAVE_VAMPIRE_BITE.get(), 1.0F, 0.8F);
         }
         return hit;
     }
@@ -170,17 +172,17 @@ public class CastleVampire extends Monster implements GeoEntity {
 
     @Override
     protected @Nullable SoundEvent getAmbientSound() {
-        return SoundEvents.VEX_AMBIENT;
+        return LegendsSounds.CASTLE_VAMPIRE_AMBIENT.get();
     }
 
     @Override
     protected @Nullable SoundEvent getHurtSound(@NotNull DamageSource source) {
-        return SoundEvents.VINDICATOR_HURT;
+        return LegendsSounds.CASTLE_VAMPIRE_HURT.get();
     }
 
     @Override
     protected @Nullable SoundEvent getDeathSound() {
-        return SoundEvents.VINDICATOR_DEATH;
+        return LegendsSounds.CASTLE_VAMPIRE_DEATH.get();
     }
 
     // --- animation ---

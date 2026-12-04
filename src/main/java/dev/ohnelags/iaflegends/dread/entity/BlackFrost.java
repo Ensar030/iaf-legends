@@ -1,5 +1,7 @@
 package dev.ohnelags.iaflegends.dread.entity;
 
+import dev.ohnelags.iaflegends.registry.LegendsSounds;
+
 import com.iafenvoy.iceandfire.entity.DragonBaseEntity;
 import com.iafenvoy.iceandfire.entity.IceDragonEntity;
 import com.iafenvoy.iceandfire.entity.util.IDreadMob;
@@ -134,7 +136,7 @@ public class BlackFrost extends IceDragonEntity implements IDreadMob {
         if (this.level() instanceof ServerLevel level) {
             level.sendParticles(net.minecraft.core.particles.ParticleTypes.SNOWFLAKE, this.getX(), this.getY() + this.getBbHeight() / 2, this.getZ(),
                     60, this.getBbWidth() / 2, this.getBbHeight() / 3, this.getBbWidth() / 2, 0.05);
-            level.playSound(null, this.blockPosition(), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_RESONATE, net.minecraft.sounds.SoundSource.HOSTILE, 3.0F, 0.6F);
+            level.playSound(null, this.blockPosition(), LegendsSounds.BLACK_FROST_TAME.get(), net.minecraft.sounds.SoundSource.HOSTILE, 3.0F, 1.0F);
         }
         if (this.tameShots >= needed) {
             this.tameBy(shooter);
@@ -153,7 +155,7 @@ public class BlackFrost extends IceDragonEntity implements IDreadMob {
         if (this.level() instanceof ServerLevel level) {
             level.sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, this.getX(), this.getY() + this.getBbHeight() / 2, this.getZ(),
                     30, this.getBbWidth() / 2, this.getBbHeight() / 3, this.getBbWidth() / 2, 0.1);
-            level.playSound(null, this.blockPosition(), net.minecraft.sounds.SoundEvents.ENDER_DRAGON_GROWL, net.minecraft.sounds.SoundSource.HOSTILE, 3.0F, 0.8F);
+            level.playSound(null, this.blockPosition(), LegendsSounds.BLACK_FROST_ROAR.get(), net.minecraft.sounds.SoundSource.HOSTILE, 3.0F, 1.0F);
         }
         owner.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.iaf_legends.black_frost.tamed"), false);
     }
@@ -241,5 +243,22 @@ public class BlackFrost extends IceDragonEntity implements IDreadMob {
             this.setSizeStage(tag.getInt("SizeStage"));
         }
         this.queenId = tag.hasUUID("QueenUUID") ? tag.getUUID("QueenUUID") : null;
+    }
+
+    // --- sounds ---
+
+    @Override
+    protected net.minecraft.sounds.@org.jetbrains.annotations.Nullable SoundEvent getAmbientSound() {
+        return LegendsSounds.BLACK_FROST_AMBIENT.get();
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
+        return LegendsSounds.BLACK_FROST_HURT.get();
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getDeathSound() {
+        return LegendsSounds.BLACK_FROST_DEATH.get();
     }
 }

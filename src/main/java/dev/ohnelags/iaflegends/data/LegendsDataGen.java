@@ -36,6 +36,7 @@ public final class LegendsDataGen {
         @Override
         protected void addTranslations() {
             add("itemGroup.iaf_legends", "Ice and Fire: Legends");
+            dev.ohnelags.iaflegends.registry.LegendsSounds.INFO.forEach(i -> add(i.subtitleKey(), i.en()));
             add(LegendsItems.DREAD_PORTAL_SHARD.get(), "Dread Portal Shard");
             add(LegendsItems.DREAD_PORTAL_SHARD.get().getDescriptionId() + ".desc", "Nine of them awaken the portal beneath a mausoleum");
             add(LegendsEntities.DREAD_QUEEN.get(), "Cryona, the Dread Queen");
@@ -309,6 +310,7 @@ public final class LegendsDataGen {
         @Override
         protected void addTranslations() {
             add("itemGroup.iaf_legends", "Ice and Fire: Legends");
+            dev.ohnelags.iaflegends.registry.LegendsSounds.INFO.forEach(i -> add(i.subtitleKey(), i.de()));
             add(LegendsItems.DREAD_PORTAL_SHARD.get(), "Dread-Portalscherbe");
             add(LegendsItems.DREAD_PORTAL_SHARD.get().getDescriptionId() + ".desc", "Neun davon erwecken das Portal unter einem Mausoleum");
             add(LegendsEntities.DREAD_QUEEN.get(), "Cryona, die Dread Queen");

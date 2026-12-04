@@ -1,5 +1,7 @@
 package dev.ohnelags.iaflegends.kraken.entity;
 
+import dev.ohnelags.iaflegends.registry.LegendsSounds;
+
 import dev.ohnelags.iaflegends.config.LegendsConfig;
 import dev.ohnelags.iaflegends.kraken.TentacleGeometry;
 import dev.ohnelags.iaflegends.registry.LegendsItems;
@@ -282,7 +284,7 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
         }
         if (!this.level().isClientSide) {
             this.triggerAnim("main", "awaken");
-            this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.WARDEN_EMERGE, SoundSource.HOSTILE, 4.0F, 0.6F);
+            this.level().playSound(null, this.getX(), this.getY(), this.getZ(), LegendsSounds.KRAKEN_ROAR.get(), SoundSource.HOSTILE, 4.0F, 1.0F);
         }
         return true;
     }
@@ -647,7 +649,7 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
                 victim.hurt(this.damageSources().mobAttack(this), BITE_DAMAGE);
                 this.biteCooldown = 40;
                 this.triggerAnim("main", "bite");
-                this.playSound(SoundEvents.GUARDIAN_ATTACK, 3.0F, 0.5F);
+                this.playSound(LegendsSounds.KRAKEN_SLAM.get(), 3.0F, 1.0F);
                 return;
             }
         }
@@ -659,7 +661,7 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
     public void ink() {
         this.inkCooldown = this.isEnraged() ? 240 : 400;
         this.triggerAnim("main", "ink");
-        this.playSound(SoundEvents.SQUID_SQUIRT, 4.0F, 0.5F);
+        this.playSound(LegendsSounds.KRAKEN_INK.get(), 4.0F, 1.0F);
         if (this.level() instanceof ServerLevel level) {
             Vec3 c = this.centre();
             level.sendParticles(ParticleTypes.SQUID_INK, c.x, c.y, c.z, 150, 4.0, 2.0, 4.0, 0.06);
@@ -756,7 +758,7 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
         }
         this.tentacleHealth[tentacle] -= amount;
         this.hurt(source, amount * 0.3F);
-        this.playSound(SoundEvents.GUARDIAN_HURT, 2.0F, 0.6F);
+        this.playSound(LegendsSounds.KRAKEN_HURT.get(), 2.0F, 1.0F);
         if (this.tentacleHealth[tentacle] <= 0.0F) {
             this.sever(tentacle);
         }
@@ -778,7 +780,7 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
         if (this.level() instanceof ServerLevel level) {
             level.sendParticles(ParticleTypes.SQUID_INK, at.x, at.y, at.z, 40, 0.6, 0.6, 0.6, 0.05);
         }
-        this.playSound(SoundEvents.GUARDIAN_DEATH, 3.0F, 0.5F);
+        this.playSound(LegendsSounds.KRAKEN_TENTACLE.get(), 3.0F, 1.0F);
     }
 
     @Override
@@ -912,17 +914,17 @@ public class Kraken extends PathfinderMob implements GeoEntity, Enemy {
 
     @Override
     protected @Nullable SoundEvent getAmbientSound() {
-        return this.isSleeping() ? null : SoundEvents.GUARDIAN_AMBIENT;
+        return this.isSleeping() ? null : LegendsSounds.KRAKEN_AMBIENT.get();
     }
 
     @Override
     protected @Nullable SoundEvent getHurtSound(@NotNull DamageSource source) {
-        return SoundEvents.GUARDIAN_HURT;
+        return LegendsSounds.KRAKEN_HURT.get();
     }
 
     @Override
     protected @Nullable SoundEvent getDeathSound() {
-        return SoundEvents.ELDER_GUARDIAN_DEATH;
+        return LegendsSounds.KRAKEN_DEATH.get();
     }
 
     @Override

@@ -1,5 +1,7 @@
 package dev.ohnelags.iaflegends.vampire.entity;
 
+import dev.ohnelags.iaflegends.registry.LegendsSounds;
+
 import dev.ohnelags.iaflegends.config.LegendsConfig;
 import dev.ohnelags.iaflegends.vampire.VampireLogic;
 import net.minecraft.core.BlockPos;
@@ -113,7 +115,7 @@ public class CaveVampire extends Monster implements GeoEntity {
         if (hit && target instanceof LivingEntity) {
             VampireLogic.drink(this, (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
             this.triggerAnim("action", "bite");
-            this.playSound(SoundEvents.PHANTOM_BITE, 1.0F, 1.2F);
+            this.playSound(LegendsSounds.CAVE_VAMPIRE_BITE.get(), 1.0F, 1.0F);
         }
         return hit;
     }
@@ -170,17 +172,17 @@ public class CaveVampire extends Monster implements GeoEntity {
 
     @Override
     protected @Nullable SoundEvent getAmbientSound() {
-        return SoundEvents.BAT_AMBIENT;
+        return LegendsSounds.CAVE_VAMPIRE_AMBIENT.get();
     }
 
     @Override
     protected @Nullable SoundEvent getHurtSound(@NotNull DamageSource source) {
-        return SoundEvents.BAT_HURT;
+        return LegendsSounds.CAVE_VAMPIRE_HURT.get();
     }
 
     @Override
     protected @Nullable SoundEvent getDeathSound() {
-        return SoundEvents.BAT_DEATH;
+        return LegendsSounds.CAVE_VAMPIRE_DEATH.get();
     }
 
     @Override

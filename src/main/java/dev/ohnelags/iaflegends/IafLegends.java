@@ -39,6 +39,7 @@ public final class IafLegends {
         LegendsBlockEntities.REGISTRY.register(modBus);
         LegendsLootModifiers.REGISTRY.register(modBus);
         LegendsEntities.REGISTRY.register(modBus);
+        dev.ohnelags.iaflegends.registry.LegendsSounds.REGISTRY.register(modBus);
         LegendsItems.REGISTRY.register(modBus);
         LegendsArmor.MATERIALS.register(modBus);
         LegendsEffects.EFFECTS.register(modBus);

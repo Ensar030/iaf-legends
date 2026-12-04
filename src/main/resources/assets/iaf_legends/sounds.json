@@ -1,0 +1,562 @@
+{
+  "aeon.death": {
+    "subtitle": "subtitles.iaf_legends.aeon.death",
+    "sounds": [
+      "iaf_legends:aeon/death"
+    ]
+  },
+  "aeon.flap": {
+    "subtitle": "subtitles.iaf_legends.aeon.flap",
+    "sounds": [
+      "iaf_legends:aeon/flap"
+    ]
+  },
+  "aeon.hurt": {
+    "subtitle": "subtitles.iaf_legends.aeon.hurt",
+    "sounds": [
+      "iaf_legends:aeon/hurt1",
+      "iaf_legends:aeon/hurt2",
+      "iaf_legends:aeon/hurt3"
+    ]
+  },
+  "aeon.roar": {
+    "subtitle": "subtitles.iaf_legends.aeon.roar",
+    "sounds": [
+      "iaf_legends:aeon/roar"
+    ]
+  },
+  "aeon.warp": {
+    "subtitle": "subtitles.iaf_legends.aeon.warp",
+    "sounds": [
+      "iaf_legends:aeon/warp"
+    ]
+  },
+  "aeon_tamed.ambient": {
+    "subtitle": "subtitles.iaf_legends.aeon_tamed.ambient",
+    "sounds": [
+      "iaf_legends:aeon_tamed/ambient1",
+      "iaf_legends:aeon_tamed/ambient2",
+      "iaf_legends:aeon_tamed/ambient3"
+    ]
+  },
+  "aeon_tamed.death": {
+    "subtitle": "subtitles.iaf_legends.aeon_tamed.death",
+    "sounds": [
+      "iaf_legends:aeon_tamed/death"
+    ]
+  },
+  "aeon_tamed.hurt": {
+    "subtitle": "subtitles.iaf_legends.aeon_tamed.hurt",
+    "sounds": [
+      "iaf_legends:aeon_tamed/hurt1",
+      "iaf_legends:aeon_tamed/hurt2",
+      "iaf_legends:aeon_tamed/hurt3"
+    ]
+  },
+  "automaton.ambient": {
+    "subtitle": "subtitles.iaf_legends.automaton.ambient",
+    "sounds": [
+      "iaf_legends:automaton/ambient1",
+      "iaf_legends:automaton/ambient2",
+      "iaf_legends:automaton/ambient3"
+    ]
+  },
+  "automaton.claim": {
+    "subtitle": "subtitles.iaf_legends.automaton.claim",
+    "sounds": [
+      "iaf_legends:automaton/claim"
+    ]
+  },
+  "automaton.death": {
+    "subtitle": "subtitles.iaf_legends.automaton.death",
+    "sounds": [
+      "iaf_legends:automaton/death"
+    ]
+  },
+  "automaton.hurt": {
+    "subtitle": "subtitles.iaf_legends.automaton.hurt",
+    "sounds": [
+      "iaf_legends:automaton/hurt1",
+      "iaf_legends:automaton/hurt2",
+      "iaf_legends:automaton/hurt3"
+    ]
+  },
+  "automaton.saw": {
+    "subtitle": "subtitles.iaf_legends.automaton.saw",
+    "sounds": [
+      "iaf_legends:automaton/saw"
+    ]
+  },
+  "automaton.shoot": {
+    "subtitle": "subtitles.iaf_legends.automaton.shoot",
+    "sounds": [
+      "iaf_legends:automaton/shoot"
+    ]
+  },
+  "automaton.step": {
+    "subtitle": "subtitles.iaf_legends.automaton.step",
+    "sounds": [
+      "iaf_legends:automaton/step1",
+      "iaf_legends:automaton/step2",
+      "iaf_legends:automaton/step3"
+    ]
+  },
+  "black_frost.ambient": {
+    "subtitle": "subtitles.iaf_legends.black_frost.ambient",
+    "sounds": [
+      "iaf_legends:black_frost/ambient1",
+      "iaf_legends:black_frost/ambient2",
+      "iaf_legends:black_frost/ambient3"
+    ]
+  },
+  "black_frost.death": {
+    "subtitle": "subtitles.iaf_legends.black_frost.death",
+    "sounds": [
+      "iaf_legends:black_frost/death"
+    ]
+  },
+  "black_frost.hurt": {
+    "subtitle": "subtitles.iaf_legends.black_frost.hurt",
+    "sounds": [
+      "iaf_legends:black_frost/hurt1",
+      "iaf_legends:black_frost/hurt2",
+      "iaf_legends:black_frost/hurt3"
+    ]
+  },
+  "black_frost.roar": {
+    "subtitle": "subtitles.iaf_legends.black_frost.roar",
+    "sounds": [
+      "iaf_legends:black_frost/roar"
+    ]
+  },
+  "black_frost.tame": {
+    "subtitle": "subtitles.iaf_legends.black_frost.tame",
+    "sounds": [
+      "iaf_legends:black_frost/tame"
+    ]
+  },
+  "castle_vampire.ambient": {
+    "subtitle": "subtitles.iaf_legends.castle_vampire.ambient",
+    "sounds": [
+      "iaf_legends:castle_vampire/ambient1",
+      "iaf_legends:castle_vampire/ambient2",
+      "iaf_legends:castle_vampire/ambient3"
+    ]
+  },
+  "castle_vampire.death": {
+    "subtitle": "subtitles.iaf_legends.castle_vampire.death",
+    "sounds": [
+      "iaf_legends:castle_vampire/death"
+    ]
+  },
+  "castle_vampire.hurt": {
+    "subtitle": "subtitles.iaf_legends.castle_vampire.hurt",
+    "sounds": [
+      "iaf_legends:castle_vampire/hurt1",
+      "iaf_legends:castle_vampire/hurt2",
+      "iaf_legends:castle_vampire/hurt3"
+    ]
+  },
+  "cave_vampire.ambient": {
+    "subtitle": "subtitles.iaf_legends.cave_vampire.ambient",
+    "sounds": [
+      "iaf_legends:cave_vampire/ambient1",
+      "iaf_legends:cave_vampire/ambient2",
+      "iaf_legends:cave_vampire/ambient3"
+    ]
+  },
+  "cave_vampire.bite": {
+    "subtitle": "subtitles.iaf_legends.cave_vampire.bite",
+    "sounds": [
+      "iaf_legends:cave_vampire/bite"
+    ]
+  },
+  "cave_vampire.death": {
+    "subtitle": "subtitles.iaf_legends.cave_vampire.death",
+    "sounds": [
+      "iaf_legends:cave_vampire/death"
+    ]
+  },
+  "cave_vampire.hurt": {
+    "subtitle": "subtitles.iaf_legends.cave_vampire.hurt",
+    "sounds": [
+      "iaf_legends:cave_vampire/hurt1",
+      "iaf_legends:cave_vampire/hurt2",
+      "iaf_legends:cave_vampire/hurt3"
+    ]
+  },
+  "creator.charge": {
+    "subtitle": "subtitles.iaf_legends.creator.charge",
+    "sounds": [
+      "iaf_legends:creator/charge"
+    ]
+  },
+  "creator.death": {
+    "subtitle": "subtitles.iaf_legends.creator.death",
+    "sounds": [
+      "iaf_legends:creator/death"
+    ]
+  },
+  "creator.gatling": {
+    "subtitle": "subtitles.iaf_legends.creator.gatling",
+    "sounds": [
+      "iaf_legends:creator/gatling"
+    ]
+  },
+  "creator.hurt": {
+    "subtitle": "subtitles.iaf_legends.creator.hurt",
+    "sounds": [
+      "iaf_legends:creator/hurt1",
+      "iaf_legends:creator/hurt2",
+      "iaf_legends:creator/hurt3"
+    ]
+  },
+  "creator.step": {
+    "subtitle": "subtitles.iaf_legends.creator.step",
+    "sounds": [
+      "iaf_legends:creator/step1",
+      "iaf_legends:creator/step2",
+      "iaf_legends:creator/step3"
+    ]
+  },
+  "creator.stomp": {
+    "subtitle": "subtitles.iaf_legends.creator.stomp",
+    "sounds": [
+      "iaf_legends:creator/stomp"
+    ]
+  },
+  "creator.summon": {
+    "subtitle": "subtitles.iaf_legends.creator.summon",
+    "sounds": [
+      "iaf_legends:creator/summon"
+    ]
+  },
+  "creator.wake": {
+    "subtitle": "subtitles.iaf_legends.creator.wake",
+    "sounds": [
+      "iaf_legends:creator/wake"
+    ]
+  },
+  "dread_queen.ambient": {
+    "subtitle": "subtitles.iaf_legends.dread_queen.ambient",
+    "sounds": [
+      "iaf_legends:dread_queen/ambient1",
+      "iaf_legends:dread_queen/ambient2",
+      "iaf_legends:dread_queen/ambient3"
+    ]
+  },
+  "dread_queen.attack": {
+    "subtitle": "subtitles.iaf_legends.dread_queen.attack",
+    "sounds": [
+      "iaf_legends:dread_queen/attack1",
+      "iaf_legends:dread_queen/attack2",
+      "iaf_legends:dread_queen/attack3"
+    ]
+  },
+  "dread_queen.cast": {
+    "subtitle": "subtitles.iaf_legends.dread_queen.cast",
+    "sounds": [
+      "iaf_legends:dread_queen/cast"
+    ]
+  },
+  "dread_queen.death": {
+    "subtitle": "subtitles.iaf_legends.dread_queen.death",
+    "sounds": [
+      "iaf_legends:dread_queen/death"
+    ]
+  },
+  "dread_queen.hurt": {
+    "subtitle": "subtitles.iaf_legends.dread_queen.hurt",
+    "sounds": [
+      "iaf_legends:dread_queen/hurt1",
+      "iaf_legends:dread_queen/hurt2",
+      "iaf_legends:dread_queen/hurt3"
+    ]
+  },
+  "dread_queen.roar": {
+    "subtitle": "subtitles.iaf_legends.dread_queen.roar",
+    "sounds": [
+      "iaf_legends:dread_queen/roar"
+    ]
+  },
+  "frost.shatter": {
+    "subtitle": "subtitles.iaf_legends.frost.shatter",
+    "sounds": [
+      "iaf_legends:frost/shatter"
+    ]
+  },
+  "goblin.ambient": {
+    "subtitle": "subtitles.iaf_legends.goblin.ambient",
+    "sounds": [
+      "iaf_legends:goblin/ambient1",
+      "iaf_legends:goblin/ambient2",
+      "iaf_legends:goblin/ambient3"
+    ]
+  },
+  "goblin.cackle": {
+    "subtitle": "subtitles.iaf_legends.goblin.cackle",
+    "sounds": [
+      "iaf_legends:goblin/cackle"
+    ]
+  },
+  "goblin.death": {
+    "subtitle": "subtitles.iaf_legends.goblin.death",
+    "sounds": [
+      "iaf_legends:goblin/death"
+    ]
+  },
+  "goblin.hurt": {
+    "subtitle": "subtitles.iaf_legends.goblin.hurt",
+    "sounds": [
+      "iaf_legends:goblin/hurt1",
+      "iaf_legends:goblin/hurt2",
+      "iaf_legends:goblin/hurt3"
+    ]
+  },
+  "goblin.throw": {
+    "subtitle": "subtitles.iaf_legends.goblin.throw",
+    "sounds": [
+      "iaf_legends:goblin/throw1",
+      "iaf_legends:goblin/throw2",
+      "iaf_legends:goblin/throw3"
+    ]
+  },
+  "goblin_leader.ambient": {
+    "subtitle": "subtitles.iaf_legends.goblin_leader.ambient",
+    "sounds": [
+      "iaf_legends:goblin_leader/ambient1",
+      "iaf_legends:goblin_leader/ambient2",
+      "iaf_legends:goblin_leader/ambient3"
+    ]
+  },
+  "goblin_leader.death": {
+    "subtitle": "subtitles.iaf_legends.goblin_leader.death",
+    "sounds": [
+      "iaf_legends:goblin_leader/death"
+    ]
+  },
+  "goblin_leader.hurt": {
+    "subtitle": "subtitles.iaf_legends.goblin_leader.hurt",
+    "sounds": [
+      "iaf_legends:goblin_leader/hurt1",
+      "iaf_legends:goblin_leader/hurt2",
+      "iaf_legends:goblin_leader/hurt3"
+    ]
+  },
+  "goblin_leader.roar": {
+    "subtitle": "subtitles.iaf_legends.goblin_leader.roar",
+    "sounds": [
+      "iaf_legends:goblin_leader/roar"
+    ]
+  },
+  "ifrit.ambient": {
+    "subtitle": "subtitles.iaf_legends.ifrit.ambient",
+    "sounds": [
+      "iaf_legends:ifrit/ambient1",
+      "iaf_legends:ifrit/ambient2",
+      "iaf_legends:ifrit/ambient3"
+    ]
+  },
+  "ifrit.death": {
+    "subtitle": "subtitles.iaf_legends.ifrit.death",
+    "sounds": [
+      "iaf_legends:ifrit/death"
+    ]
+  },
+  "ifrit.fireball": {
+    "subtitle": "subtitles.iaf_legends.ifrit.fireball",
+    "sounds": [
+      "iaf_legends:ifrit/fireball"
+    ]
+  },
+  "ifrit.flames": {
+    "subtitle": "subtitles.iaf_legends.ifrit.flames",
+    "sounds": [
+      "iaf_legends:ifrit/flames"
+    ]
+  },
+  "ifrit.hurt": {
+    "subtitle": "subtitles.iaf_legends.ifrit.hurt",
+    "sounds": [
+      "iaf_legends:ifrit/hurt1",
+      "iaf_legends:ifrit/hurt2",
+      "iaf_legends:ifrit/hurt3"
+    ]
+  },
+  "ifrit.roar": {
+    "subtitle": "subtitles.iaf_legends.ifrit.roar",
+    "sounds": [
+      "iaf_legends:ifrit/roar"
+    ]
+  },
+  "kraken.ambient": {
+    "subtitle": "subtitles.iaf_legends.kraken.ambient",
+    "sounds": [
+      "iaf_legends:kraken/ambient1",
+      "iaf_legends:kraken/ambient2",
+      "iaf_legends:kraken/ambient3"
+    ]
+  },
+  "kraken.death": {
+    "subtitle": "subtitles.iaf_legends.kraken.death",
+    "sounds": [
+      "iaf_legends:kraken/death"
+    ]
+  },
+  "kraken.hurt": {
+    "subtitle": "subtitles.iaf_legends.kraken.hurt",
+    "sounds": [
+      "iaf_legends:kraken/hurt1",
+      "iaf_legends:kraken/hurt2",
+      "iaf_legends:kraken/hurt3"
+    ]
+  },
+  "kraken.ink": {
+    "subtitle": "subtitles.iaf_legends.kraken.ink",
+    "sounds": [
+      "iaf_legends:kraken/ink"
+    ]
+  },
+  "kraken.roar": {
+    "subtitle": "subtitles.iaf_legends.kraken.roar",
+    "sounds": [
+      "iaf_legends:kraken/roar"
+    ]
+  },
+  "kraken.slam": {
+    "subtitle": "subtitles.iaf_legends.kraken.slam",
+    "sounds": [
+      "iaf_legends:kraken/slam"
+    ]
+  },
+  "kraken.tentacle": {
+    "subtitle": "subtitles.iaf_legends.kraken.tentacle",
+    "sounds": [
+      "iaf_legends:kraken/tentacle1",
+      "iaf_legends:kraken/tentacle2",
+      "iaf_legends:kraken/tentacle3"
+    ]
+  },
+  "unicorn.ambient": {
+    "subtitle": "subtitles.iaf_legends.unicorn.ambient",
+    "sounds": [
+      "iaf_legends:unicorn/ambient1",
+      "iaf_legends:unicorn/ambient2",
+      "iaf_legends:unicorn/ambient3"
+    ]
+  },
+  "unicorn.death": {
+    "subtitle": "subtitles.iaf_legends.unicorn.death",
+    "sounds": [
+      "iaf_legends:unicorn/death"
+    ]
+  },
+  "unicorn.heal": {
+    "subtitle": "subtitles.iaf_legends.unicorn.heal",
+    "sounds": [
+      "iaf_legends:unicorn/heal1",
+      "iaf_legends:unicorn/heal2",
+      "iaf_legends:unicorn/heal3"
+    ]
+  },
+  "unicorn.hurt": {
+    "subtitle": "subtitles.iaf_legends.unicorn.hurt",
+    "sounds": [
+      "iaf_legends:unicorn/hurt1",
+      "iaf_legends:unicorn/hurt2",
+      "iaf_legends:unicorn/hurt3"
+    ]
+  },
+  "unicorn.whinny": {
+    "subtitle": "subtitles.iaf_legends.unicorn.whinny",
+    "sounds": [
+      "iaf_legends:unicorn/whinny"
+    ]
+  },
+  "vampire.cast": {
+    "subtitle": "subtitles.iaf_legends.vampire.cast",
+    "sounds": [
+      "iaf_legends:vampire/cast"
+    ]
+  },
+  "vampire.teleport": {
+    "subtitle": "subtitles.iaf_legends.vampire.teleport",
+    "sounds": [
+      "iaf_legends:vampire/teleport"
+    ]
+  },
+  "vampire.wings": {
+    "subtitle": "subtitles.iaf_legends.vampire.wings",
+    "sounds": [
+      "iaf_legends:vampire/wings"
+    ]
+  },
+  "vampire_lord.ambient": {
+    "subtitle": "subtitles.iaf_legends.vampire_lord.ambient",
+    "sounds": [
+      "iaf_legends:vampire_lord/ambient1",
+      "iaf_legends:vampire_lord/ambient2",
+      "iaf_legends:vampire_lord/ambient3"
+    ]
+  },
+  "vampire_lord.death": {
+    "subtitle": "subtitles.iaf_legends.vampire_lord.death",
+    "sounds": [
+      "iaf_legends:vampire_lord/death"
+    ]
+  },
+  "vampire_lord.heartbeat": {
+    "subtitle": "subtitles.iaf_legends.vampire_lord.heartbeat",
+    "sounds": [
+      "iaf_legends:vampire_lord/heartbeat"
+    ]
+  },
+  "vampire_lord.hurt": {
+    "subtitle": "subtitles.iaf_legends.vampire_lord.hurt",
+    "sounds": [
+      "iaf_legends:vampire_lord/hurt1",
+      "iaf_legends:vampire_lord/hurt2",
+      "iaf_legends:vampire_lord/hurt3"
+    ]
+  },
+  "werewolf.ambient": {
+    "subtitle": "subtitles.iaf_legends.werewolf.ambient",
+    "sounds": [
+      "iaf_legends:werewolf/ambient1",
+      "iaf_legends:werewolf/ambient2",
+      "iaf_legends:werewolf/ambient3"
+    ]
+  },
+  "werewolf.bite": {
+    "subtitle": "subtitles.iaf_legends.werewolf.bite",
+    "sounds": [
+      "iaf_legends:werewolf/bite"
+    ]
+  },
+  "werewolf.death": {
+    "subtitle": "subtitles.iaf_legends.werewolf.death",
+    "sounds": [
+      "iaf_legends:werewolf/death"
+    ]
+  },
+  "werewolf.howl": {
+    "subtitle": "subtitles.iaf_legends.werewolf.howl",
+    "sounds": [
+      "iaf_legends:werewolf/howl"
+    ]
+  },
+  "werewolf.hurt": {
+    "subtitle": "subtitles.iaf_legends.werewolf.hurt",
+    "sounds": [
+      "iaf_legends:werewolf/hurt1",
+      "iaf_legends:werewolf/hurt2",
+      "iaf_legends:werewolf/hurt3"
+    ]
+  },
+  "werewolf.transform": {
+    "subtitle": "subtitles.iaf_legends.werewolf.transform",
+    "sounds": [
+      "iaf_legends:werewolf/transform"
+    ]
+  }
+}

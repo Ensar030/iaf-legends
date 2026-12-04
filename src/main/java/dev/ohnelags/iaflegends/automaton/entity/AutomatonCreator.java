@@ -1,5 +1,7 @@
 package dev.ohnelags.iaflegends.automaton.entity;
 
+import dev.ohnelags.iaflegends.registry.LegendsSounds;
+
 import dev.ohnelags.iaflegends.config.LegendsConfig;
 import dev.ohnelags.iaflegends.registry.LegendsEntities;
 import net.minecraft.core.particles.ParticleTypes;
@@ -152,7 +154,7 @@ public class AutomatonCreator extends Monster implements GeoEntity {
             server.sendParticles(ParticleTypes.LARGE_SMOKE, this.getX(), this.getY() + 4.0, this.getZ(), 30, 0.6, 0.4, 0.6, 0.05);
             server.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY() + 2.0, this.getZ(), 40, 1.0, 1.5, 1.0, 0.3);
         }
-        this.playSound(SoundEvents.IRON_GOLEM_REPAIR, 3.0F, 0.4F);
+        this.playSound(LegendsSounds.CREATOR_WAKE.get(), 3.0F, 1.0F);
         this.triggerAnim("action", "cast");
     }
 
@@ -222,7 +224,7 @@ public class AutomatonCreator extends Monster implements GeoEntity {
             this.level().addFreshEntity(arrow);
         }
         this.triggerAnim("action", "volley");
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.CROSSBOW_SHOOT, SoundSource.HOSTILE, 3.0F, 0.6F);
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), LegendsSounds.CREATOR_GATLING.get(), SoundSource.HOSTILE, 3.0F, 1.0F);
         return shots;
     }
 
@@ -261,7 +263,7 @@ public class AutomatonCreator extends Monster implements GeoEntity {
                             this.getZ() + Math.sin(angle) * ring * 2.0, 1, 0.0, 0.05, 0.0, 0.02);
                 }
             }
-            this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 3.0F, 0.5F);
+            this.level().playSound(null, this.getX(), this.getY(), this.getZ(), LegendsSounds.CREATOR_STOMP.get(), SoundSource.HOSTILE, 3.0F, 1.0F);
         }
     }
 
@@ -272,7 +274,7 @@ public class AutomatonCreator extends Monster implements GeoEntity {
         Vec3 to = target.position().subtract(this.position()).multiply(1.0, 0.0, 1.0);
         this.chargeDirection = to.lengthSqr() < 1.0E-4 ? new Vec3(0.0, 0.0, 1.0) : to.normalize();
         this.chargeTicks = 18;
-        this.playSound(SoundEvents.IRON_GOLEM_ATTACK, 3.0F, 0.5F);
+        this.playSound(LegendsSounds.CREATOR_CHARGE.get(), 3.0F, 1.0F);
     }
 
     public boolean isCharging() {
@@ -331,7 +333,7 @@ public class AutomatonCreator extends Monster implements GeoEntity {
             built++;
         }
         if (built > 0) {
-            this.playSound(SoundEvents.ANVIL_USE, 3.0F, 0.7F);
+            this.playSound(LegendsSounds.CREATOR_SUMMON.get(), 3.0F, 1.0F);
             this.triggerAnim("action", "cast");
         }
         return built;
@@ -395,17 +397,17 @@ public class AutomatonCreator extends Monster implements GeoEntity {
 
     @Override
     protected @Nullable SoundEvent getHurtSound(@NotNull DamageSource source) {
-        return SoundEvents.IRON_GOLEM_HURT;
+        return LegendsSounds.CREATOR_HURT.get();
     }
 
     @Override
     protected @Nullable SoundEvent getDeathSound() {
-        return SoundEvents.IRON_GOLEM_DEATH;
+        return LegendsSounds.CREATOR_DEATH.get();
     }
 
     @Override
     protected void playStepSound(@NotNull net.minecraft.core.BlockPos pos, @NotNull net.minecraft.world.level.block.state.BlockState state) {
-        this.playSound(SoundEvents.IRON_GOLEM_STEP, 1.2F, 0.6F);
+        this.playSound(LegendsSounds.CREATOR_STEP.get(), 1.2F, 1.0F);
     }
 
     // --- animation ---

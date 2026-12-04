@@ -1,5 +1,7 @@
 package dev.ohnelags.iaflegends.dread.entity;
 
+import dev.ohnelags.iaflegends.registry.LegendsSounds;
+
 import dev.ohnelags.iaflegends.dread.staff.QueenStaff;
 import dev.ohnelags.iaflegends.registry.LegendsEntities;
 import net.minecraft.core.particles.ParticleOptions;
@@ -166,7 +168,7 @@ public class GlacialOrb extends Fireball {
             this.freeze(target, owner);
         }
         level.sendParticles(ParticleTypes.SNOWFLAKE, this.getX(), this.getY(), this.getZ(), (int) (60 * radius), radius / 2, radius / 2, radius / 2, 0.1);
-        level.playSound(null, this.blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 1.5F, 0.6F);
+        level.playSound(null, this.blockPosition(), LegendsSounds.FROST_SHATTER.get(), SoundSource.PLAYERS, 1.5F, 1.0F);
         this.discard();
     }
 

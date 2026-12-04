@@ -1,5 +1,7 @@
 package dev.ohnelags.iaflegends.goblin.entity;
 
+import dev.ohnelags.iaflegends.registry.LegendsSounds;
+
 import dev.ohnelags.iaflegends.config.LegendsConfig;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -81,12 +83,29 @@ public class GoblinLeader extends Goblin {
             goblin.setTarget(target);
             count++;
         }
-        this.playSound(net.minecraft.sounds.SoundEvents.RAVAGER_ROAR, 2.0F, 1.4F);
+        this.playSound(LegendsSounds.GOBLIN_LEADER_ROAR.get(), 2.0F, 1.0F);
         return count;
     }
 
     @Override
     public boolean removeWhenFarAway(double distance) {
         return false;
+    }
+
+    // --- sounds ---
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getAmbientSound() {
+        return LegendsSounds.GOBLIN_LEADER_AMBIENT.get();
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
+        return LegendsSounds.GOBLIN_LEADER_HURT.get();
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getDeathSound() {
+        return LegendsSounds.GOBLIN_LEADER_DEATH.get();
     }
 }

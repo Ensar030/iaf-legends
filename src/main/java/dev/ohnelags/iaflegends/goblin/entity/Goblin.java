@@ -1,5 +1,7 @@
 package dev.ohnelags.iaflegends.goblin.entity;
 
+import dev.ohnelags.iaflegends.registry.LegendsSounds;
+
 import dev.ohnelags.iaflegends.config.LegendsConfig;
 import dev.ohnelags.iaflegends.goblin.GoblinLogic;
 import dev.ohnelags.iaflegends.goblin.GoblinTribe;
@@ -258,7 +260,7 @@ public class Goblin extends Monster implements GeoEntity, RangedAttackMob {
         double dz = target.getZ() - this.getZ();
         dart.shoot(dx, dy + Math.sqrt(dx * dx + dz * dz) * 0.2, dz, 1.6F, 10.0F);
         this.level().addFreshEntity(dart);
-        this.playSound(SoundEvents.SNOWBALL_THROW, 1.0F, 1.2F);
+        this.playSound(LegendsSounds.GOBLIN_THROW.get(), 1.0F, 1.0F);
         this.triggerAnim("action", "throw");
     }
 
@@ -272,6 +274,7 @@ public class Goblin extends Monster implements GeoEntity, RangedAttackMob {
         bomb.shoot(dx, dy + Math.sqrt(dx * dx + dz * dz) * 0.2, dz, 1.0F, 4.0F);
         this.level().addFreshEntity(bomb);
         this.playSound(SoundEvents.TNT_PRIMED, 1.0F, 1.0F);
+        this.playSound(LegendsSounds.GOBLIN_CACKLE.get(), 1.0F, 1.0F);
         this.triggerAnim("action", "throw");
     }
 
@@ -334,17 +337,17 @@ public class Goblin extends Monster implements GeoEntity, RangedAttackMob {
 
     @Override
     protected @Nullable SoundEvent getAmbientSound() {
-        return SoundEvents.PILLAGER_AMBIENT;
+        return LegendsSounds.GOBLIN_AMBIENT.get();
     }
 
     @Override
     protected @Nullable SoundEvent getHurtSound(@NotNull DamageSource source) {
-        return SoundEvents.PILLAGER_HURT;
+        return LegendsSounds.GOBLIN_HURT.get();
     }
 
     @Override
     protected @Nullable SoundEvent getDeathSound() {
-        return SoundEvents.PILLAGER_DEATH;
+        return LegendsSounds.GOBLIN_DEATH.get();
     }
 
     @Override

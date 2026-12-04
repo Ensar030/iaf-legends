@@ -1,5 +1,7 @@
 package dev.ohnelags.iaflegends.aeon.entity;
 
+import dev.ohnelags.iaflegends.registry.LegendsSounds;
+
 import com.iafenvoy.iceandfire.entity.LightningDragonEntity;
 import com.iafenvoy.iceandfire.registry.IafItems;
 import dev.ohnelags.iaflegends.config.LegendsConfig;
@@ -134,7 +136,7 @@ public class AeonTamed extends LightningDragonEntity {
                     victim.hurt(source, BEAM_DAMAGE * Math.max(1, this.getDragonStage() - 3));
                 }
             }
-            level.playSound(null, this.blockPosition(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.NEUTRAL, 1.5F, 1.6F);
+            level.playSound(null, this.blockPosition(), LegendsSounds.AEON_ROAR.get(), SoundSource.NEUTRAL, 1.5F, 1.5F);
         }
     }
 
@@ -152,5 +154,22 @@ public class AeonTamed extends LightningDragonEntity {
     @Override
     public boolean removeWhenFarAway(double distance) {
         return false;
+    }
+
+    // --- sounds ---
+
+    @Override
+    protected net.minecraft.sounds.@org.jetbrains.annotations.Nullable SoundEvent getAmbientSound() {
+        return LegendsSounds.AEON_TAMED_AMBIENT.get();
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
+        return LegendsSounds.AEON_TAMED_HURT.get();
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getDeathSound() {
+        return LegendsSounds.AEON_TAMED_DEATH.get();
     }
 }

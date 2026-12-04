@@ -1,5 +1,7 @@
 package dev.ohnelags.iaflegends.ifrit.entity;
 
+import dev.ohnelags.iaflegends.registry.LegendsSounds;
+
 import dev.ohnelags.iaflegends.config.LegendsConfig;
 import dev.ohnelags.iaflegends.ifrit.IfritBrain;
 import dev.ohnelags.iaflegends.registry.LegendsEntities;
@@ -273,7 +275,7 @@ public class Ifrit extends Monster implements GeoEntity {
             this.level().addFreshEntity(ball);
         }
         this.triggerAnim("action", "cast");
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 3.0F, 0.6F);
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), LegendsSounds.IFRIT_FIREBALL.get(), SoundSource.HOSTILE, 3.0F, 1.0F);
     }
 
     /** Lava will break out under the target and around it. The warning lasts {@link IfritBrain#ERUPTION_DELAY} ticks. */
@@ -285,7 +287,7 @@ public class Ifrit extends Monster implements GeoEntity {
             this.eruptions.add(new Eruption(spot, IfritBrain.ERUPTION_DELAY));
         }
         this.triggerAnim("action", "slam");
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.LAVA_AMBIENT, SoundSource.HOSTILE, 3.0F, 0.5F);
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), LegendsSounds.IFRIT_FLAMES.get(), SoundSource.HOSTILE, 3.0F, 1.0F);
     }
 
     public int pendingEruptions() {
@@ -370,7 +372,7 @@ public class Ifrit extends Monster implements GeoEntity {
             }
         }
         this.triggerAnim("action", "slam");
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.BLAZE_BURN, SoundSource.HOSTILE, 4.0F, 0.4F);
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), LegendsSounds.IFRIT_FLAMES.get(), SoundSource.HOSTILE, 4.0F, 0.8F);
         return hit;
     }
 
@@ -397,7 +399,7 @@ public class Ifrit extends Monster implements GeoEntity {
         }
         if (made > 0) {
             server.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 2.0, this.getZ(), 60, 1.5, 1.5, 1.5, 0.1);
-            this.playSound(SoundEvents.BLAZE_AMBIENT, 4.0F, 0.5F);
+            this.playSound(LegendsSounds.IFRIT_ROAR.get(), 4.0F, 1.0F);
             this.triggerAnim("action", "cast");
         }
         return made;
@@ -464,17 +466,17 @@ public class Ifrit extends Monster implements GeoEntity {
 
     @Override
     protected @Nullable SoundEvent getAmbientSound() {
-        return this.clone ? null : SoundEvents.BLAZE_AMBIENT;
+        return this.clone ? null : LegendsSounds.IFRIT_AMBIENT.get();
     }
 
     @Override
     protected @Nullable SoundEvent getHurtSound(@NotNull DamageSource source) {
-        return SoundEvents.BLAZE_HURT;
+        return LegendsSounds.IFRIT_HURT.get();
     }
 
     @Override
     protected @Nullable SoundEvent getDeathSound() {
-        return SoundEvents.BLAZE_DEATH;
+        return LegendsSounds.IFRIT_DEATH.get();
     }
 
     // --- animation ---
