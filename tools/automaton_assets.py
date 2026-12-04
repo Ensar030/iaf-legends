@@ -13,8 +13,8 @@ import vampire_assets as v  # noqa: E402
 
 v.W = v.H = 256
 GLOW_ROLES = {"glow", "glass"}
-PALETTE = dict(skin="6A6E75", plate="6A6E75", plate2="3A3D42", copper="B8683A", brass="C9A227", glow="5ED0E0", glass="2FA8B8",
-               eye="5ED0E0", fang="F4F4F4")
+PALETTE = dict(skin="7A5535", plate="8A6240", plate2="4A3020", copper="B8683A", brass="C9A227", glow="E03030", glass="2FA8B8",
+               eye="E03030", fang="F4F4F4", pilot="C08A60", iron="7A7E86", blade="B8BCC4")
 
 
 def barb_cubes():
@@ -40,13 +40,14 @@ BARB_BONES = [("root", None, [0, 0, 0]), ("wheel", "root", [0, 8, 0]), ("turret"
 def blade_cubes():
     return {
         "torso": ("body", (6, 9, 4), (-3, 12, -2), "plate"),
-        "core": ("body", (2, 2, 1), (-1, 17, -2.6), "glow"),
+        "core": ("body", (2.5, 2.5, 1), (-1.25, 16.5, -2.6), "glow"),
+        "gear_back": ("body", (6, 6, 1.5), (-3, 14, 2), "brass"),
         "head": ("head", (5, 5, 5), (-2.5, 21, -2.5), "plate2"),
         "visor": ("head", (4, 1, 1), (-2, 23, -3.2), "glow"),
         "arm_l": ("arm_l", (2, 8, 2), (3, 13, -1), "plate2"),
-        "blade_l": ("arm_l", (1, 10, 1), (3.5, 4, -0.5), "brass"),
+        "blade_l": ("arm_l", (1.2, 18, 3.5), (3.4, -4, -1.75), "blade"),
         "arm_r": ("arm_r", (2, 8, 2), (-5, 13, -1), "plate2"),
-        "blade_r": ("arm_r", (1, 10, 1), (-4.5, 4, -0.5), "brass"),
+        "blade_r": ("arm_r", (1.2, 18, 3.5), (-4.6, -4, -1.75), "blade"),
         "leg_l": ("leg_l", (2.5, 12, 2.5), (0.5, 0, -1.25), "plate2"),
         "leg_r": ("leg_r", (2.5, 12, 2.5), (-3, 0, -1.25), "plate2"),
     }
@@ -69,7 +70,12 @@ def creator_cubes():
         "lamp_l": ("body", (3, 3, 1), (5, 44, -10.6), "glow"),
         "lamp_r": ("body", (3, 3, 1), (-8, 44, -10.6), "glow"),
         "cockpit_frame": ("body", (18, 4, 16), (-9, 52, -8), "copper"),
-        "glass": ("body", (14, 10, 12), (-7, 56, -6), "glass"),
+        "pilot": ("body", (8, 9, 8), (-4, 56, -4), "pilot"),
+        "post_a": ("body", (2, 12, 2), (-9, 56, -8), "copper"),
+        "post_b": ("body", (2, 12, 2), (7, 56, -8), "copper"),
+        "post_c": ("body", (2, 12, 2), (-9, 56, 6), "copper"),
+        "post_d": ("body", (2, 12, 2), (7, 56, 6), "copper"),
+        "canopy": ("body", (20, 2, 16), (-10, 68, -8), "plate2"),
         "backpack": ("body", (24, 18, 8), (-12, 34, 10), "plate2"),
         "stack_a": ("body", (5, 16, 5), (-10, 52, 11), "copper"),
         "stack_b": ("body", (5, 16, 5), (5, 52, 11), "copper"),
@@ -82,8 +88,9 @@ def creator_cubes():
         "shoulder_l": ("arm_l", (8, 8, 8), (16, 44, -4), "brass"),
         "upper_l": ("arm_l", (6, 16, 6), (21, 34, -3), "plate"),
         "forearm_l": ("arm_l", (7, 8, 7), (20.5, 26, -3.5), "plate2"),
-        "pincer_a": ("arm_l", (2, 8, 2), (21, 18, -3), "copper"),
-        "pincer_b": ("arm_l", (2, 8, 2), (25, 18, -3), "copper"),
+        "axe_haft": ("arm_l", (3, 44, 3), (22.5, 4, -1.5), "plate2"),
+        "axe_head": ("arm_l", (3, 20, 14), (22.5, 26, -13), "blade"),
+        "axe_back": ("arm_l", (3, 10, 5), (22.5, 31, 1.5), "iron"),
     }
 
 
@@ -158,10 +165,42 @@ def skin(cubes, uvs, seed):
                 for y in range(y0, y0 + fh):
                     for x in range(x0, x0 + fw):
                         glow[y][x] = list(tex[y][x])
-            elif role in ("plate", "plate2", "copper", "brass"):
+            elif role in ("plate", "plate2"):  # wooden planks with grain and iron nails
+                for y in range(y0, y0 + fh):
+                    for x in range(x0, x0 + fw):
+                        if (y - y0) % 4 == 0:
+                            tex[y][x] = v.shade(tex[y][x], 0.7)
+                        elif rng.random() < 0.12:
+                            tex[y][x] = v.shade(tex[y][x], 0.85)
+                for _ in range(max(1, fw * fh // 40)):
+                    x, y = x0 + rng.randrange(fw), y0 + rng.randrange(fh)
+                    tex[y][x] = v.hexc("9A9EA6")
+            elif role in ("copper", "brass"):
                 for _ in range(max(1, fw * fh // 30)):  # rivets and scratches
                     x, y = x0 + rng.randrange(fw), y0 + rng.randrange(fh)
-                    tex[y][x] = v.hexc(rng.choice(["8A8E96", "2A2C30", "7A4A28"]))
+                    tex[y][x] = v.hexc(rng.choice(["E0C050", "7A5A12", "7A4A28"]))
+            elif role == "pilot":  # the creator himself, a villager at the controls
+                for y in range(y0, y0 + fh):
+                    for x in range(x0, x0 + fw):
+                        tex[y][x] = v.shade(v.hexc("C08A60"), 0.9 + 0.2 * rng.random())
+                if face == "north" and fw == 8:
+                    for x in range(x0 + 1, x0 + 7):
+                        tex[y0 + 2][x] = v.hexc("3A2A1A")                 # one long brow
+                    for x in (x0 + 1, x0 + 2, x0 + 5, x0 + 6):
+                        tex[y0 + 3][x] = v.hexc("2E7A3A")                 # green eyes
+                    for y in range(y0 + 3, y0 + 7):
+                        for x in (x0 + 3, x0 + 4):
+                            tex[y][x] = v.hexc("A8704A")                  # the big nose
+                    for x in range(x0 + 2, x0 + 6):
+                        tex[y0 + 7][x] = v.hexc("5A3A22")
+                elif face == "up":
+                    for y in range(y0, y0 + fh):
+                        for x in range(x0, x0 + fw):
+                            tex[y][x] = v.hexc("5A3A22")
+            elif role in ("blade", "iron"):  # polished steel with a bright edge
+                for y in range(y0, y0 + fh):
+                    for x in range(x0, x0 + fw):
+                        tex[y][x] = v.shade(v.hexc("B8BCC4" if role == "blade" else "7A7E86"), 0.85 + 0.25 * ((x - x0) / max(1, fw)))
     return tex, glow
 
 
