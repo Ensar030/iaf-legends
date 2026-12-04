@@ -75,7 +75,7 @@ public final class LegendsConfig {
         BLACK_FROST_HEALTH = b.comment("Max health of Black Frost.").defineInRange("blackFrostHealth", 500.0, 1.0, 100000.0);
         BLACK_FROST_STAGE = b.comment("Size of Black Frost as a dragon stage. Ice and Fire dragons end at stage 5;",
                         "6 and 7 continue their growth curve (stage 6 is about 1.4x, stage 7 about 1.9x the size of a stage 5 dragon).")
-                .defineInRange("blackFrostStage", 6, 5, 7);
+                .defineInRange("blackFrostSizeStage", 5, 5, 7);
         BLACK_FROST_TAME_SHOTS = b.comment("A player wearing the Crown of the Dread Queen tames Black Frost with this many fully charged",
                         "shots of the Staff of the Dreaded Queen (the shots must follow each other within 30 seconds).")
                 .defineInRange("blackFrostTameShots", 3, 1, 20);

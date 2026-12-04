@@ -54,11 +54,15 @@ public class KrakenRenderer extends GeoEntityRenderer<Kraken> {
         VertexConsumer consumer = bufferSource.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
         for (int i = 0; i < TentacleGeometry.TENTACLES; i++) {
             KrakenPart part = kraken.tentaclePart(i);
-            Vec3 tip = new Vec3(Mth.lerp(partialTick, part.xo, part.getX()), Mth.lerp(partialTick, part.yo, part.getY()),
-                    Mth.lerp(partialTick, part.zo, part.getZ())).add(0.0, part.getBbHeight() / 2.0, 0.0);
             Vec3 anchor = TentacleGeometry.anchor(i, centre, yaw);
             boolean severed = kraken.isSevered(i);
             boolean reaching = kraken.heldBy(i) != -1;
+            // a tentacle at rest is worked out from the body drawn this frame, so it never lags behind (and floats away
+            // from) a moving Kraken; only one that holds something follows its part
+            Vec3 tip = reaching
+                    ? new Vec3(Mth.lerp(partialTick, part.xo, part.getX()), Mth.lerp(partialTick, part.yo, part.getY()),
+                    Mth.lerp(partialTick, part.zo, part.getZ())).add(0.0, part.getBbHeight() / 2.0, 0.0)
+                    : TentacleGeometry.tip(i, centre, yaw, kraken.level().getGameTime(), kraken.isSleeping(), severed, 0.0F, null);
             tube(poseStack, consumer, light, anchor.subtract(origin), tip.subtract(origin), i, time, severed, reaching);
         }
     }

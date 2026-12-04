@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.1 – Black Frost kleiner, Kraken-Arme
+- **Black Frost** ist standardmäßig Stufe 5 statt 6 (eine Stufe kleiner). Der Config-Schlüssel heißt jetzt `blackFrostSizeStage`, damit der alte Wert 6 aus bestehenden Configs nicht mehr gilt; bereits gespawnte Black Frosts behalten ihre Größe.
+- **Kraken:** Arme, die nichts halten, werden pro Bild aus der gezeichneten Körperposition berechnet statt aus der (nachhinkenden) Teilentität; sie schweben so nicht mehr vom bewegten Kraken weg. **Ungesehen im Spiel**, die Ursache ist aus dem Screenshot und dem Code vermutet.
+- Dread Queen („stirbt nicht“) auf Wunsch übersprungen.
+
 ## 0.13.0 – Große Fehlerliste
 Abgearbeitet nach der Liste des Spielers. **Nichts davon im Spiel gesehen**; Gametests (138) laufen, Modelle wurden nur mit einem Software-Vorschauprogramm (`tools/preview_geo.py`) angeschaut.
 - **Äon-Drache:** kleiner (`MODEL_SCALE` 0,5), Flügel im festen Takt ohne Hänger, Laser dreht sich beim Schießen nach (`hover`), Zeit- und Wettersteuerung bezahlt in XP-Punkten statt Leveln (`Xp`). Offen: ob der Strahl genau am Maul austritt.
