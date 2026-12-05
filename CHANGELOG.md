@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.13.2 – Köpfe zucken nicht mehr
+- **Fehler:** Die Köpfe sprangen weiter in alle Richtungen. Ursache: `HeadLook` addierte den Blickwinkel in jedem Bild auf den aktuellen Wert des Knochens; GeckoLib setzt einen Knochen ohne Keyframes nicht zurück, also summierte sich der Winkel Bild für Bild auf. Jetzt wird der Winkel von der Ruhepose des Knochens aus gesetzt. Bewegungsbereich wieder klein (45 Grad seitlich, 30 hoch/runter). Gilt für Goblins, Vampire, Werwolf, Ifrit und Einhorn. **Ungesehen im Spiel**; die Ursache folgt aus dem GeckoLib-Code. Nebenwirkung: Eine Kopf-Animation (z. B. Nicken) wird dabei vom Blickwinkel überschrieben.
+
 ## 0.13.1 – Black Frost kleiner, Kraken-Arme
 - **Black Frost** ist standardmäßig Stufe 5 statt 6 (eine Stufe kleiner). Der Config-Schlüssel heißt jetzt `blackFrostSizeStage`, damit der alte Wert 6 aus bestehenden Configs nicht mehr gilt; bereits gespawnte Black Frosts behalten ihre Größe.
 - **Kraken:** Arme, die nichts halten, werden pro Bild aus der gezeichneten Körperposition berechnet statt aus der (nachhinkenden) Teilentität; sie schweben so nicht mehr vom bewegten Kraken weg. **Ungesehen im Spiel**, die Ursache ist aus dem Screenshot und dem Code vermutet.
