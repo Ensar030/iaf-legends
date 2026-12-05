@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/dragon_egg",
+  "textures": {
+    "particle": "iaf_legends:block/aeon_egg",
+    "all": "iaf_legends:block/aeon_egg"
+  }
+}

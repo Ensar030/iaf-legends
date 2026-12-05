@@ -7,32 +7,30 @@ import com.iafenvoy.iceandfire.registry.IafItems;
 import dev.ohnelags.iaflegends.IafLegends;
 import dev.ohnelags.iaflegends.dread.entity.BlackFrost;
 import dev.ohnelags.iaflegends.dread.entity.DreadQueen;
-import dev.ohnelags.iaflegends.dread.entity.FrostOrb;
 import dev.ohnelags.iaflegends.registry.LegendsItems;
+import dev.ohnelags.iaflegends.config.LegendsConfig;
+import dev.ohnelags.iaflegends.dread.portal.DreadPortalTravel;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 import java.util.UUID;
 
 /** Game events of the Dread content. */
 @EventBusSubscriber(modid = IafLegends.MOD_ID)
 public final class DreadEvents {
-    public static final int STAFF_COOLDOWN = 40;
 
     private DreadEvents() {
     }
@@ -75,10 +73,28 @@ public final class DreadEvents {
     public static void onChangeTarget(LivingChangeTargetEvent event) {
         if (event.getEntity() instanceof IDreadMob && !(event.getEntity() instanceof DreadQueen) && !(event.getEntity() instanceof BlackFrost)
                 && event.getNewAboutToBeSetTarget() instanceof LivingEntity target && wearsCrown(target)
-                && target.getLastHurtByMob() != event.getEntity()) {
+                && event.getEntity().getLastHurtByMob() != target) {
             event.setCanceled(true);
         }
     }
+
+    /** Black Frost's breath and charge must not tear down the Dread Citadel: no destruction within three blocks of a Dread block. */
+    @SubscribeEvent
+    public static void onDragonDestruction(com.iafenvoy.iceandfire.event.DragonFireDamageWorldEvent event) {
+        if (!(event.getDragon() instanceof BlackFrost) || !(event.getDragon().level() instanceof ServerLevel level)) {
+            return;
+        }
+        BlockPos centre = BlockPos.containing(event.getTargetX(), event.getTargetY(), event.getTargetZ());
+        for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-3, -3, -3), centre.offset(3, 3, 3))) {
+            if (level.getBlockState(pos).is(DREAD_BLOCKS)) {
+                event.setCanceled(true);
+                return;
+            }
+        }
+    }
+
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> DREAD_BLOCKS =
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, IafLegends.id("dread_citadel_blocks"));
 
     public static boolean wearsCrown(LivingEntity entity) {
         return entity.getItemBySlot(EquipmentSlot.HEAD).is(LegendsItems.DREAD_QUEEN_CROWN.get());
@@ -92,6 +108,11 @@ public final class DreadEvents {
             attacker.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1), wearer);
             attacker.setTicksFrozen(Math.max(attacker.getTicksFrozen(), 160));
         }
+        // melee blows with the Staff of the Dreaded Queen deepen the frostbite stage by stage
+        if (event.getSource().getDirectEntity() instanceof Player player && player != wearer
+                && player.getMainHandItem().is(IafItems.DREAD_QUEEN_STAFF.get()) && event.getNewDamage() > 0) {
+            dev.ohnelags.iaflegends.dread.staff.QueenStaff.addFrostbite(wearer, 1, player);
+        }
     }
 
     public static boolean hasFullFrostbone(LivingEntity entity) {
@@ -101,32 +122,44 @@ public final class DreadEvents {
                 && entity.getItemBySlot(EquipmentSlot.FEET).is(LegendsItems.FROSTBONE_BOOTS.get());
     }
 
-    /** The Staff of the Dreaded Queen (an Ice and Fire item without function) casts a fan of frost orbs. */
+    /** The snowstorm of the Dreadlands freezes players who stand unprotected under the open sky. */
     @SubscribeEvent
-    public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
-        ItemStack stack = event.getItemStack();
-        if (!stack.is(IafItems.DREAD_QUEEN_STAFF.get())) {
-            return;
-        }
-        event.setCanceled(true);
-        event.setCancellationResult(net.minecraft.world.InteractionResult.sidedSuccess(event.getLevel().isClientSide));
-        if (event.getLevel() instanceof ServerLevel level) {
-            castStaff(level, event.getEntity());
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
+        if (event.getEntity() instanceof ServerPlayer player && player.level() instanceof ServerLevel level
+                && DreadPortalTravel.isDreadlands(level) && LegendsConfig.BLIZZARD_FREEZING.get()) {
+            blizzardTick(level, player);
         }
     }
 
-    /** Returns the number of orbs cast (0 while on cooldown). */
-    public static int castStaff(ServerLevel level, Player player) {
-        if (player.getCooldowns().isOnCooldown(IafItems.DREAD_QUEEN_STAFF.get())) {
-            return 0;
+    /** Returns true if the storm chilled the player this tick. */
+    public static boolean blizzardTick(ServerLevel level, Player player) {
+        if (player.isCreative() || player.isSpectator() || !player.canFreeze() || !exposedToStorm(level, player.blockPosition())) {
+            return false;
         }
-        Vec3 look = player.getLookAngle();
-        for (int i = -1; i <= 1; i++) {
-            FrostOrb.shoot(level, player, look.yRot(i * 0.1F), 1.0F);
+        // vanilla thaws 2 per tick outside powder snow, so +3 freezes 1 per tick: fully frozen after 7 seconds
+        int required = player.getTicksRequiredToFreeze();
+        player.setTicksFrozen(Math.min(required + 2, player.getTicksFrozen() + 3));
+        if (player.getTicksFrozen() >= required && player.tickCount % 100 == 0) {
+            player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.iaf_legends.blizzard.freezing"), true);
         }
-        player.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
-        level.playSound(null, player.blockPosition(), SoundEvents.EVOKER_CAST_SPELL, SoundSource.PLAYERS, 1.0F, 1.2F);
-        player.getCooldowns().addCooldown(IafItems.DREAD_QUEEN_STAFF.get(), STAFF_COOLDOWN);
-        return 3;
+        return true;
     }
+
+    /** Under the open sky and with no fire, campfire, lava or magma within three blocks. */
+    public static boolean exposedToStorm(ServerLevel level, BlockPos pos) {
+        // anything solid above (roof, leaves, a cave) shelters from the snow
+        if (pos.getY() + 1 < level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ())) {
+            return false;
+        }
+        for (BlockPos p : BlockPos.betweenClosed(pos.offset(-3, -2, -3), pos.offset(3, 2, 3))) {
+            var state = level.getBlockState(p);
+            if (state.is(net.minecraft.tags.BlockTags.FIRE) || state.is(net.minecraft.world.level.block.Blocks.LAVA)
+                    || state.is(net.minecraft.world.level.block.Blocks.MAGMA_BLOCK)
+                    || state.is(net.minecraft.tags.BlockTags.CAMPFIRES) && state.getValue(net.minecraft.world.level.block.CampfireBlock.LIT)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
 }

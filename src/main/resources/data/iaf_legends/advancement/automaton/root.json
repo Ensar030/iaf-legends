@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "iaf_legends:clockwork_gear"
+    },
+    "title": {
+      "translate": "advancements.iaf_legends.automaton.root.title"
+    },
+    "description": {
+      "translate": "advancements.iaf_legends.automaton.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/smooth_stone.png"
+  },
+  "criteria": {
+    "gear": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "iaf_legends:clockwork_gear"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gear"
+    ]
+  ]
+}

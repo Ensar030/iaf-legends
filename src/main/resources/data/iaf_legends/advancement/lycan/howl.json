@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "iaf_legends:wolf_amulet"
+    },
+    "title": {
+      "translate": "advancements.iaf_legends.lycan.howl.title"
+    },
+    "description": {
+      "translate": "advancements.iaf_legends.lycan.howl.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "event"
+    ]
+  ],
+  "parent": "iaf_legends:lycan/bitten"
+}

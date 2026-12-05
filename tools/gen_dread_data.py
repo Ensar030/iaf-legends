@@ -20,7 +20,8 @@ def w(path, data):
 
 # name: (spacing, separation, salt, start_height, terrain adaptation)
 STRUCTS = {
-    "dread_citadel": (40, 16, 71236501, 0, "beard_box"),
+    # separation 160 chunks = at least 2560 blocks between two castles (on average about 3200)
+    "dread_citadel": (200, 160, 71236501, 0, "beard_box"),
     "lich_spire": (22, 8, 71236502, 0, "beard_thin"),
     "frozen_crypt": (18, 7, 71236503, -14, "none"),
 }
@@ -121,8 +122,11 @@ w(f"{R}/dragonforge/dreadsteel_ingot.json", {
 w("data/minecraft/tags/item/freeze_immune_wearables.json", {"replace": False, "values": [
     "iaf_legends:dread_queen_crown", "iaf_legends:frostbone_helmet", "iaf_legends:frostbone_chestplate",
     "iaf_legends:frostbone_leggings", "iaf_legends:frostbone_boots"]})
-for slot, items in (("head", ["iaf_legends:dread_queen_crown", "iaf_legends:frostbone_helmet"]), ("chest", ["iaf_legends:frostbone_chestplate"]),
-                    ("legs", ["iaf_legends:frostbone_leggings"]), ("foot", ["iaf_legends:frostbone_boots"])):
+# one file per slot tag, so the Moonhide armour of the werewolf content is listed here as well
+for slot, items in (("head", ["iaf_legends:dread_queen_crown", "iaf_legends:frostbone_helmet", "iaf_legends:moonhide_helmet"]),
+                    ("chest", ["iaf_legends:frostbone_chestplate", "iaf_legends:moonhide_chestplate"]),
+                    ("legs", ["iaf_legends:frostbone_leggings", "iaf_legends:moonhide_leggings"]),
+                    ("foot", ["iaf_legends:frostbone_boots", "iaf_legends:moonhide_boots"])):
     w(f"data/minecraft/tags/item/{slot}_armor.json", {"replace": False, "values": items})
 w("data/minecraft/tags/item/swords.json", {"replace": False, "values": ["iaf_legends:dreadsteel_sword"]})
 w("data/minecraft/tags/block/mineable/pickaxe.json", {"replace": False, "values": ["iaf_legends:dread_altar"]})

@@ -1,5 +1,7 @@
 package dev.ohnelags.iaflegends.dread.entity;
 
+import dev.ohnelags.iaflegends.registry.LegendsSounds;
+
 import com.iafenvoy.iceandfire.entity.DreadMobEntity;
 import com.iafenvoy.iceandfire.entity.DreadQueenEntity;
 import com.iafenvoy.iceandfire.registry.IafEntities;
@@ -262,7 +264,7 @@ public class DreadQueen extends DreadQueenEntity implements GeoEntity {
         if (cause != null) {
             this.setTarget(cause);
         }
-        level.playSound(null, this.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 1.5F, 0.6F);
+        level.playSound(null, this.blockPosition(), LegendsSounds.DREAD_QUEEN_ROAR.get(), SoundSource.HOSTILE, 2.0F, 1.0F);
         this.summonBlackFrost(level);
     }
 
@@ -286,7 +288,8 @@ public class DreadQueen extends DreadQueenEntity implements GeoEntity {
         if (frost == null) {
             return null;
         }
-        frost.moveTo(this.getX(), this.getY() + 6.0, this.getZ(), this.getYRot(), 0.0F);
+        Vec3 at = this.freeSpotForDragon(level, frost);
+        frost.moveTo(at.x, at.y, at.z, this.getYRot(), 0.0F);
         frost.finalizeSpawn(level, level.getCurrentDifficultyAt(this.blockPosition()), MobSpawnType.MOB_SUMMONED, null);
         frost.bindToQueen(this);
         if (this.getTarget() != null) {
@@ -298,11 +301,30 @@ public class DreadQueen extends DreadQueenEntity implements GeoEntity {
         return frost;
     }
 
+    /** A spot near the queen where the dragon fits: up in the air and, if the citadel's roof is in the way, further out. */
+    private Vec3 freeSpotForDragon(ServerLevel level, BlackFrost frost) {
+        net.minecraft.world.phys.AABB box = frost.getBoundingBox().move(-frost.getX(), -frost.getY(), -frost.getZ());
+        for (int radius = 0; radius <= 40; radius += 8) {
+            for (int step = 0; step < (radius == 0 ? 1 : 8); step++) {
+                double angle = step * Math.PI / 4.0 + this.getYRot();
+                double x = this.getX() + Math.cos(angle) * radius;
+                double z = this.getZ() + Math.sin(angle) * radius;
+                for (int up = 6; up <= 24; up += 6) {
+                    double y = this.getY() + up;
+                    if (level.noCollision(frost, box.move(x, y, z).inflate(1.0))) {
+                        return new Vec3(x, y, z);
+                    }
+                }
+            }
+        }
+        return new Vec3(this.getX(), this.getY() + 30.0, this.getZ());
+    }
+
     @Nullable
     public BlackFrost getBlackFrost() {
         if (this.blackFrostId != null && this.level() instanceof ServerLevel server
-                && server.getEntity(this.blackFrostId) instanceof BlackFrost frost) {
-            return frost;
+                && server.getEntity(this.blackFrostId) instanceof BlackFrost frost && !frost.isTame()) {
+            return frost; // a tamed Black Frost is no longer hers
         }
         return null;
     }
@@ -319,7 +341,7 @@ public class DreadQueen extends DreadQueenEntity implements GeoEntity {
         }
         this.entityData.set(PHASE, 2);
         this.triggerAnim("action", "summon");
-        level.playSound(null, this.blockPosition(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 2.0F, 0.6F);
+        level.playSound(null, this.blockPosition(), LegendsSounds.DREAD_QUEEN_ROAR.get(), SoundSource.HOSTILE, 2.0F, 0.8F);
         level.sendParticles(ParticleTypes.SNOWFLAKE, this.getX(), this.getY() + 1, this.getZ(), 300, 6, 2, 6, 0.1);
         BlackFrost frost = this.getBlackFrost();
         if (this.blackFrostSummoned && !this.blackFrostRevived && (frost == null || !frost.isAlive() || frost.isModelDead())) {
@@ -380,7 +402,7 @@ public class DreadQueen extends DreadQueenEntity implements GeoEntity {
             Vec3 dir = aim.normalize().yRot((float) spread);
             orbs.add(FrostOrb.shoot(level, this, dir, 0.9F));
         }
-        level.playSound(null, this.blockPosition(), SoundEvents.EVOKER_CAST_SPELL, SoundSource.HOSTILE, 1.0F, 0.6F);
+        level.playSound(null, this.blockPosition(), LegendsSounds.DREAD_QUEEN_CAST.get(), SoundSource.HOSTILE, 1.0F, 1.0F);
         return orbs;
     }
 
@@ -413,7 +435,7 @@ public class DreadQueen extends DreadQueenEntity implements GeoEntity {
             level.sendParticles(ParticleTypes.SOUL, minion.getX(), minion.getY() + 0.5, minion.getZ(), 20, 0.3, 0.5, 0.3, 0.02);
             raised++;
         }
-        level.playSound(null, this.blockPosition(), SoundEvents.EVOKER_PREPARE_SUMMON, SoundSource.HOSTILE, 1.2F, 0.7F);
+        level.playSound(null, this.blockPosition(), LegendsSounds.DREAD_QUEEN_CAST.get(), SoundSource.HOSTILE, 1.2F, 0.8F);
         return raised;
     }
 
@@ -450,6 +472,7 @@ public class DreadQueen extends DreadQueenEntity implements GeoEntity {
     @Override
     public boolean doHurtTarget(@NotNull Entity target) {
         this.triggerAnim("action", "attack");
+        this.playSound(LegendsSounds.DREAD_QUEEN_ATTACK.get(), 1.0F, 1.0F);
         return super.doHurtTarget(target);
     }
 
@@ -522,5 +545,20 @@ public class DreadQueen extends DreadQueenEntity implements GeoEntity {
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return this.cache;
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getAmbientSound() {
+        return this.isDormant() ? null : LegendsSounds.DREAD_QUEEN_AMBIENT.get();
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
+        return LegendsSounds.DREAD_QUEEN_HURT.get();
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getDeathSound() {
+        return LegendsSounds.DREAD_QUEEN_DEATH.get();
     }
 }

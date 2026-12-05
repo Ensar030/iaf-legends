@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "iaf_legends:vampire_castle",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 40,
+    "separation": 20,
+    "salt": 51873209
+  }
+}

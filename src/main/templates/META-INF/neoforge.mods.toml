@@ -7,10 +7,11 @@ issueTrackerURL = ""
 modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "${mod_name}"
+logoFile = "logo.png"
 authors = "OhneLags"
 credits = "Ice and Fire by Alexthe666, Community Edition by IAFEnvoy and contributors"
 description = '''Continues Ice and Fire: adds the long-announced "upcoming" content to Ice and Fire Community Edition.
-The Dread Queen and the Dreadlands, Kraken, Werewolves, Vampires, Goblins, the Ifrit, Automatons and Unicorns.'''
+The Dread Queen and the Dreadlands, Kraken, Werewolves, Vampires, Goblins, the Aeon Dragon, the Ifrit, the Automatons and Unicorns.'''
 
 [[dependencies."${mod_id}"]]
 modId = "neoforge"
@@ -41,3 +42,14 @@ reason = "Models and animations of the new creatures."
 versionRange = "[${geckolib_version},)"
 ordering = "AFTER"
 side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "sable"
+type = "optional"
+reason = "The Kraken wraps and sinks Sable ships."
+versionRange = "[2.0,3.0)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[mixins]]
+config = "iaf_legends.mixins.json"

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "iaf_legends:wolf_amulet"
+    },
+    "title": {
+      "translate": "advancements.iaf_legends.lycan.wolf_amulet.title"
+    },
+    "description": {
+      "translate": "advancements.iaf_legends.lycan.wolf_amulet.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wolf_amulet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "iaf_legends:wolf_amulet"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wolf_amulet"
+    ]
+  ],
+  "parent": "iaf_legends:lycan/howl"
+}

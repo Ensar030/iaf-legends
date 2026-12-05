@@ -85,7 +85,16 @@ tasks.matching { it.name == 'runGameTestServer' }.configureEach {
     doFirst { delete 'run/world', 'run/gametestworld' }
 }
 tasks.matching { it.name == 'runSmokeServer' }.configureEach {
-    doFirst { delete 'run-smoke/world' }
+    doFirst {
+        delete 'run-smoke/world'
+        // the smoke test searches whole regions for structures in one tick: the watchdog must not kill it
+        def props = file('run-smoke/server.properties')
+        props.parentFile.mkdirs()
+        def lines = props.exists() ? props.readLines().findAll { !it.startsWith('max-tick-time=') && !it.startsWith('level-seed=7') } : []
+        lines << 'max-tick-time=-1'
+        lines << 'level-seed=7'  // the same world every run: structures overlapping other structures would make the checks flaky
+        props.text = lines.join(System.lineSeparator()) + System.lineSeparator()
+    }
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

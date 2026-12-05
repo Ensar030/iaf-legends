@@ -1,5 +1,7 @@
 package dev.ohnelags.iaflegends.unicorn.entity;
 
+import dev.ohnelags.iaflegends.registry.LegendsSounds;
+
 import dev.ohnelags.iaflegends.config.LegendsConfig;
 import dev.ohnelags.iaflegends.registry.LegendsEntities;
 import net.minecraft.core.particles.ParticleTypes;
@@ -150,6 +152,7 @@ public class Unicorn extends AbstractHorse implements GeoEntity {
             }
         }
         if (healed > 0) {
+            this.playSound(LegendsSounds.UNICORN_HEAL.get(), 0.8F, 1.0F);
             level.sendParticles(ParticleTypes.END_ROD, this.getX(), this.getY() + 2.4, this.getZ(), 6, 0.2, 0.2, 0.2, 0.02);
         }
         return healed;
@@ -237,5 +240,27 @@ public class Unicorn extends AbstractHorse implements GeoEntity {
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return this.cache;
+    }
+
+    // --- sounds ---
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getAmbientSound() {
+        return LegendsSounds.UNICORN_AMBIENT.get();
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
+        return LegendsSounds.UNICORN_HURT.get();
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getDeathSound() {
+        return LegendsSounds.UNICORN_DEATH.get();
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getAngrySound() {
+        return LegendsSounds.UNICORN_WHINNY.get();
     }
 }

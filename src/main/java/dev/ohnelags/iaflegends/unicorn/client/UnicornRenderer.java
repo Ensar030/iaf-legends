@@ -43,8 +43,15 @@ public class UnicornRenderer extends GeoEntityRenderer<Unicorn> {
         }
 
         Model() {
-            // turnsHead: the "head" bone follows where the unicorn looks
-            super(IafLegends.id("unicorn"), true);
+            super(IafLegends.id("unicorn"), false);
+        }
+
+        @Override
+        public void setCustomAnimations(Unicorn unicorn, long instanceId, software.bernie.geckolib.animation.AnimationState<Unicorn> state) {
+            super.setCustomAnimations(unicorn, instanceId, state);
+            // the whole neck turns with the head, round the base of the neck, not the head round its own joint
+            dev.ohnelags.iaflegends.client.HeadLook.apply(getAnimationProcessor().getBone("neck"),
+                    state.getData(software.bernie.geckolib.constant.DataTickets.ENTITY_MODEL_DATA));
         }
 
         @Override

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "iaf_legends:vampire_cloak"
+    },
+    "title": {
+      "translate": "advancements.iaf_legends.vampire.cloak.title"
+    },
+    "description": {
+      "translate": "advancements.iaf_legends.vampire.cloak.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cloak": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "iaf_legends:vampire_cloak"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cloak"
+    ]
+  ],
+  "parent": "iaf_legends:vampire/bloodlust"
+}

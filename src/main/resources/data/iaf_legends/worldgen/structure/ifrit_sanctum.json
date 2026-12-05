@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#iaf_legends:has_structure/ifrit_sanctum",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "start_pool": "iaf_legends:ifrit_sanctum/start",
+  "size": 1,
+  "start_height": {
+    "absolute": 33
+  },
+  "max_distance_from_center": 40,
+  "use_expansion_hack": false
+}

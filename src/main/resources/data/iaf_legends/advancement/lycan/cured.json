@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "iceandfire:silver_sword"
+    },
+    "title": {
+      "translate": "advancements.iaf_legends.lycan.cured.title"
+    },
+    "description": {
+      "translate": "advancements.iaf_legends.lycan.cured.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "event"
+    ]
+  ],
+  "parent": "iaf_legends:lycan/howl"
+}

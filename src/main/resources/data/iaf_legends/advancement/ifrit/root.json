@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "iaf_legends:primordial_ember"
+    },
+    "title": {
+      "translate": "advancements.iaf_legends.ifrit.root.title"
+    },
+    "description": {
+      "translate": "advancements.iaf_legends.ifrit.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/blackstone.png"
+  },
+  "criteria": {
+    "ember": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "iaf_legends:primordial_ember"
+          }
+        ]
+      }
+    },
+    "ash": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "iaf_legends:ifrit_ash"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ember",
+      "ash"
+    ]
+  ]
+}

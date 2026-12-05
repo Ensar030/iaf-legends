@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "iaf_legends:kraken_grasp"
+    },
+    "title": {
+      "translate": "advancements.iaf_legends.kraken.grasp.title"
+    },
+    "description": {
+      "translate": "advancements.iaf_legends.kraken.grasp.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "grasp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "iaf_legends:kraken_grasp"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "grasp"
+    ]
+  ],
+  "parent": "iaf_legends:kraken/slain"
+}

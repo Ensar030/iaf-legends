@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "iaf_legends:primordial_ring"
+    },
+    "title": {
+      "translate": "advancements.iaf_legends.ifrit.ring.title"
+    },
+    "description": {
+      "translate": "advancements.iaf_legends.ifrit.ring.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ring": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "iaf_legends:primordial_ring"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ring"
+    ]
+  ],
+  "parent": "iaf_legends:ifrit/ifrit"
+}
