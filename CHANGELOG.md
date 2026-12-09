@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.13.3 – Weniger Höhlenvampire
+- Der Spawn-Anteil der Höhlenvampire sinkt von Gewicht 6 auf 2 (rund zwei Drittel weniger; Gewichte sind ganzzahlig, genau 70 % gehen nicht). Gruppengröße 2 bis 3 bleibt.
+
 ## 0.13.2 – Köpfe zucken nicht mehr
 - **Fehler:** Die Köpfe sprangen weiter in alle Richtungen. Ursache: `HeadLook` addierte den Blickwinkel in jedem Bild auf den aktuellen Wert des Knochens; GeckoLib setzt einen Knochen ohne Keyframes nicht zurück, also summierte sich der Winkel Bild für Bild auf. Jetzt wird der Winkel von der Ruhepose des Knochens aus gesetzt. Bewegungsbereich wieder klein (45 Grad seitlich, 30 hoch/runter). Gilt für Goblins, Vampire, Werwolf, Ifrit und Einhorn. **Ungesehen im Spiel**; die Ursache folgt aus dem GeckoLib-Code. Nebenwirkung: Eine Kopf-Animation (z. B. Nicken) wird dabei vom Blickwinkel überschrieben.
 

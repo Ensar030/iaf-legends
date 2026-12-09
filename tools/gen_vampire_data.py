@@ -99,7 +99,7 @@ def main(root: Path):
                                   "processors": "minecraft:empty", "projection": "rigid"}}]})
     # spawns and garlic
     write(root, "neoforge/biome_modifier/cave_vampire_spawns.json", {"type": "neoforge:add_spawns", "biomes": "#minecraft:is_overworld",
-          "spawners": {"type": "iaf_legends:cave_vampire", "weight": 6, "minCount": 2, "maxCount": 3}})
+          "spawners": {"type": "iaf_legends:cave_vampire", "weight": 2, "minCount": 2, "maxCount": 3}})
     write(root, "neoforge/biome_modifier/garlic.json", {"type": "neoforge:add_features", "biomes": [
         "minecraft:plains", "minecraft:meadow", "minecraft:forest", "minecraft:flower_forest", "minecraft:sunflower_plains"],
         "features": "iaf_legends:garlic", "step": "vegetal_decoration"})
